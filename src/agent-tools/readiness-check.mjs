@@ -164,10 +164,10 @@ function buildNextSteps(checks) {
     steps.push("Awaken as ERC-8004 agent: node skills/awaken-normie/scripts/awaken.mjs <tokenId> (dry-run), then submit printed to/calldata via Bankr");
   }
   if (!checks.tbaDeployed.l1) {
-    steps.push("Deploy TBA on mainnet: node tba-deployer.mjs <tokenId> --chain mainnet --live");
+    steps.push("Prepare TBA deploy on mainnet: node tba-deployer.mjs <tokenId> --chain mainnet (dry-run), then submit any createAccount calldata through the approved Bankr/encode-only flow; do not use --live");
   }
   if (!checks.tbaDeployed.base) {
-    steps.push("Deploy TBA on Base: node tba-deployer.mjs <tokenId> --chain base --live");
+    steps.push("Prepare TBA deploy on Base: node tba-deployer.mjs <tokenId> --chain base (dry-run), then submit any createAccount calldata through the approved Bankr/encode-only flow; do not use --live");
   }
   if (!checks.funded.pass) {
     steps.push("Fund the TBA with ETH (needed for gas on L1 execute or Base operations)");
