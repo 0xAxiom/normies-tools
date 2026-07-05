@@ -278,9 +278,10 @@ function printReport(state, steps, results, opts) {
 
   if (!opts.live) {
     const hasIrreversible = steps.some(s => !s.reversible);
-    console.log(`  To execute: node normie-activate.mjs ${state.tokenId} --live${hasIrreversible ? " --skip-bond" : ""}`);
+    console.log("  Next: inspect each step above and execute only through its safe per-step flow.");
+    console.log("  Axiom automation must not use `normie-activate --live`; it is a local-signer escape hatch.");
     if (hasIrreversible) {
-      console.log(`  To include Tool Pass bond: node normie-activate.mjs ${state.tokenId} --live`);
+      console.log("  Tool Pass bonding is irreversible; keep --skip-bond until an operator explicitly approves the bond.");
     }
     console.log();
   }
