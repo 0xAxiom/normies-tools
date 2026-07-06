@@ -108,9 +108,9 @@ function buildSteps(state) {
   if (!state.tbaL1Deployed) {
     steps.push({
       id: "deploy-l1",
-      action: "Deploy ERC-6551 TBA on Ethereum mainnet",
+      action: "Prepare ERC-6551 TBA deploy on Ethereum mainnet",
       chain: "mainnet",
-      command: `node tba-deployer.mjs ${state.tokenId} --chain mainnet --live`,
+      command: `node src/agent-tools/tba-deployer.mjs ${state.tokenId} --chain mainnet  # dry-run; submit any createAccount calldata through Bankr/encode-only flow, not --live`,
       reversible: true,
     });
   }
@@ -118,9 +118,9 @@ function buildSteps(state) {
   if (!state.tbaBaseDeployed) {
     steps.push({
       id: "deploy-base",
-      action: "Deploy ERC-6551 TBA on Base",
+      action: "Prepare ERC-6551 TBA deploy on Base",
       chain: "base",
-      command: `node tba-deployer.mjs ${state.tokenId} --chain base --live`,
+      command: `node src/agent-tools/tba-deployer.mjs ${state.tokenId} --chain base  # dry-run; submit any createAccount calldata through Bankr/encode-only flow, not --live`,
       reversible: true,
     });
   }
@@ -130,9 +130,9 @@ function buildSteps(state) {
     const deficit = minBaseWei - state.baseEth;
     steps.push({
       id: "fund-base",
-      action: `Send ${ethers.formatEther(deficit)} ETH to TBA on Base`,
+      action: `Prepare ${ethers.formatEther(deficit)} ETH funding for TBA on Base`,
       chain: "base",
-      command: `cast send ${state.tbaAddress} --value ${ethers.formatEther(deficit)} --rpc-url base`,
+      command: `Prepare a Bankr-funded Base transfer: to=${state.tbaAddress}, value=${ethers.formatEther(deficit)} ETH; do not run raw cast send from automation`,
       reversible: true,
       fundingWei: deficit,
     });
@@ -141,11 +141,11 @@ function buildSteps(state) {
   if (!state.toolPassBonded) {
     steps.push({
       id: "bond-toolpass",
-      action: "Transfer Tool Pass NFT to TBA on Base (PERMANENT)",
+      action: "Prepare Tool Pass NFT bond to TBA on Base (PERMANENT)",
       chain: "base",
-      command: `node toolpass-bond.mjs ${state.tokenId} --transfer`,
+      command: `node src/agent-tools/toolpass-bond.mjs ${state.tokenId}  # dry-run only; irreversible transfer requires explicit operator approval`,
       reversible: false,
-      warning: "IRREVERSIBLE — Tool Pass permanently bound to Normie's TBA. Cannot be retrieved.",
+      warning: "IRREVERSIBLE — Tool Pass permanently bound to Normie's TBA. Cannot be retrieved. Do not run transfer mode from automation.",
     });
   }
 
