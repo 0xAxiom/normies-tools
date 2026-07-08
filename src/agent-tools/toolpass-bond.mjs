@@ -156,8 +156,10 @@ async function prepare(tokenId, fromAddress) {
   console.log(`  The Tool Pass cannot be recovered from the TBA on Base`);
   console.log(`  because AccountV3.owner() reverts (Normies contract not on Base).`);
   console.log();
-  console.log(`  To execute, use cast or viem with your wallet:`);
-  console.log(`    cast send ${TOOL_PASS_CONTRACT} "transferFrom(address,address,uint256)" ${fromAddress} ${tba} ${selectedTokenId} --rpc-url base --private-key <KEY>`);
+  console.log(`  Approved execution path:`);
+  console.log(`    1. Treat the transaction details above as the unsigned payload.`);
+  console.log(`    2. Submit via Bankr/API or another explicit operator-approved signer.`);
+  console.log(`    3. Do not run raw cast send, --private-key, or local-signer automation for this irreversible bond.`);
 
   return {
     from: fromAddress,
