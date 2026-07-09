@@ -2,8 +2,10 @@
 """Reply-assembler for the Normie botchan DM responder.
 
 End-to-end persona pipeline. Given one inbound candidate, runs it through
-../persona-reply/reply.py --llm and either prints the on-chain `botchan
-comment` call (default DRY-RUN) or executes it (--live).
+../persona-reply/reply.py --llm and prints the on-chain `botchan comment`
+call (default DRY-RUN). The legacy --live path is blocked unless
+NORMIES_DM_ALLOW_LIVE=1 because it calls botchan directly and may invoke a
+local signer prompt.
 
 Supports any awakened Normie via --token-id (default: 7593).
 
@@ -14,9 +16,10 @@ Two input modes:
                                 supply the inbound fields directly
 
 Flags:
-    --live                      actually execute the botchan comment; on
-                                success advance the cursor and append a
-                                receipt line to data/dm-responder-receipts.jsonl
+    --live                      blocked unless NORMIES_DM_ALLOW_LIVE=1; this
+                                legacy path calls botchan directly, may invoke
+                                a local signer prompt, and only advances the
+                                cursor after a submitted tx hash is observed
     --token-id <id>             Normie token ID for persona (default: 7593)
 
 Output (stdout): JSON with {inbound, persona, model, reply, cmd, executed,
@@ -103,10 +106,17 @@ def main() -> int:
     ap.add_argument("--ts", type=int)
     ap.add_argument("--self", dest="self_addr", default=SELF_DEFAULT)
     ap.add_argument("--live", action="store_true",
-                    help="execute botchan comment for real; advance cursor on success")
+                    help="blocked unless NORMIES_DM_ALLOW_LIVE=1; legacy local-signer botchan path")
     ap.add_argument("--token-id", type=int, default=7593,
                     help="Normie token ID for persona (default: 7593)")
     args = ap.parse_args()
+
+    if args.live and os.environ.get("NORMIES_DM_ALLOW_LIVE") != "1":
+        sys.exit(
+            "Blocked: assemble.py --live calls botchan directly and may invoke a local signer. "
+            "Run the dry-run, inspect the printed cmd, then use the approved Bankr/encode-only flow. "
+            "Set NORMIES_DM_ALLOW_LIVE=1 only for an explicit operator-supervised local signing session."
+        )
 
     inbound = load_inbound(args)
     sender = inbound["sender"]
