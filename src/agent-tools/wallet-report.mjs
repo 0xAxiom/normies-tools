@@ -110,10 +110,10 @@ async function checkNormieReadiness(tokenId, mainnetProvider, baseProvider, tool
 
   const steps = [];
   if (!awakened) steps.push({ action: "awaken", cmd: `node skills/awaken-normie/scripts/awaken.mjs ${tokenId}  # dry-run; submit printed to/calldata via Bankr`, chain: "mainnet" });
-  if (!l1Deployed) steps.push({ action: "deploy-l1-tba", cmd: `node tba-deployer.mjs ${tokenId} --chain mainnet --live`, chain: "mainnet" });
-  if (!baseDeployed) steps.push({ action: "deploy-base-tba", cmd: `node tba-deployer.mjs ${tokenId} --chain base --live`, chain: "base" });
-  if (!funded) steps.push({ action: "fund", cmd: `Send ETH to ${tbaAddress}`, chain: "base" });
-  if (!hasToolPass) steps.push({ action: "bond-toolpass", cmd: `Transfer Tool Pass NFT to ${tbaAddress} on Base`, chain: "base" });
+  if (!l1Deployed) steps.push({ action: "deploy-l1-tba", cmd: `node src/agent-tools/tba-deployer.mjs ${tokenId} --chain mainnet  # dry-run; submit createAccount calldata through the approved Bankr/encode-only flow, not --live`, chain: "mainnet" });
+  if (!baseDeployed) steps.push({ action: "deploy-base-tba", cmd: `node src/agent-tools/tba-deployer.mjs ${tokenId} --chain base  # dry-run; submit createAccount calldata through the approved Bankr/encode-only flow, not --live`, chain: "base" });
+  if (!funded) steps.push({ action: "fund", cmd: `Prepare a Bankr-funded Base transfer: to=${tbaAddress}; do not run raw cast send from automation`, chain: "base" });
+  if (!hasToolPass) steps.push({ action: "bond-toolpass", cmd: `node src/agent-tools/toolpass-bond.mjs ${tokenId}  # dry-run only; irreversible transfer requires explicit operator approval`, chain: "base" });
 
   return {
     tokenId,
