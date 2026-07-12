@@ -10,8 +10,8 @@
  *   node tba-deployer.mjs 7593                          # dry-run both chains
  *   node tba-deployer.mjs 7593 --chain mainnet          # dry-run L1 only
  *   node tba-deployer.mjs 7593 --chain base             # dry-run Base only
- *   node tba-deployer.mjs 7593 --live                   # deploy on both chains
- *   node tba-deployer.mjs 7593 --chain mainnet --live   # deploy on L1 only
+ *   node tba-deployer.mjs 7593 --live                   # blocked unless NORMIES_TBA_ALLOW_LIVE=1
+ *   node tba-deployer.mjs 7593 --chain mainnet --live   # supervised local signer only
  *   node tba-deployer.mjs --batch 294,7593 --chain base # dry-run batch on Base
  */
 
@@ -51,6 +51,12 @@ async function checkDeployment(tokenId, chain) {
  * Deploy TBA on a given chain. Dry-run by default.
  */
 async function deployTBA(tokenId, chain, { live = false } = {}) {
+  if (live && process.env.NORMIES_TBA_ALLOW_LIVE !== "1") {
+    throw new Error(
+      "Blocked: tba-deployer.mjs --live uses a local signer. Run dry-run and submit createAccount calldata through Bankr/encode-only flow, or set NORMIES_TBA_ALLOW_LIVE=1 only for an explicit operator-supervised local signing session."
+    );
+  }
+
   loadEnv();
   const status = await checkDeployment(tokenId, chain);
 
@@ -123,13 +129,21 @@ async function main() {
     console.log("       node tba-deployer.mjs --batch 294,7593 [--chain base] [--live]");
     console.log("");
     console.log("Deploys ERC-6551 TBA for a Normie via createAccount().");
-    console.log("Dry-run by default. Pass --live to broadcast transactions.");
+    console.log("Dry-run by default. --live is blocked unless NORMIES_TBA_ALLOW_LIVE=1 because it uses a local signer.");
+    console.log("For automation, run dry-run and submit createAccount calldata through Bankr/encode-only flow instead.");
     console.log("If no --chain specified, checks/deploys on both mainnet and Base.");
     process.exit(0);
   }
 
-  loadEnv();
   const live = args.includes("--live");
+  if (live && process.env.NORMIES_TBA_ALLOW_LIVE !== "1") {
+    console.error(
+      "Blocked: tba-deployer.mjs --live uses a local signer. Run dry-run and submit createAccount calldata through Bankr/encode-only flow, or set NORMIES_TBA_ALLOW_LIVE=1 only for an explicit operator-supervised local signing session."
+    );
+    process.exit(2);
+  }
+
+  loadEnv();
   const chainIdx = args.indexOf("--chain");
   const targetChain = chainIdx >= 0 ? args[chainIdx + 1] : null;
   const chains = targetChain ? [targetChain] : ["mainnet", "base"];
