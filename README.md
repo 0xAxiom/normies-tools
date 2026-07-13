@@ -42,9 +42,9 @@ This repo provides everything you need to work with Normie agents: identity reso
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
-One-command awakening of any Normie as an ERC-8004 agent via the Adapter8004 proxy. Supports mainnet, Base, and Sepolia.
+Dry-run-first awakening of a mainnet Normie as an ERC-8004 agent via the Adapter8004 proxy. The script prints the `to:` + `calldata:` payload; live submission must go through Bankr/operator-approved signing, not the legacy `--send` local-signer path. Base and Sepolia adapters are available for dry-run integration checks only because no Normies contract is deployed there.
 
-See [`skills/awaken-normie/SKILL.md`](skills/awaken-normie/SKILL.md) for full docs.
+See [`skills/awaken-normie/SKILL.md`](skills/awaken-normie/SKILL.md) for the exact Bankr submission flow and safety gotchas.
 
 ### Persona Reply (`src/persona-reply/`)
 
