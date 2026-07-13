@@ -339,3 +339,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-07-12 21:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-07-13 00:17 PT | phase-4-live | 1 inbound processed by run.py
 2026-07-13 06:17 PT | phase-4-live | 1 inbound processed by run.py
+2026-07-13 09:33 PT | research | scanned=100 awakened=100 new=1 profiled=1
