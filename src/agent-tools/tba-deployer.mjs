@@ -65,15 +65,24 @@ async function deployTBA(tokenId, chain, { live = false } = {}) {
   }
 
   if (!live) {
-    // Estimate gas for the deployment
+    // Estimate gas for the deployment and surface the unsigned payload operators
+    // need for the approved Bankr / encode-only execution flow.
     const provider = getProvider(chain);
     const registry = new ethers.Contract(ERC6551_REGISTRY, REGISTRY_ABI, provider);
+    const calldata = registry.interface.encodeFunctionData("createAccount", [
+      ACCOUNT_V3_IMPL, SALT, NORMIES_CHAIN_ID, NORMIES_CONTRACT, BigInt(tokenId),
+    ]);
+    const txRequest = {
+      to: ERC6551_REGISTRY,
+      calldata,
+      value: "0",
+      bankrPrompt: `Submit this transaction on ${chain}: to=${ERC6551_REGISTRY}, data=${calldata}, value=0`,
+    };
+
     try {
       const gasEstimate = await provider.estimateGas({
-        to: ERC6551_REGISTRY,
-        data: registry.interface.encodeFunctionData("createAccount", [
-          ACCOUNT_V3_IMPL, SALT, NORMIES_CHAIN_ID, NORMIES_CONTRACT, BigInt(tokenId),
-        ]),
+        to: txRequest.to,
+        data: txRequest.calldata,
       });
       const feeData = await provider.getFeeData();
       const gasCostWei = gasEstimate * (feeData.gasPrice || feeData.maxFeePerGas || 0n);
@@ -83,6 +92,7 @@ async function deployTBA(tokenId, chain, { live = false } = {}) {
         estimatedGas: gasEstimate.toString(),
         estimatedCostETH: ethers.formatEther(gasCostWei),
         tx: null,
+        txRequest,
       };
     } catch (err) {
       return {
@@ -91,6 +101,7 @@ async function deployTBA(tokenId, chain, { live = false } = {}) {
         estimatedGas: "~100000",
         estimateError: err.message,
         tx: null,
+        txRequest,
       };
     }
   }
@@ -130,7 +141,7 @@ async function main() {
     console.log("");
     console.log("Deploys ERC-6551 TBA for a Normie via createAccount().");
     console.log("Dry-run by default. --live is blocked unless NORMIES_TBA_ALLOW_LIVE=1 because it uses a local signer.");
-    console.log("For automation, run dry-run and submit createAccount calldata through Bankr/encode-only flow instead.");
+    console.log("For automation, run dry-run and submit the returned txRequest.to/calldata/value through Bankr/encode-only flow instead.");
     console.log("If no --chain specified, checks/deploys on both mainnet and Base.");
     process.exit(0);
   }
