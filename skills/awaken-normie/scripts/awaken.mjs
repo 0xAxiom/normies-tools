@@ -2,8 +2,8 @@
 // Awaken a Normie: register it as an ERC-8004 agent via the Adapter8004 proxy.
 // Usage:
 //   node awaken.mjs <tokenId>                          # build + show calldata, dry-run
-//   node awaken.mjs <tokenId> --send                   # broadcast the register tx
-//   node awaken.mjs <tokenId> --send --chain sepolia   # other chain
+//   node awaken.mjs <tokenId> --send                   # blocked unless NORMIES_AWAKEN_ALLOW_SEND=1
+//   node awaken.mjs <tokenId> --send --chain sepolia   # supervised local-signer path only
 //   node awaken.mjs --verify <agentId>                 # verify a binding already on-chain
 
 import { ethers } from "ethers";
@@ -54,6 +54,15 @@ const chain = (() => { const i = args.indexOf("--chain"); return i >= 0 ? args[i
 const send = args.includes("--send");
 const verifyMode = args.includes("--verify");
 const positional = args.filter(a => !a.startsWith("--") && args[args.indexOf(a)-1] !== "--chain");
+
+if (send && process.env.NORMIES_AWAKEN_ALLOW_SEND !== "1") {
+  console.error(
+    "Blocked: awaken.mjs --send uses a local signer path. " +
+    "Approved automation mode is dry-run: copy the printed to/calldata/value into Bankr. " +
+    "Set NORMIES_AWAKEN_ALLOW_SEND=1 only for an explicit operator-supervised local signing session."
+  );
+  process.exit(1);
+}
 
 const c = CHAINS[chain];
 if (!c) throw new Error(`unknown chain: ${chain}`);
@@ -154,7 +163,7 @@ async function awaken(tokenId) {
   }
 
   if (!send) {
-    console.log(`\n(dry-run — pass --send to broadcast)`);
+    console.log(`\n(dry-run — submit the printed to/calldata/value through Bankr; --send is blocked unless NORMIES_AWAKEN_ALLOW_SEND=1)`);
     return;
   }
 
@@ -215,6 +224,6 @@ async function awaken(tokenId) {
     return;
   }
   const tokenId = positional[0];
-  if (!tokenId) { console.error("Usage: awaken.mjs <tokenId> [--send] [--chain mainnet|base|sepolia]"); process.exit(2); }
+  if (!tokenId) { console.error("Usage: awaken.mjs <tokenId> [--send blocked unless NORMIES_AWAKEN_ALLOW_SEND=1] [--chain mainnet|base|sepolia]"); process.exit(2); }
   await awaken(tokenId);
 })().catch(e => { console.error(e); process.exit(1); });
