@@ -174,7 +174,7 @@ python3 src/persona-reply/reply.py --llm "what do you think about being on-chain
 
 The DM responder prepares replies via Net Protocol. Supports any awakened Normie via `--token-id` and `--self`.
 
-**Approved mode:** dry-run only. `src/dm-responder/run.py` treats no `--dry-run` as live intent, but the downstream `assemble.py --live` path is hard-blocked unless `NORMIES_DM_ALLOW_LIVE=1`; that legacy path still calls `botchan comment` directly and may invoke a local signer prompt. Axiom automation must keep using `--dry-run` and route any real transaction through an explicit Bankr / encode-only flow.
+**Approved mode:** dry-run only. `src/dm-responder/run.py` treats no `--dry-run` as live intent and now blocks before cursor reads or inbound fetches unless `NORMIES_DM_ALLOW_LIVE=1`; downstream `assemble.py --live` keeps the same guard. That legacy path still calls `botchan comment` directly and may invoke a local signer prompt. Axiom automation must keep using `--dry-run` and route any real transaction through an explicit Bankr / encode-only flow.
 
 Dry-run output is JSON. The top-level run summary is:
 
@@ -204,7 +204,11 @@ python3 src/dm-responder/run.py --dry-run
 # Any other Normie (needs a cached agent card in data/)
 python3 src/dm-responder/run.py --token-id 294 --self 0xYourWallet --dry-run
 
-# Guard smoke test: proves live intent fails before botchan/local signing.
+# Guard smoke test: proves responder live intent fails before cursor reads, inbound fetches, or botchan/local signing.
+python3 src/dm-responder/run.py
+# => Blocked: run.py without --dry-run is live intent.
+
+# Downstream guard remains in place if a supervised run ever reaches assemble.py --live.
 python3 src/dm-responder/assemble.py --live --text "ping" --sender 0x0000000000000000000000000000000000000001 --ts 1
 # => Blocked: assemble.py --live calls botchan directly and may invoke a local signer.
 

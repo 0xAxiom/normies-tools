@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Orchestrator for the Normie botchan DM responder — any wallet.
+"""Orchestrator for the Normie botchan DM responder, any wallet.
 
 Full pipeline (one cron fire):
     1. Read cursor from cursor.py get --self <addr>
@@ -8,12 +8,16 @@ Full pipeline (one cron fire):
     4. Print summary JSON to stdout
 
 Usage:
-    python3 run.py                              # Normie #7593 (default)
-    python3 run.py --token-id 294 --self 0x...  # another Normie's wallet
-    python3 run.py --dry-run                    # no on-chain writes
+    python3 run.py --dry-run                    # approved automation mode
+    python3 run.py --token-id 294 --self 0x... --dry-run
 
-Exit codes: 0 = success (0 or more replies sent), 1 = error.
-Stdlib only. No on-chain writes except via assemble.py --live.
+Live intent safety:
+    Omitting --dry-run is treated as live intent, but this entrypoint exits
+    before cursor reads, inbound fetches, or botchan/local-signer calls unless
+    NORMIES_DM_ALLOW_LIVE=1 is set for an explicit supervised session.
+
+Exit codes: 0 = success (0 or more replies prepared), 1 = error or blocked live intent.
+Stdlib only. No on-chain writes except via assemble.py --live after the env gate.
 """
 
 import argparse
@@ -79,7 +83,7 @@ def assemble_one(item: dict, live: bool, token_id: int = 7593) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true",
-                    help="print commands but do not post on-chain")
+                    help="approved automation mode: prepare replies only, no on-chain writes")
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--token-id", type=int, default=7593,
                     help="Normie token ID for persona (default: 7593)")
@@ -88,6 +92,13 @@ def main() -> int:
     args = ap.parse_args()
 
     live = not args.dry_run
+    if live and os.environ.get("NORMIES_DM_ALLOW_LIVE") != "1":
+        sys.exit(
+            "Blocked: run.py without --dry-run is live intent. "
+            "This would read inbound messages and call assemble.py --live, which may invoke botchan/local signing. "
+            "Use --dry-run in automation; set NORMIES_DM_ALLOW_LIVE=1 only for an explicit supervised local signing session."
+        )
+
     cursor = get_cursor(args.self_addr)
     inbound = get_inbound(cursor, args.limit, args.self_addr)
 
