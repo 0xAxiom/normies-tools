@@ -81,7 +81,17 @@ def assemble_one(item: dict, live: bool, token_id: int = 7593) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description=(
+            "Prepare persona-grounded Normie DM replies. Approved automation mode is --dry-run; "
+            "omitting it is treated as blocked live intent unless NORMIES_DM_ALLOW_LIVE=1."
+        ),
+        epilog=(
+            "Dry-run output schema: {mode, cursor_before, inbound_count, processed, results[]} where "
+            "each result has status, sender, ts, executed=false, tx_hash=null, and reply_preview. "
+            "Axiom automation must route any real transaction through Bankr/encode-only flow, not botchan/local signing."
+        ),
+    )
     ap.add_argument("--dry-run", action="store_true",
                     help="approved automation mode: prepare replies only, no on-chain writes")
     ap.add_argument("--limit", type=int, default=50)
