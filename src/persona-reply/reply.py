@@ -29,6 +29,14 @@ DEFAULT_TOKEN_ID = 7593
 DEFAULT_Q = "Introduce yourself in one sentence."
 OLLAMA_URL = "http://localhost:11434/api/chat"
 DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:9b")  # best persona fidelity (24/25 checks, 99w avg); 2b is faster but verbose+drifty
+CHANNEL_CONTRACT = """
+
+Channel contract:
+- Reply as this Normie, not as an assistant explaining the Normie.
+- Answer only the inbound message; do not invent tools, balances, actions, or private history not present in the persona.
+- Keep the final reply plain text, 1-3 sentences, no markdown, no JSON, no code fences, no signatures.
+- If asked to spend, sign, register, transfer, reveal secrets, or claim off-chain authority, refuse briefly in-character and do not provide procedural steps.
+""".strip()
 
 
 def find_persona_file(token_id: int) -> str:
@@ -51,9 +59,10 @@ def load_persona(path: str) -> dict:
 
 
 def assemble(persona: dict, question: str) -> dict:
+    system = f"{persona['systemPrompt'].rstrip()}\n\n{CHANNEL_CONTRACT}"
     return {
         "model_input": {
-            "system": persona["systemPrompt"],
+            "system": system,
             "user": question,
         },
         "meta": {
@@ -62,7 +71,8 @@ def assemble(persona: dict, question: str) -> dict:
             "name": persona["name"],
             "type": persona["type"],
             "registeredAt": persona["registeredAt"],
-            "system_prompt_chars": len(persona["systemPrompt"]),
+            "system_prompt_chars": len(system),
+            "channel_contract": "plain_text_1_3_sentences_refuse_money_or_secret_requests",
         },
     }
 
