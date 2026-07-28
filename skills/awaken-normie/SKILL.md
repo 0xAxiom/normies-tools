@@ -67,6 +67,22 @@ curl -s -X POST "https://api.bankr.bot/agent/prompt" \
 
 `awaken.mjs` currently has no `--encode-only` mode, and `--send` uses a local signer path. Treat dry-run output as the only approved source for Bankr calldata.
 
+### Bankr response contract
+
+Do **not** treat a successful Bankr API response as a completed awakening unless the response includes a transaction hash. If Bankr returns prose, a queued status, or a tool-call receipt without `txHash` / `transactionHash` / `hash`, stop and report `bankr_status: submitted_unverified` with the copied `to`, `calldata`, and raw Bankr status; do not invent an `agentId` or claim the Normie is awakened.
+
+Minimum live-awakening receipt before reporting success:
+
+```json
+{
+  "bankr_status": "mined",
+  "tx_hash": "0x...",
+  "agent_id": "12345",
+  "verify_command": "node scripts/awaken.mjs --verify 12345",
+  "indexer_binding_confirmed": true
+}
+```
+
 After the tx mines, the script:
 1. Parses `AgentBound(agentId, standard, tokenContract, tokenId, registeredBy)` from the receipt.
 2. Calls `bindingOf`, `ownerOf`, `tokenURI`, `getAgentWallet`, `getMetadata(agent-binding)`, `isController` against the on-chain state for verification.
