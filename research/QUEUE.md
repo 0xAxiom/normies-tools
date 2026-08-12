@@ -42,6 +42,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **research: cross-chain owner resolution** — 5 approaches evaluated. Winner: OPStack native bridge (already built into AccountV3 via `OPAddressAliasHelper`). Base is OPStack, so L1 TBA can authorize L2 TBA execution via `L1CrossDomainMessenger.sendMessage()`. No new contracts. See `research/2026-05-28-cross-chain-owner-resolution.md`.
 - [x] **build: L1→L2 TBA bridge script** — OPStack bridge encoder: L1 TBA → L1CrossDomainMessenger → L2 TBA. Supports raw calldata, NFT transfers, botchan posts. Dry-run calldata + cast command. See `src/agent-tools/tba-bridge.mjs`.
 - [x] **build: TBA deployer script** — `createAccount()` on both L1 and Base registries for any Normie. Prerequisite for cross-chain execution. See `src/agent-tools/tba-deployer.mjs`.
+- [x] **agent-tools/owner-kit.mjs** — Build a local first-use kit for a Normie owner/operator from existing census snapshots. Generates Markdown, JSON, agent cards, activation checklist, and watchlist seed files so a user can go from wallet/token to next safe actions without RPC, API calls, signing, or on-chain writes.
+- [x] **agent-tools/decision-board.mjs** — Build an offline activation decision board for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON ranked by next safe verb so owners/builders can decide whether to profile, deploy, fund, bond, watch, or open a dossier without RPC, API calls, signing, or on-chain writes.
 
 ## Done
 
