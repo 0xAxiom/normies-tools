@@ -433,3 +433,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-08-11 09:33 PT | research | scanned=100 awakened=100 new=12 profiled=12
 2026-08-11 21:33 PT | research | scanned=100 awakened=100 new=31 profiled=31
 2026-08-12 09:33 PT | research | scanned=100 awakened=100 new=12 profiled=12
+2026-08-12 12:18 PT | actual-build-tweet | rank next safe activation verb with offline decision board | f5f4866 | https://x.com/AxiomBot/status/2087619821274116458
