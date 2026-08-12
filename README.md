@@ -39,6 +39,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **normie-activate.mjs** | Step-by-step activation planner. Chains all checks: readiness → TBA deployment status (L1+Base) → funding gap → Tool Pass bond status. **Approved mode is dry-run only**: use it to produce the ordered plan, then execute any on-chain step through the safer per-step tool and Bankr/encode-only flow. The legacy `--live` path uses local signing and must not be used by Axiom automation. `--skip-bond` excludes irreversible Tool Pass bonding. `--step <id>` for single-step planning. `--batch` and `--json` supported. |
 | **normie-events.mjs** | On-chain event scanner. Queries Ethereum mainnet for Normie ecosystem events: awakenings (AgentBound from Adapter8004), transfers, and burns. Configurable block range or `--since` date. `--type` filter, `--save` to `data/events/`, `--json` for machine-readable. |
 | **watchlist.mjs** | Track a set of Normies and detect state changes over time. Manage a watchlist of token IDs, snapshot their on-chain + API state, and diff against previous snapshots to surface changes: ownership transfers, new awakenings, TBA deployments, funding changes, Tool Pass bonds, and persona updates. Retry with exponential backoff for RPC rate limits. `--json` and `--since N` supported. |
+| **owner-kit.mjs** | Build a local first-use kit for a Normie owner/operator from existing census snapshots. Generates Markdown, JSON, agent cards, activation checklist, and watchlist seed files so a user can go from wallet/token to next safe actions without RPC, API calls, signing, or on-chain writes. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -165,6 +166,12 @@ node src/agent-tools/watchlist.mjs check                    # snapshot + diff al
 node src/agent-tools/watchlist.mjs check --json             # machine-readable output
 node src/agent-tools/watchlist.mjs check --since 5          # show last 5 snapshots history
 node src/agent-tools/watchlist.mjs remove 294               # remove from watchlist
+
+# Owner kit — build a local first-use bundle for a wallet or token from snapshots
+node src/agent-tools/owner-kit.mjs --token 7593
+node src/agent-tools/owner-kit.mjs --operator 0x523Eff3dB03938eaa31a5a6FBd41E3B9d23edde5
+node src/agent-tools/owner-kit.mjs --recent 5 --json
+# Writes README.md, activation-checklist.md, agent-cards.md, watchlist-seed.json, and owner-kit.json under data/owner-kits/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
