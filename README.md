@@ -42,6 +42,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **owner-kit.mjs** | Build a local first-use kit for a Normie owner/operator from existing census snapshots. Generates Markdown, JSON, agent cards, activation checklist, and watchlist seed files so a user can go from wallet/token to next safe actions without RPC, API calls, signing, or on-chain writes. |
 | **decision-board.mjs** | Offline activation decision board for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON ranked by next safe verb so owners and builders can decide whether to profile, deploy, fund, bond, watch, or open a dossier without network calls or signing. |
 | **agent-brief.mjs** | Local agent handoff packet for a token, operator, or recent agents. Generates Markdown, HTML, JSON, and system-prompt files so builders can hand a Normie identity to another agent with voice guardrails, safe first prompts, and dry-run next commands. No RPC, API calls, signing, or on-chain writes. |
+| **activation-lab.mjs** | Offline what-if activation lab for a token, operator, or recent agents. Generates HTML/Markdown/JSON scenario packets that compare safe-first, account-first, and full dry-run routes before a Normie owner or agent builder acts. No RPC, API calls, signing, or on-chain writes. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -186,6 +187,12 @@ node src/agent-tools/agent-brief.mjs 7593
 node src/agent-tools/agent-brief.mjs --recent 3 --json
 node src/agent-tools/agent-brief.mjs --operator 0xYourWalletAddress --limit 5
 # Writes agent-brief.md, agent-brief.json, index.html, and system-prompt files under data/agent-briefs/.
+
+# Activation lab — compare safe activation routes before any owner action
+node src/agent-tools/activation-lab.mjs --token 7593
+node src/agent-tools/activation-lab.mjs --recent 5 --json
+node src/agent-tools/activation-lab.mjs --operator 0xYourWalletAddress --limit 10
+# Writes activation-lab.md, activation-lab.json, and index.html under data/activation-labs/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
