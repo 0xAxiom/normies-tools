@@ -446,3 +446,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-08-15 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-08-15 21:33 PT | research | scanned=100 awakened=100 new=2 profiled=2
 2026-08-16 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
+2026-08-16 14:18 PT | toolpass-bridge | toolpass-access-gate.mjs shipped — offline consumer predicate proving premium access follows current Normie owner when TBA holds Tool Pass; self-test fixtures PASS (5 cases), live watchlist snapshot shows 0 bound/0 premium holders.

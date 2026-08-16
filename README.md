@@ -43,6 +43,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **decision-board.mjs** | Offline activation decision board for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON ranked by next safe verb so owners and builders can decide whether to profile, deploy, fund, bond, watch, or open a dossier without network calls or signing. |
 | **agent-brief.mjs** | Local agent handoff packet for a token, operator, or recent agents. Generates Markdown, HTML, JSON, and system-prompt files so builders can hand a Normie identity to another agent with voice guardrails, safe first prompts, and dry-run next commands. No RPC, API calls, signing, or on-chain writes. |
 | **activation-lab.mjs** | Offline what-if activation lab for a token, operator, or recent agents. Generates HTML/Markdown/JSON scenario packets that compare safe-first, account-first, and full dry-run routes before a Normie owner or agent builder acts. No RPC, API calls, signing, or on-chain writes. |
+| **toolpass-access-gate.mjs** | Offline consumer predicate for Tool-Pass-bound Normies. Reads local watchlist snapshots and proves premium endpoint access follows the current Normie owner when the Normie's TBA holds an AXIOM Tool Pass. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -193,6 +194,11 @@ node src/agent-tools/activation-lab.mjs --token 7593
 node src/agent-tools/activation-lab.mjs --recent 5 --json
 node src/agent-tools/activation-lab.mjs --operator 0xYourWalletAddress --limit 10
 # Writes activation-lab.md, activation-lab.json, and index.html under data/activation-labs/.
+
+# Tool Pass access gate — offline consumer predicate for Tool-Pass-bound Normies
+node src/agent-tools/toolpass-access-gate.mjs --latest
+node src/agent-tools/toolpass-access-gate.mjs --latest --simulate-transfer 7593:0x1111111111111111111111111111111111111111 --json
+node src/agent-tools/toolpass-access-gate.mjs --self-test
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
