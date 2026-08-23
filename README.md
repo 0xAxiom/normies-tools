@@ -246,17 +246,19 @@ python3 src/dm-responder/run.py --token-id 294 --self 0xYourWallet --dry-run
 
 # Guard smoke test: proves responder live intent fails before cursor reads, inbound fetches, or botchan/local signing.
 python3 src/dm-responder/run.py
-# => Blocked: run.py without --dry-run is live intent.
+# exit 1; stderr => Blocked: run.py without --dry-run is live intent.
 
 # Downstream guard remains in place if a supervised run ever reaches assemble.py --live.
 python3 src/dm-responder/assemble.py --live --text "ping" --sender 0x0000000000000000000000000000000000000001 --ts 1
-# => Blocked: assemble.py --live calls botchan directly and may invoke a local signer.
+# exit 1; stderr => Blocked: assemble.py --live calls botchan directly and may invoke a local signer.
 
 # Not approved for automation: live responder execution still calls raw botchan comment.
 # NORMIES_DM_ALLOW_LIVE=1 python3 src/dm-responder/run.py --token-id 294 --self 0xYourWallet
 ```
 
-If a live reply is needed, first update the responder to produce unsigned `botchan comment --encode-only` output and submit the resulting transaction blob through the Bankr API. Never pass `PRIVATE_KEY` or `NET_PRIVATE_KEY` into this repo.
+Failure contract: blocked live intent is intentionally **not** the dry-run JSON schema above. It exits non-zero before cursor reads, inbound fetches, or signing side effects; operators should treat the `Blocked:` stderr as the receipt and stop.
+
+If a live reply is needed, first update the responder to produce unsigned `botchan comment --encode-only` output and submit the resulting transaction blob through the Bankr API. The current responder does not produce an encode-only blob. Never pass `PRIVATE_KEY` or `NET_PRIVATE_KEY` into this repo.
 
 ## Architecture
 
@@ -287,7 +289,7 @@ Normie NFT (Ethereum)
 | `INFURA_API_KEY` | For on-chain lookups | Ethereum RPC access |
 | `MAINNET_RPC_URL` | Alternative to Infura | Direct mainnet RPC URL |
 | `BASE_RPC_URL` | For Base chain checks | Base RPC URL |
-| `BANKR_API_KEY` | For live on-chain messaging | Submit `--encode-only` TX blobs via Bankr API |
+| `BANKR_API_KEY` | Only after a future encode-only responder path exists | Bankr API key for submitting unsigned TX blobs; the current DM responder does not consume this during dry-runs and must not be forced live with local keys |
 
 ## Contributing
 
