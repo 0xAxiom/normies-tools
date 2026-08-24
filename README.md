@@ -46,6 +46,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **toolpass-access-gate.mjs** | Offline consumer predicate for Tool-Pass-bound Normies. Reads local watchlist snapshots and proves premium endpoint access follows the current Normie owner when the Normie's TBA holds an AXIOM Tool Pass. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **toolpass-endpoint-authorizer.mjs** | Offline endpoint entitlement check for Tool-Pass-bound Normies. Given an owner wallet and premium endpoint id, returns ALLOW/DENY plus headers a future paid endpoint can apply. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **owner-command-center.mjs** | Local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON plus rerunnable safe commands and agent handoff prompts so a fresh clone can decide the next safe Normie verb without RPC, API calls, signing, or on-chain writes. |
+| **activation-rehearsal.mjs** | Offline activation rehearsal room for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, operator checklist, and a dry-run command packet so owners and agents can rehearse every safe step before wallets, bonds, funding, or posts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -212,6 +213,12 @@ node src/agent-tools/owner-command-center.mjs --token 7593
 node src/agent-tools/owner-command-center.mjs --operator 0xYourWalletAddress --limit 10
 node src/agent-tools/owner-command-center.mjs --recent 5 --json
 # Writes index.html, command-center.md, command-center.json, safe-commands.txt, and agent-handoff.md under data/command-centers/.
+
+# Activation rehearsal — rehearse every safe step before wallets, bonds, funding, or posts
+node src/agent-tools/activation-rehearsal.mjs --token 7593
+node src/agent-tools/activation-rehearsal.mjs --recent 3 --json
+node src/agent-tools/activation-rehearsal.mjs --watchlist
+# Writes activation-rehearsal.md, activation-rehearsal.json, index.html, operator-checklist.txt, and dry-run-commands.sh under data/activation-rehearsals/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
