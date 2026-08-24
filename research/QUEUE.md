@@ -46,6 +46,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/decision-board.mjs** — Build an offline activation decision board for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON ranked by next safe verb so owners/builders can decide whether to profile, deploy, fund, bond, watch, or open a dossier without RPC, API calls, signing, or on-chain writes.
 - [x] **agent-tools/agent-brief.mjs** — Build a local agent handoff packet for a token, operator, or recent agents. Generates Markdown, HTML, JSON, and system-prompt files so builders can give another agent a Normie identity, voice guardrails, first prompts, and dry-run next commands without RPC, API calls, signing, or on-chain writes.
 - [x] **agent-tools/activation-lab.mjs** — Build an offline what-if activation lab for a token, operator, or recent agents. Generates HTML/Markdown/JSON scenario packets that compare safe-first, account-first, and full dry-run routes before a Normie owner or agent builder acts. No RPC, API calls, signing, or on-chain writes.
+- [x] **agent-tools/owner-command-center.mjs** — Build a local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, rerunnable safe command sequences, and agent handoff prompts so a fresh clone can choose the next safe Normie verb without RPC, API calls, signing, or on-chain writes.
 
 ## Done
 

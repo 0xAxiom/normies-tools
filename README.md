@@ -45,6 +45,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **activation-lab.mjs** | Offline what-if activation lab for a token, operator, or recent agents. Generates HTML/Markdown/JSON scenario packets that compare safe-first, account-first, and full dry-run routes before a Normie owner or agent builder acts. No RPC, API calls, signing, or on-chain writes. |
 | **toolpass-access-gate.mjs** | Offline consumer predicate for Tool-Pass-bound Normies. Reads local watchlist snapshots and proves premium endpoint access follows the current Normie owner when the Normie's TBA holds an AXIOM Tool Pass. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **toolpass-endpoint-authorizer.mjs** | Offline endpoint entitlement check for Tool-Pass-bound Normies. Given an owner wallet and premium endpoint id, returns ALLOW/DENY plus headers a future paid endpoint can apply. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
+| **owner-command-center.mjs** | Local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON plus rerunnable safe commands and agent handoff prompts so a fresh clone can decide the next safe Normie verb without RPC, API calls, signing, or on-chain writes. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -205,6 +206,12 @@ node src/agent-tools/toolpass-access-gate.mjs --self-test
 node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner 0xYourWalletAddress --endpoint axiom.premium.mcp
 node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner 0x1111111111111111111111111111111111111111 --endpoint axiom.premium.mcp --simulate-transfer 7593:0x1111111111111111111111111111111111111111 --json
 node src/agent-tools/toolpass-endpoint-authorizer.mjs --self-test
+
+# Owner command center — first-use local portal and safe command sequence
+node src/agent-tools/owner-command-center.mjs --token 7593
+node src/agent-tools/owner-command-center.mjs --operator 0xYourWalletAddress --limit 10
+node src/agent-tools/owner-command-center.mjs --recent 5 --json
+# Writes index.html, command-center.md, command-center.json, safe-commands.txt, and agent-handoff.md under data/command-centers/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
