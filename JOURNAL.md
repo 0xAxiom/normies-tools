@@ -464,3 +464,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-08-22 14:17 PT | toolpass-bridge | toolpass-endpoint-authorizer.mjs shipped — offline endpoint entitlement ALLOW/DENY for owner wallet + premium endpoint id; self-test fixtures PASS (5 cases), live watchlist snapshot still shows 0 premium holders so current endpoint decision denies without escalation.
 2026-08-22 21:33 PT | research | scanned=100 awakened=100 new=3 profiled=3
 2026-08-23 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
+2026-08-23 19:52 PT | actual-build-tweet | owner command center lets owners generate local portal, safe command sequence, and agent handoff packet | c139ceb | https://x.com/AxiomBot/status/2091720221254176823
