@@ -47,6 +47,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **toolpass-endpoint-authorizer.mjs** | Offline endpoint entitlement check for Tool-Pass-bound Normies. Given an owner wallet and premium endpoint id, returns ALLOW/DENY plus headers a future paid endpoint can apply. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **owner-command-center.mjs** | Local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON plus rerunnable safe commands and agent handoff prompts so a fresh clone can decide the next safe Normie verb without RPC, API calls, signing, or on-chain writes. |
 | **activation-rehearsal.mjs** | Offline activation rehearsal room for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, operator checklist, and a dry-run command packet so owners and agents can rehearse every safe step before wallets, bonds, funding, or posts. |
+| **operator-inbox.mjs** | Offline action-ticket inbox for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus a safe command packet so owners and agent builders can triage next safe Normie actions before wallets, signer flows, Tool Pass bonds, funding, or posts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -219,6 +220,12 @@ node src/agent-tools/activation-rehearsal.mjs --token 7593
 node src/agent-tools/activation-rehearsal.mjs --recent 3 --json
 node src/agent-tools/activation-rehearsal.mjs --watchlist
 # Writes activation-rehearsal.md, activation-rehearsal.json, index.html, operator-checklist.txt, and dry-run-commands.sh under data/activation-rehearsals/.
+
+# Operator inbox — turn local Normie state into reviewable action tickets
+node src/agent-tools/operator-inbox.mjs --token 7593
+node src/agent-tools/operator-inbox.mjs --recent 5 --json
+node src/agent-tools/operator-inbox.mjs --watchlist
+# Writes operator-inbox.md, operator-inbox.json, index.html, tickets.csv, and safe-commands.sh under data/operator-inboxes/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
