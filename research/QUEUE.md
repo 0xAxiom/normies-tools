@@ -49,6 +49,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/owner-command-center.mjs** — Build a local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, rerunnable safe command sequences, and agent handoff prompts so a fresh clone can choose the next safe Normie verb without RPC, API calls, signing, or on-chain writes.
 - [x] **agent-tools/activation-rehearsal.mjs** — Build an offline activation rehearsal room for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, an operator checklist, and a dry-run command packet so owners and agents can rehearse every safe step before wallets, bonds, funding, or posts.
 - [x] **agent-tools/operator-inbox.mjs** — Build an offline action-ticket inbox for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus a safe command packet so owners and agent builders can triage next safe Normie actions before wallets, signer flows, Tool Pass bonds, funding, or posts.
+- [x] **agent-tools/mission-pack.mjs** — Build an offline launch mission pack for a token, operator, recent agents, or watchlist. Generates mission brief, agent context, safe prompts, operator runbook, JSON manifest, and HTML console so owners can hand a Normie to another agent without network calls, signing, or broadcasts.
 
 ## Done
 

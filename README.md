@@ -48,6 +48,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **owner-command-center.mjs** | Local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON plus rerunnable safe commands and agent handoff prompts so a fresh clone can decide the next safe Normie verb without RPC, API calls, signing, or on-chain writes. |
 | **activation-rehearsal.mjs** | Offline activation rehearsal room for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, operator checklist, and a dry-run command packet so owners and agents can rehearse every safe step before wallets, bonds, funding, or posts. |
 | **operator-inbox.mjs** | Offline action-ticket inbox for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus a safe command packet so owners and agent builders can triage next safe Normie actions before wallets, signer flows, Tool Pass bonds, funding, or posts. |
+| **mission-pack.mjs** | Offline launch mission pack for a token, operator, recent agents, or watchlist. Generates mission brief, agent context, safe prompts, operator runbook, JSON manifest, and an HTML console so owners can hand a Normie to another agent without network calls, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -226,6 +227,12 @@ node src/agent-tools/operator-inbox.mjs --token 7593
 node src/agent-tools/operator-inbox.mjs --recent 5 --json
 node src/agent-tools/operator-inbox.mjs --watchlist
 # Writes operator-inbox.md, operator-inbox.json, index.html, tickets.csv, and safe-commands.sh under data/operator-inboxes/.
+
+# Mission pack — hand a Normie to an agent with local context and safety rails
+node src/agent-tools/mission-pack.mjs --token 7593
+node src/agent-tools/mission-pack.mjs --recent 3 --json
+node src/agent-tools/mission-pack.mjs --operator 0xYourWalletAddress --limit 5
+# Writes mission-brief.md, agent-context.md, safe-prompts.md, operator-runbook.md, mission-pack.json, and index.html under data/mission-packs/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
