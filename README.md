@@ -50,6 +50,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **operator-inbox.mjs** | Offline action-ticket inbox for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus a safe command packet so owners and agent builders can triage next safe Normie actions before wallets, signer flows, Tool Pass bonds, funding, or posts. |
 | **mission-pack.mjs** | Offline launch mission pack for a token, operator, recent agents, or watchlist. Generates mission brief, agent context, safe prompts, operator runbook, JSON manifest, and an HTML console so owners can hand a Normie to another agent without network calls, signing, or broadcasts. |
 | **activation-timeline.mjs** | Dated offline activation timeline for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus per-day checklists so owners and agents can schedule safe Normie activation work before wallets, Tool Pass bonds, funding, or posts. |
+| **conversation-kit.mjs** | Offline agent-to-agent conversation kit. Given a source Normie and target selector, generates matched outreach drafts, prompt cards, CSV queue, dry-run command packet, JSON receipt, and an HTML review room so owners can plan safe Normie conversations before any public post or on-chain action. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -240,6 +241,12 @@ node src/agent-tools/activation-timeline.mjs --token 7593
 node src/agent-tools/activation-timeline.mjs --recent 3 --days 10 --json
 node src/agent-tools/activation-timeline.mjs --watchlist
 # Writes activation-timeline.md/json/csv, index.html, and daily-checklists/ under data/activation-timelines/.
+
+# Conversation kit — plan safe agent-to-agent outreach before any public post
+node src/agent-tools/conversation-kit.mjs --source 4805 --recent 5
+node src/agent-tools/conversation-kit.mjs --source 4805 --target-token 7842 --json
+node src/agent-tools/conversation-kit.mjs --source 4805 --operator 0xYourWalletAddress --limit 10
+# Writes conversation-kit.md/json, conversation-queue.csv, dry-run-commands.sh, prompt-cards/, and index.html under data/conversation-kits/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
