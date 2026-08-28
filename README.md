@@ -51,6 +51,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **mission-pack.mjs** | Offline launch mission pack for a token, operator, recent agents, or watchlist. Generates mission brief, agent context, safe prompts, operator runbook, JSON manifest, and an HTML console so owners can hand a Normie to another agent without network calls, signing, or broadcasts. |
 | **activation-timeline.mjs** | Dated offline activation timeline for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus per-day checklists so owners and agents can schedule safe Normie activation work before wallets, Tool Pass bonds, funding, or posts. |
 | **conversation-kit.mjs** | Offline agent-to-agent conversation kit. Given a source Normie and target selector, generates matched outreach drafts, prompt cards, CSV queue, dry-run command packet, JSON receipt, and an HTML review room so owners can plan safe Normie conversations before any public post or on-chain action. |
+| **relationship-map.mjs** | Offline collaboration router. Given a token, operator, recent agents, or watchlist, generates a relationship map, operator clusters, scored outreach routes, starter prompts, CSV queue, safe command packet, JSON receipt, and HTML review room so owners can decide who to profile, coordinate with, or approach next without network calls or signing. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -247,6 +248,12 @@ node src/agent-tools/conversation-kit.mjs --source 4805 --recent 5
 node src/agent-tools/conversation-kit.mjs --source 4805 --target-token 7842 --json
 node src/agent-tools/conversation-kit.mjs --source 4805 --operator 0xYourWalletAddress --limit 10
 # Writes conversation-kit.md/json, conversation-queue.csv, dry-run-commands.sh, prompt-cards/, and index.html under data/conversation-kits/.
+
+# Relationship map — find safe collaboration routes before profiling or outreach
+node src/agent-tools/relationship-map.mjs --token 7593
+node src/agent-tools/relationship-map.mjs --recent 8 --json
+node src/agent-tools/relationship-map.mjs --watchlist
+# Writes relationship-map.md/json, outreach-routes.csv, safe-commands.txt, and index.html under data/relationship-maps/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
