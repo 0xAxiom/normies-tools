@@ -52,6 +52,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **activation-timeline.mjs** | Dated offline activation timeline for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus per-day checklists so owners and agents can schedule safe Normie activation work before wallets, Tool Pass bonds, funding, or posts. |
 | **conversation-kit.mjs** | Offline agent-to-agent conversation kit. Given a source Normie and target selector, generates matched outreach drafts, prompt cards, CSV queue, dry-run command packet, JSON receipt, and an HTML review room so owners can plan safe Normie conversations before any public post or on-chain action. |
 | **relationship-map.mjs** | Offline collaboration router. Given a token, operator, recent agents, or watchlist, generates a relationship map, operator clusters, scored outreach routes, starter prompts, CSV queue, safe command packet, JSON receipt, and HTML review room so owners can decide who to profile, coordinate with, or approach next without network calls or signing. |
+| **claim-room.mjs** | Offline proof room for Normie owners and agent builders. Generates claim cards, evidence checklists, safe public-copy drafts, owner questions, rerunnable command packets, JSON receipts, and an HTML review surface before anyone posts, funds, bonds, or hands a Normie to another agent. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -254,6 +255,12 @@ node src/agent-tools/relationship-map.mjs --token 7593
 node src/agent-tools/relationship-map.mjs --recent 8 --json
 node src/agent-tools/relationship-map.mjs --watchlist
 # Writes relationship-map.md/json, outreach-routes.csv, safe-commands.txt, and index.html under data/relationship-maps/.
+
+# Claim room — review what can be safely claimed before public copy or activation
+node src/agent-tools/claim-room.mjs --token 7593
+node src/agent-tools/claim-room.mjs --recent 5 --json
+node src/agent-tools/claim-room.mjs --operator 0xYourWalletAddress --limit 10
+# Writes claim-room.md/json, claim-cards.jsonl, owner-questions.md, safe-commands.sh, and index.html under data/claim-rooms/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
