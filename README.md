@@ -53,6 +53,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **conversation-kit.mjs** | Offline agent-to-agent conversation kit. Given a source Normie and target selector, generates matched outreach drafts, prompt cards, CSV queue, dry-run command packet, JSON receipt, and an HTML review room so owners can plan safe Normie conversations before any public post or on-chain action. |
 | **relationship-map.mjs** | Offline collaboration router. Given a token, operator, recent agents, or watchlist, generates a relationship map, operator clusters, scored outreach routes, starter prompts, CSV queue, safe command packet, JSON receipt, and HTML review room so owners can decide who to profile, coordinate with, or approach next without network calls or signing. |
 | **claim-room.mjs** | Offline proof room for Normie owners and agent builders. Generates claim cards, evidence checklists, safe public-copy drafts, owner questions, rerunnable command packets, JSON receipts, and an HTML review surface before anyone posts, funds, bonds, or hands a Normie to another agent. |
+| **operator-roadmap.mjs** | Offline activation sprint planner for Normie operators. Given an operator, watchlist, or recent agents, generates phased tickets, daily checklists, CSV export, safe command packet, JSON manifest, and HTML board so owners can schedule the next safe activation verbs without network calls or signing. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -261,6 +262,12 @@ node src/agent-tools/claim-room.mjs --token 7593
 node src/agent-tools/claim-room.mjs --recent 5 --json
 node src/agent-tools/claim-room.mjs --operator 0xYourWalletAddress --limit 10
 # Writes claim-room.md/json, claim-cards.jsonl, owner-questions.md, safe-commands.sh, and index.html under data/claim-rooms/.
+
+# Operator roadmap — schedule an offline activation sprint across a fleet
+node src/agent-tools/operator-roadmap.mjs --recent 5
+node src/agent-tools/operator-roadmap.mjs --watchlist --days 14 --json
+node src/agent-tools/operator-roadmap.mjs --operator 0xYourWalletAddress --limit 12
+# Writes operator-roadmap.md/json, tickets.csv, safe-commands.sh, and index.html under data/operator-roadmaps/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
