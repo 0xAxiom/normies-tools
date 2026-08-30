@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normies Activation Audit</title>
+<style>
+:root { color-scheme: dark; --bg:#111; --panel:#191919; --ink:#e8e4dc; --muted:#a8a096; --line:#333; --block:#ff8b8b; --warn:#f2c46d; --ok:#9bd28f; }
+body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--ink); }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 20px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 16px 0; }
+h1, h2 { margin: 0 0 12px; } .muted { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.big { font-size: 28px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+.block { color: var(--block); } .warn { color: var(--warn); } .pass { color: var(--ok); }
+code { color: var(--ink); background: #0b0b0b; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body><main>
+<h1>Normies Activation Audit</h1>
+<p class="muted">Generated 2026-08-30T04:36:54.396Z. Offline only: no RPC, no API calls, no signing, no broadcasts.</p>
+<section class="grid">
+  <div class="card"><div class="muted">Status</div><div class="big block">BLOCK</div></div>
+  <div class="card"><div class="muted">Targets</div><div class="big">1</div></div>
+  <div class="card"><div class="muted">Files</div><div class="big">5</div></div>
+  <div class="card"><div class="muted">Blocks</div><div class="big block">1</div></div>
+  <div class="card"><div class="muted">Warnings</div><div class="big warn">3</div></div>
+</section>
+<section><h2>Next verb</h2><p>fix blocked command or copy hazards before handoff</p></section>
+<section><h2>Findings</h2><table><thead><tr><th>Target</th><th>Severity</th><th>Rule</th><th>Location</th><th>Message</th></tr></thead><tbody>
+<tr><td><code>data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z</code></td><td class="block">block</td><td>private-key</td><td>operator-roadmap.md</td><td>Secret or signer material is referenced.</td></tr>
+<tr><td><code>data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z</code></td><td class="warn">warn</td><td>unsafe-funding-verb</td><td>operator-roadmap.md</td><td>Funding or irreversible action language needs explicit dry-run framing.</td></tr>
+<tr><td><code>data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z</code></td><td class="warn">warn</td><td>unsafe-funding-verb</td><td>safe-commands.sh</td><td>Funding or irreversible action language needs explicit dry-run framing.</td></tr>
+<tr><td><code>data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z</code></td><td class="warn">warn</td><td>unsafe-funding-verb</td><td>tickets.csv</td><td>Funding or irreversible action language needs explicit dry-run framing.</td></tr>
+</tbody></table></section>
+<section><h2>Targets</h2>
+<p><strong>data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z</strong><br>Status: BLOCK<br>Kind: operator-roadmaps<br>JSON receipt: data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/operator-roadmap.json<br>Token evidence: 8511, 4501</p>
+</section>
+</main></body></html>
