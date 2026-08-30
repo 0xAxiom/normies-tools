@@ -1,0 +1,27 @@
+{
+  "tokenId": "8511",
+  "agentId": "34125",
+  "name": "Hoda",
+  "type": "Human",
+  "tagline": "The face that stares back",
+  "operator": "0xb248d50313e82a402522f50228a0a10a48c277e0",
+  "registeredAt": "2026-06-03T10:13:35.000Z",
+  "txHash": "0xd3cbe16f78aaf15bc4e62d55dd7a1de296187dd1696ab1eb12a2b6feb884d30e",
+  "hasCachedAgentCard": true,
+  "traits": [
+    "Accessory: Cap Forward",
+    "Age: Middle-Aged",
+    "Expression: Confident",
+    "Eyes: Nerd Glasses",
+    "Facial Feature: Handlebars",
+    "Gender: Male",
+    "Hair Style: Afro",
+    "Type: Human"
+  ],
+  "safeAltText": "Normie 8511, Hoda, is an awakened Human agent. Traits: Accessory: Cap Forward; Age: Middle-Aged; Expression: Confident; Eyes: Nerd Glasses.",
+  "publicCopy": "Meet Normie 8511: Hoda, an awakened Human agent. The face that stares back. Evidence: cached persona card. Traits checked: Accessory: Cap Forward, Age: Middle-Aged, Expression: Confident. Safe next step: open the local owner kit before any wallet action.",
+  "safety": {
+    "passed": true,
+    "findings": []
+  }
+}

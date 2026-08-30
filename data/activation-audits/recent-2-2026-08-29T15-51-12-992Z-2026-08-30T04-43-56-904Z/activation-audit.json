@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-08-30T04:43:58.186Z",
+  "scope": [
+    "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z"
+  ],
+  "summary": {
+    "targets": 1,
+    "safe": 0,
+    "blocks": 1,
+    "warnings": 3,
+    "files": 5,
+    "status": "BLOCK",
+    "nextVerb": "fix blocked command or copy hazards before handoff"
+  },
+  "results": [
+    {
+      "target": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z",
+      "kind": "operator-roadmaps",
+      "safe": false,
+      "status": "BLOCK",
+      "blocks": 1,
+      "warnings": 3,
+      "files": 5,
+      "provenance": {
+        "receipt": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/operator-roadmap.json",
+        "receiptParsed": true,
+        "tokenIds": [
+          "8511",
+          "4501"
+        ],
+        "operators": [
+          "0xa0f95d567e516cd62780f712b5b03e6c5a720815",
+          "0x5b589717c23302ce635fffab0513d42493574040",
+          "0xb248d50313e82a402522f50228a0a10a48c277e0",
+          "0xd3cbe16f78aaf15bc4e62d55dd7a1de296187dd1",
+          "0x9b67dc4265bb72081bac39f32ced1eed442a1092",
+          "0x85662dea2be474a456dd07de5841d05c75ff4d7f"
+        ],
+        "operatorCount": 6,
+        "safeMarkerCount": 6
+      },
+      "findings": [
+        {
+          "severity": "block",
+          "rule": "private-key",
+          "location": "operator-roadmap.md",
+          "message": "Secret or signer material is referenced.",
+          "excerpt": "r/operator signs elsewhere. - Do not use legacy live flags, local private keys, wallet.env, or bypass environment variables."
+        },
+        {
+          "severity": "warn",
+          "rule": "unsafe-funding-verb",
+          "location": "operator-roadmap.md",
+          "message": "Funding or irreversible action language needs explicit dry-run framing.",
+          "excerpt": "igning, broadcasts, token movement, or live flags ### 8511-4: Review Tool Pass bond path for Hoda - Phase: account-setup - Command: node src/agent-tools/toolpass-bond.mjs 8511 - Done when: Permanent bond warning and dry"
+        },
+        {
+          "severity": "warn",
+          "rule": "unsafe-funding-verb",
+          "location": "safe-commands.sh",
+          "message": "Funding or irreversible action language needs explicit dry-run framing.",
+          "excerpt": "da node src/agent-tools/activation-planner.mjs 8511 # 8511-4: Review Tool Pass bond path for Hoda node src/agent-tools/toolpass-bond.mjs 8511 # 8511-5: Draft handoff material for Hoda node src/agent-tools/agent-brief.m"
+        },
+        {
+          "severity": "warn",
+          "rule": "unsafe-funding-verb",
+          "location": "tickets.csv",
+          "message": "Funding or irreversible action language needs explicit dry-run framing.",
+          "excerpt": "\"8511-4\",\"8511\",\"Hoda\",\"account-setup\",\"account-missing\",\"5\",\"Review Tool Pass bond path for Hoda\",\"node src/agent-tools/toolpass-bond.mjs 8511\",\"Permanent bond warning and dry-run transfer payload are understood.\" \"851"
+        }
+      ],
+      "fileRows": [
+        {
+          "path": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/index.html",
+          "bytes": 3544,
+          "sha256": "60641e4c287ec177f97c901b31db4fa0610aa1df50d42862b4596038dd8f4a55",
+          "lines": 29
+        },
+        {
+          "path": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/operator-roadmap.json",
+          "bytes": 9326,
+          "sha256": "0bdf6b98e1a65d28f2f302b3c6e492522f2f17926e26aa725c62475c5d282646",
+          "lines": 325
+        },
+        {
+          "path": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/operator-roadmap.md",
+          "bytes": 4033,
+          "sha256": "aff54717b384b526176d679caf9ae4b75789607e83836bb024b9bdcd8ed2cfec",
+          "lines": 94
+        },
+        {
+          "path": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/safe-commands.sh",
+          "bytes": 1056,
+          "sha256": "0095c3b3dfa420dc6e49a5c2384445b7bc16f592594ad715934f6309e3d80080",
+          "lines": 36
+        },
+        {
+          "path": "data/operator-roadmaps/recent-2-2026-08-29T15-51-12-992Z/tickets.csv",
+          "bytes": 2184,
+          "sha256": "7b7db8440f065d586a588c0f6f34056bb20e257c6a0cff661249ac0853669f6d",
+          "lines": 12
+        }
+      ]
+    }
+  ],
+  "safety": {
+    "mode": "offline audit only",
+    "noRpc": true,
+    "noApiCalls": true,
+    "noSigning": true,
+    "noBroadcasts": true,
+    "hardStops": [
+      "no private keys",
+      "no live flags",
+      "no token movement",
+      "no direct botchan/cast send"
+    ]
+  }
+}

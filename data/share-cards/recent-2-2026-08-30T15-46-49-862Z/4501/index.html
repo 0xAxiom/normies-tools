@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semin #4501 share card</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101112; --panel:#181a1c; --ink:#e5e1d8; --muted:#9d998f; --line:#2b2e31; --accent:#c7b98b; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width:860px; margin:0 auto; padding:40px 20px; }
+    .card { border:1px solid var(--line); background:var(--panel); padding:24px; border-radius:18px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-size:12px; }
+    h1 { margin:.25rem 0 0; font-size:42px; line-height:1; }
+    p.copy { font-size:19px; color:var(--ink); }
+    dl { display:grid; grid-template-columns:140px 1fr; gap:10px 16px; }
+    dt { color:var(--muted); } dd { margin:0; overflow-wrap:anywhere; }
+    li { margin:.35rem 0; }
+    code { background:#0b0c0d; padding:.15rem .35rem; border-radius:6px; }
+    footer { color:var(--muted); margin-top:20px; font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <article class="card">
+    <div class="eyebrow">Normies share card</div>
+    <h1>Semin <span style="color:var(--muted)">#4501</span></h1>
+    <p class="copy">Meet Normie 4501: Semin, an awakened Human agent. Pixel-born philosopher. Evidence: cached persona card. Traits checked: Accessory: Beanie, Age: Young, Expression: Neutral. Safe next step: open the local owner kit before any wallet action.</p>
+    <dl>
+      <dt>Agent ID</dt><dd>34124</dd>
+      <dt>Type</dt><dd>Human</dd>
+      <dt>Registered</dt><dd>2026-06-03T08:43:47.000Z</dd>
+      <dt>Operator</dt><dd>0x9b67dc4265bb72081bac39f32ced1eed442a1092</dd>
+      <dt>Persona cache</dt><dd>yes</dd>
+    </dl>
+    <h2>Alt text</h2>
+    <p>Normie 4501, Semin, is an awakened Human agent. Traits: Accessory: Beanie; Age: Young; Expression: Neutral; Eyes: Horned Rim Glasses.</p>
+    <h2>Traits</h2>
+    <ul><li>Accessory: Beanie</li>
+<li>Age: Young</li>
+<li>Expression: Neutral</li>
+<li>Eyes: Horned Rim Glasses</li>
+<li>Facial Feature: Spots</li>
+<li>Gender: Non-Binary</li>
+<li>Hair Style: Curly Hair</li>
+<li>Type: Human</li></ul>
+    <h2>Safe next commands</h2>
+    <ul>
+      <li><code>node src/agent-tools/owner-kit.mjs --token 4501</code></li>
+      <li><code>node src/agent-tools/agent-brief.mjs 4501</code></li>
+      <li><code>node src/agent-tools/claim-room.mjs --token 4501</code></li>
+    </ul>
+  </article>
+  <footer>No signing, broadcasts, token movement, live flags, API calls, RPC calls, or secret reads.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "tokenId": "7593",
+  "agentId": "32811",
+  "name": "Mine",
+  "type": "Human",
+  "tagline": "Awakened Human Normie with local census evidence",
+  "operator": "0x523eff3db03938eaa31a5a6fbd41e3b9d23edde5",
+  "registeredAt": "2026-05-16T21:48:59.000Z",
+  "txHash": "0x767edfd723da9904a1cc311c8be7398e72713fbed69bf32903aaade62aa48818",
+  "hasCachedAgentCard": false,
+  "traits": [],
+  "safeAltText": "Normie 7593, Mine, is an awakened Human agent. Traits are not cached locally yet.",
+  "publicCopy": "Meet Normie 7593: Mine, an awakened Human agent. Awakened Human Normie with local census evidence. Evidence: local census row. Profile needs a persona cache before deeper voice claims. Safe next step: open the local owner kit before any wallet action.",
+  "safety": {
+    "passed": true,
+    "findings": []
+  }
+}

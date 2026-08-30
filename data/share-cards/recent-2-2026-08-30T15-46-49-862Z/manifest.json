@@ -1,0 +1,62 @@
+{
+  "tool": "share-card.mjs",
+  "generatedAt": "2026-08-30T15:46:49.862Z",
+  "selector": {
+    "recent": 2
+  },
+  "count": 2,
+  "cachedCardsUsed": 2,
+  "sources": {
+    "census": "data/census/2026-06-03.json",
+    "agentCards": "data/agent-cards"
+  },
+  "safety": {
+    "publicCopyAudit": "passed",
+    "blockedPatterns": [
+      "price-prediction",
+      "trade-advice",
+      "funds-instruction",
+      "private-info",
+      "dash-glyph",
+      "shell-meta",
+      "placeholder-url"
+    ],
+    "noRpc": true,
+    "noApi": true,
+    "noSigning": true,
+    "noBroadcasts": true,
+    "noSecrets": true
+  },
+  "outputs": [
+    {
+      "tokenId": "8511",
+      "files": [
+        "share-card.json",
+        "share-card.md",
+        "public-copy.txt",
+        "alt-text.txt",
+        "index.html"
+      ],
+      "copyHash": "f8e0bda5cc2fc09fb56bb621b4adb4d7ca6c8686bb1d5f0937a4736cd2fe0b30"
+    },
+    {
+      "tokenId": "4501",
+      "files": [
+        "share-card.json",
+        "share-card.md",
+        "public-copy.txt",
+        "alt-text.txt",
+        "index.html"
+      ],
+      "copyHash": "8e209fd16b42c7bc9ba1b4298b4b95f531dbf63d94c3f8b009fd9b90989bfc35"
+    },
+    {
+      "kind": "gallery",
+      "files": [
+        "index.html",
+        "share-cards.md",
+        "manifest.json"
+      ]
+    }
+  ]
+}

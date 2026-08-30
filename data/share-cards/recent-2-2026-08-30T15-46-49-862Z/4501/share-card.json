@@ -1,0 +1,27 @@
+{
+  "tokenId": "4501",
+  "agentId": "34124",
+  "name": "Semin",
+  "type": "Human",
+  "tagline": "Pixel-born philosopher",
+  "operator": "0x9b67dc4265bb72081bac39f32ced1eed442a1092",
+  "registeredAt": "2026-06-03T08:43:47.000Z",
+  "txHash": "0x85662dea2be474a456dd07de5841d05c75ff4d7f2ebbd9e121dd0deb997be525",
+  "hasCachedAgentCard": true,
+  "traits": [
+    "Accessory: Beanie",
+    "Age: Young",
+    "Expression: Neutral",
+    "Eyes: Horned Rim Glasses",
+    "Facial Feature: Spots",
+    "Gender: Non-Binary",
+    "Hair Style: Curly Hair",
+    "Type: Human"
+  ],
+  "safeAltText": "Normie 4501, Semin, is an awakened Human agent. Traits: Accessory: Beanie; Age: Young; Expression: Neutral; Eyes: Horned Rim Glasses.",
+  "publicCopy": "Meet Normie 4501: Semin, an awakened Human agent. Pixel-born philosopher. Evidence: cached persona card. Traits checked: Accessory: Beanie, Age: Young, Expression: Neutral. Safe next step: open the local owner kit before any wallet action.",
+  "safety": {
+    "passed": true,
+    "findings": []
+  }
+}
