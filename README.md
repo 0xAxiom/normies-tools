@@ -54,6 +54,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **relationship-map.mjs** | Offline collaboration router. Given a token, operator, recent agents, or watchlist, generates a relationship map, operator clusters, scored outreach routes, starter prompts, CSV queue, safe command packet, JSON receipt, and HTML review room so owners can decide who to profile, coordinate with, or approach next without network calls or signing. |
 | **claim-room.mjs** | Offline proof room for Normie owners and agent builders. Generates claim cards, evidence checklists, safe public-copy drafts, owner questions, rerunnable command packets, JSON receipts, and an HTML review surface before anyone posts, funds, bonds, or hands a Normie to another agent. |
 | **operator-roadmap.mjs** | Offline activation sprint planner for Normie operators. Given an operator, watchlist, or recent agents, generates phased tickets, daily checklists, CSV export, safe command packet, JSON manifest, and HTML board so owners can schedule the next safe activation verbs without network calls or signing. |
+| **share-card.mjs** | Offline public-safe share card generator for a token, operator, or recent agents. Generates HTML/Markdown/JSON cards, alt text, and short public-copy drafts so owners can prepare a first public profile surface without network calls, signing, broadcasts, or unsafe claims. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -268,6 +269,12 @@ node src/agent-tools/operator-roadmap.mjs --recent 5
 node src/agent-tools/operator-roadmap.mjs --watchlist --days 14 --json
 node src/agent-tools/operator-roadmap.mjs --operator 0xYourWalletAddress --limit 12
 # Writes operator-roadmap.md/json, tickets.csv, safe-commands.sh, and index.html under data/operator-roadmaps/.
+
+# Share card — prepare public-safe profile cards before posting or handoff
+node src/agent-tools/share-card.mjs --token 7593
+node src/agent-tools/share-card.mjs --recent 5 --json
+node src/agent-tools/share-card.mjs --operator 0xYourWalletAddress --limit 8
+# Writes per-token HTML/Markdown/JSON cards, alt text, public-copy drafts, and a gallery under data/share-cards/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
