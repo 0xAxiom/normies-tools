@@ -67,7 +67,23 @@ curl -s -X POST "https://api.bankr.bot/agent/prompt" \
 
 `awaken.mjs` currently has no `--encode-only` mode, and `--send` uses a local signer path. Treat dry-run output as the only approved source for Bankr calldata.
 
-### Bankr response contract
+### Bankr handoff + response contract
+
+The Bankr prompt is a transaction handoff, not a second awakening instruction. Copy only the dry-run `to:` and `calldata:` emitted by `node scripts/awaken.mjs <tokenId>` and name the chain explicitly as Ethereum mainnet. If the dry-run `to` is not the mainnet Adapter8004 proxy (`0xde152AfB7db5373F34876E1499fbD893A82dD336`), if calldata does not start with the Adapter8004 `register` selector (`0xb68ca002`), or if the prompt would ask Bankr to infer the token/contract/agentURI itself, stop with a blocked handoff receipt.
+
+```json
+{
+  "bankr_handoff_status": "ready|blocked",
+  "chain": "ethereum-mainnet",
+  "token_id": "7593",
+  "to": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
+  "calldata_prefix": "0xb68ca002",
+  "value": "0",
+  "bankr_prompt_uses_exact_to_and_calldata": true,
+  "local_signer_or_send_path_allowed": false,
+  "blocker_reason": null
+}
+```
 
 Do **not** treat a successful Bankr API response as a completed awakening unless the response includes a transaction hash. If Bankr returns prose, a queued status, or a tool-call receipt without `txHash` / `transactionHash` / `hash`, stop and report `bankr_status: submitted_unverified` with the copied `to`, `calldata`, and raw Bankr status; do not invent an `agentId` or claim the Normie is awakened.
 
