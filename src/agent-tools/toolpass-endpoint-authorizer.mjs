@@ -11,6 +11,7 @@
  * Usage:
  *   node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner 0x... --endpoint axiom.premium.mcp
  *   node src/agent-tools/toolpass-endpoint-authorizer.mjs --snapshot data/watchlist/snapshots/latest.json --owner 0x... --endpoint axiom.premium.mcp --json
+ *   node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner 0x... --endpoint axiom.premium.mcp --require-type Tool --json
  *   node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner 0x... --endpoint axiom.premium.mcp --simulate-transfer 7593:0xabc...
  *   node src/agent-tools/toolpass-endpoint-authorizer.mjs --self-test
  */
@@ -34,8 +35,8 @@ const DEFAULT_POLICY = Object.freeze({
 
 function usage() {
   console.log(`Usage:
-  node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner <0xWallet> --endpoint <endpointId> [--json] [--policy <file>] [--simulate-transfer <tokenId:0xOwner>]
-  node src/agent-tools/toolpass-endpoint-authorizer.mjs --snapshot <path> --owner <0xWallet> --endpoint <endpointId> [--json] [--policy <file>] [--simulate-transfer <tokenId:0xOwner>]
+  node src/agent-tools/toolpass-endpoint-authorizer.mjs --latest --owner <0xWallet> --endpoint <endpointId> [--json] [--policy <file>] [--require-type <AgentType>] [--simulate-transfer <tokenId:0xOwner>]
+  node src/agent-tools/toolpass-endpoint-authorizer.mjs --snapshot <path> --owner <0xWallet> --endpoint <endpointId> [--json] [--policy <file>] [--require-type <AgentType>] [--simulate-transfer <tokenId:0xOwner>]
   node src/agent-tools/toolpass-endpoint-authorizer.mjs --self-test
 
 Offline endpoint entitlement check for Tool-Pass-bound Normies.
@@ -49,6 +50,7 @@ function parseArgs(argv) {
     owner: null,
     endpoint: null,
     policy: null,
+    requireType: null,
     simulateTransfer: null,
     json: false,
     selfTest: false,
@@ -61,6 +63,7 @@ function parseArgs(argv) {
     else if (a === "--owner") opts.owner = requireValue(argv, ++i, a);
     else if (a === "--endpoint") opts.endpoint = requireValue(argv, ++i, a);
     else if (a === "--policy") opts.policy = requireValue(argv, ++i, a);
+    else if (a === "--require-type") opts.requireType = requireValue(argv, ++i, a);
     else if (a === "--simulate-transfer") opts.simulateTransfer = parseTransfer(requireValue(argv, ++i, a));
     else if (a === "--json") opts.json = true;
     else if (a === "--self-test") opts.selfTest = true;
@@ -94,6 +97,10 @@ function isAddress(v) {
 
 function normalizeAddress(v) {
   return String(v || "").toLowerCase();
+}
+
+function normalizeType(v) {
+  return String(v || "").trim().toLowerCase();
 }
 
 function short(v) {
@@ -170,6 +177,7 @@ function premiumHolder(agent) {
 
 function authorize(snapshotPath, snapshot, opts, policy) {
   const owner = normalizeAddress(opts.owner);
+  const requiredType = normalizeType(opts.requireType);
   const endpoints = new Set(policy.premiumEndpoints);
   const endpointAllowedByPolicy = endpoints.has(opts.endpoint);
   const original = snapshot.agents.map(normalizeAgent);
@@ -177,20 +185,28 @@ function authorize(snapshotPath, snapshot, opts, policy) {
   const holders = agents
     .map(agent => ({ ...agent, access: premiumHolder(agent) }))
     .filter(agent => agent.access.premium);
-  const matches = endpointAllowedByPolicy
+  const ownerMatches = endpointAllowedByPolicy
     ? holders.filter(agent => normalizeAddress(agent.access.holder) === owner)
     : [];
+  const matches = requiredType
+    ? ownerMatches.filter(agent => normalizeType(agent.type) === requiredType)
+    : ownerMatches;
   const allowed = endpointAllowedByPolicy && matches.length > 0;
   const reason = !endpointAllowedByPolicy
     ? "Endpoint is not in the premium endpoint policy"
     : allowed
-      ? "Owner holds at least one Tool-Pass-bound Normie for this endpoint"
-      : "Owner does not currently hold a Tool-Pass-bound Normie";
+      ? (requiredType
+        ? `Owner holds at least one Tool-Pass-bound ${opts.requireType} Normie for this endpoint`
+        : "Owner holds at least one Tool-Pass-bound Normie for this endpoint")
+      : requiredType && ownerMatches.length > 0
+        ? `Owner holds Tool-Pass-bound Normies, but none match required type: ${opts.requireType}`
+        : "Owner does not currently hold a Tool-Pass-bound Normie";
   return {
     ok: true,
     allowed,
     owner: opts.owner,
     endpoint: opts.endpoint,
+    requiredType: opts.requireType || null,
     reason,
     snapshotPath,
     timestamp: snapshot.timestamp || null,
@@ -213,9 +229,11 @@ function authorize(snapshotPath, snapshot, opts, policy) {
       "X-Axiom-ToolPass-Access": "premium",
       "X-Axiom-ToolPass-Endpoint": opts.endpoint,
       "X-Axiom-ToolPass-Normie": matches[0]?.tokenId || "",
+      "X-Axiom-ToolPass-Normie-Type": matches[0]?.type || "",
     } : {
       "X-Axiom-ToolPass-Access": "none",
       "X-Axiom-ToolPass-Endpoint": opts.endpoint,
+      ...(opts.requireType ? { "X-Axiom-ToolPass-Required-Type": opts.requireType } : {}),
     },
   };
 }
@@ -225,6 +243,7 @@ function renderText(report) {
   lines.push("Normies Tool Pass endpoint authorizer — offline entitlement");
   lines.push(`Decision: ${report.allowed ? "ALLOW premium" : "DENY premium"}`);
   lines.push(`Owner: ${short(report.owner)} | Endpoint: ${report.endpoint}`);
+  if (report.requiredType) lines.push(`Required Normie type: ${report.requiredType}`);
   lines.push(`Reason: ${report.reason}`);
   lines.push(`Snapshot: ${report.snapshotPath}`);
   lines.push(`Checked: ${report.checked} | Premium holders: ${report.premiumHolderCount} | Matches: ${report.matchedTokenIds.join(",") || "none"}`);
@@ -241,25 +260,29 @@ function runSelfTest() {
   const fixture = {
     timestamp: "fixture",
     agents: [
-      { tokenId: 1, name: "Bound", owner, tba, awakened: true, toolPassCount: 1 },
-      { tokenId: 2, name: "Unbound", owner, tba, awakened: true, toolPassCount: 0 },
-      { tokenId: 3, name: "Malformed", owner, tba: "not-an-address", awakened: true, toolPassCount: 1 },
+      { tokenId: 1, name: "Bound", type: "Tool", owner, tba, awakened: true, toolPassCount: 1 },
+      { tokenId: 2, name: "Unbound", type: "Lore", owner, tba, awakened: true, toolPassCount: 0 },
+      { tokenId: 3, name: "Malformed", type: "Tool", owner, tba: "not-an-address", awakened: true, toolPassCount: 1 },
     ],
   };
   const policy = DEFAULT_POLICY;
   const endpoint = "axiom.premium.mcp";
   const errors = [];
   const boundOwner = authorize("fixture.json", fixture, { owner, endpoint }, policy);
+  const typeMatched = authorize("fixture.json", fixture, { owner, endpoint, requireType: "tool" }, policy);
+  const typeMismatched = authorize("fixture.json", fixture, { owner, endpoint, requireType: "Lore" }, policy);
   const unknownEndpoint = authorize("fixture.json", fixture, { owner, endpoint: "axiom.free.status" }, policy);
   const strangerCheck = authorize("fixture.json", fixture, { owner: stranger, endpoint }, policy);
   const afterTransferOld = authorize("fixture.json", fixture, { owner, endpoint, simulateTransfer: { tokenId: "1", owner: nextOwner } }, policy);
   const afterTransferNew = authorize("fixture.json", fixture, { owner: nextOwner, endpoint, simulateTransfer: { tokenId: "1", owner: nextOwner } }, policy);
   if (!boundOwner.allowed || boundOwner.matchedTokenIds.join(",") !== "1") errors.push("bound owner should be allowed by token #1 only");
+  if (!typeMatched.allowed || typeMatched.requiredType !== "tool" || typeMatched.matchedTokenIds.join(",") !== "1") errors.push("required type should allow matching Tool-type bound Normie");
+  if (typeMismatched.allowed || typeMismatched.reason !== "Owner holds Tool-Pass-bound Normies, but none match required type: Lore") errors.push("required type should deny non-matching bound Normie type");
   if (unknownEndpoint.allowed) errors.push("unknown endpoint must deny even for a bound owner");
   if (strangerCheck.allowed) errors.push("stranger must not be allowed");
   if (afterTransferOld.allowed) errors.push("previous owner must lose access after simulated transfer");
   if (!afterTransferNew.allowed || afterTransferNew.matchedTokenIds.join(",") !== "1") errors.push("new owner should gain access after simulated transfer");
-  return { ok: errors.length === 0, errors, cases: 5 };
+  return { ok: errors.length === 0, errors, cases: 7 };
 }
 
 function main() {
