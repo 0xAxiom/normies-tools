@@ -79,11 +79,15 @@ The Bankr prompt is a transaction handoff, not a second awakening instruction. C
   "to": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
   "calldata_prefix": "0xb68ca002",
   "value": "0",
+  "bankr_prompt_chain_explicit": true,
   "bankr_prompt_uses_exact_to_and_calldata": true,
+  "bankr_prompt_requests_bankr_inference": false,
   "local_signer_or_send_path_allowed": false,
   "blocker_reason": null
 }
 ```
+
+Treat `bankr_handoff_status` as `ready` only when the prompt names Ethereum mainnet, pastes the exact dry-run `to` and `calldata`, sets `value=0`, and does not ask Bankr to infer the token, contract, chain, method, or agentURI. Missing or inferred fields are a blocked handoff, not a best-effort prompt.
 
 Do **not** treat a successful Bankr API response as a completed awakening unless the response includes a transaction hash. If Bankr returns prose, a queued status, or a tool-call receipt without `txHash` / `transactionHash` / `hash`, stop and report `bankr_status: submitted_unverified` with the copied `to`, `calldata`, and raw Bankr status; do not invent an `agentId` or claim the Normie is awakened.
 
