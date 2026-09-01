@@ -55,6 +55,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **claim-room.mjs** | Offline proof room for Normie owners and agent builders. Generates claim cards, evidence checklists, safe public-copy drafts, owner questions, rerunnable command packets, JSON receipts, and an HTML review surface before anyone posts, funds, bonds, or hands a Normie to another agent. |
 | **operator-roadmap.mjs** | Offline activation sprint planner for Normie operators. Given an operator, watchlist, or recent agents, generates phased tickets, daily checklists, CSV export, safe command packet, JSON manifest, and HTML board so owners can schedule the next safe activation verbs without network calls or signing. |
 | **share-card.mjs** | Offline public-safe share card generator for a token, operator, or recent agents. Generates HTML/Markdown/JSON cards, alt text, and short public-copy drafts so owners can prepare a first public profile surface without network calls, signing, broadcasts, or unsafe claims. |
+| **service-playbook.mjs** | Offline agent-service product planner for a token, operator, recent agents, or watchlist. Generates route specs, MCP-style tool manifests, eval checklists, risk ledgers, prompts, safe commands, and an HTML review site so owners can turn a Normie into a bounded local service before coding, posting, signing, or funding. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -275,6 +276,13 @@ node src/agent-tools/share-card.mjs --token 7593
 node src/agent-tools/share-card.mjs --recent 5 --json
 node src/agent-tools/share-card.mjs --operator 0xYourWalletAddress --limit 8
 # Writes per-token HTML/Markdown/JSON cards, alt text, public-copy drafts, and a gallery under data/share-cards/.
+
+# Service playbook — turn a Normie into a bounded local agent-service plan
+node src/agent-tools/service-playbook.mjs --token 7593 --theme support
+node src/agent-tools/service-playbook.mjs --recent 3 --theme activation --json
+node src/agent-tools/service-playbook.mjs --watchlist --theme collab
+# Writes route specs, MCP-style manifests, eval checklists, risk ledgers, prompts,
+# safe commands, and an HTML review site under data/service-playbooks/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"

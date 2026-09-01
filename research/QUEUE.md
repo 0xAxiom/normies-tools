@@ -56,6 +56,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/claim-room.mjs** — Build an offline proof room for owners and agent builders. Given a token, operator, recent agents, or watchlist, generates claim cards, evidence checklists, safe public-copy drafts, owner questions, JSONL receipts, safe command packets, and an HTML review surface so users can decide what is locally provable before posting, funding, bonding, or agent handoff.
 - [x] **agent-tools/operator-roadmap.mjs** — Build an offline activation sprint planner for operators. Given an operator, recent agents, or watchlist, generates phased tickets, daily checklists, CSV export, safe command packet, JSON manifest, and HTML board so owners can schedule the next safe activation verbs without network calls, signing, or broadcasts.
 - [x] **agent-tools/share-card.mjs** — Build an offline public-safe share card generator for a token, operator, or recent agents. Generates per-token HTML/Markdown/JSON cards, alt text, public-copy drafts, and a gallery so owners can prepare a first public profile surface without network calls, signing, broadcasts, or unsafe claims.
+- [x] **agent-tools/service-playbook.mjs** — Build an offline agent-service product planner for a token, operator, recent agents, or watchlist. Generates route specs, MCP-style tool manifests, eval checklists, risk ledgers, prompts, safe commands, and an HTML review site so owners can turn a Normie into a bounded local service before coding, posting, signing, or funding.
 
 ## Done
 
