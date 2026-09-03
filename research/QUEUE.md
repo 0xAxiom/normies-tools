@@ -59,6 +59,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-playbook.mjs** — Build an offline agent-service product planner for a token, operator, recent agents, or watchlist. Generates route specs, MCP-style tool manifests, eval checklists, risk ledgers, prompts, safe commands, and an HTML review site so owners can turn a Normie into a bounded local service before coding, posting, signing, or funding.
 - [x] **agent-tools/handoff-site.mjs** — Build an offline static handoff site generator for a token, operator, recent agents, or watchlist. Generates index HTML, per-Normie pages, agent context JSON, prompt cards, risk ledger CSV, and safe command packet so owners can hand a Normie to another agent without network calls, signing, broadcasts, or live posts.
 - [x] **agent-tools/starter-workflow.mjs** — Build an offline first-use workflow builder for a token, operator, recent agents, or watchlist. Generates ordered safe commands, goal-specific checklists, agent prompts, CSV tasks, JSON manifest, and an HTML review room so owners/builders know exactly what to run next before wallets, signing, Tool Pass bonds, funding, or posts.
+- [x] **agent-tools/artifact-index.mjs** — Build an offline catalog for generated Normies handoff artifacts. Scans local data packets, filters by token or packet kind, flags unsafe command/public-copy shapes, and writes Markdown/HTML/JSON/CSV so owners and builders can find the right packet before acting.
 
 ## Done
 

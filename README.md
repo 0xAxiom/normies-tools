@@ -58,6 +58,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-playbook.mjs** | Offline agent-service product planner for a token, operator, recent agents, or watchlist. Generates route specs, MCP-style tool manifests, eval checklists, risk ledgers, prompts, safe commands, and an HTML review site so owners can turn a Normie into a bounded local service before coding, posting, signing, or funding. |
 | **handoff-site.mjs** | Offline static handoff site generator for a token, operator, recent agents, or watchlist. Generates a local HTML site, per-agent context JSON, prompt cards, risk ledger CSV, and safe command packet so owners can hand a Normie to another agent without network calls, signing, broadcasts, or live posts. |
 | **starter-workflow.mjs** | Offline first-use workflow builder for a token, operator, recent agents, or watchlist. Generates ordered safe commands, goal-specific checklists, agent prompts, CSV tasks, JSON manifest, and an HTML review room so owners and builders know exactly what to run next before wallets, signing, Tool Pass bonds, funding, or posts. |
+| **artifact-index.mjs** | Offline catalog for generated Normies handoff artifacts. Scans local data packets, filters by token or packet kind, flags unsafe command/public-copy shapes, and writes Markdown/HTML/JSON/CSV so owners and builders can find the right packet before acting. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -292,6 +293,13 @@ node src/agent-tools/starter-workflow.mjs --recent 3 --goal builder --json
 node src/agent-tools/starter-workflow.mjs --watchlist --goal public
 # Writes starter-workflow.md/json, tasks.csv, safe-commands.sh, and index.html
 # under data/starter-workflows/.
+
+# Artifact index — find generated handoff packets and their safety status
+node src/agent-tools/artifact-index.mjs --limit 25
+node src/agent-tools/artifact-index.mjs --token 7593 --json
+node src/agent-tools/artifact-index.mjs --kind mission-packs
+# Writes artifact-index.md/json/csv, index.html, and receipt.json under
+# data/artifact-indexes/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
