@@ -56,6 +56,8 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **operator-roadmap.mjs** | Offline activation sprint planner for Normie operators. Given an operator, watchlist, or recent agents, generates phased tickets, daily checklists, CSV export, safe command packet, JSON manifest, and HTML board so owners can schedule the next safe activation verbs without network calls or signing. |
 | **share-card.mjs** | Offline public-safe share card generator for a token, operator, or recent agents. Generates HTML/Markdown/JSON cards, alt text, and short public-copy drafts so owners can prepare a first public profile surface without network calls, signing, broadcasts, or unsafe claims. |
 | **service-playbook.mjs** | Offline agent-service product planner for a token, operator, recent agents, or watchlist. Generates route specs, MCP-style tool manifests, eval checklists, risk ledgers, prompts, safe commands, and an HTML review site so owners can turn a Normie into a bounded local service before coding, posting, signing, or funding. |
+| **handoff-site.mjs** | Offline static handoff site generator for a token, operator, recent agents, or watchlist. Generates a local HTML site, per-agent context JSON, prompt cards, risk ledger CSV, and safe command packet so owners can hand a Normie to another agent without network calls, signing, broadcasts, or live posts. |
+| **starter-workflow.mjs** | Offline first-use workflow builder for a token, operator, recent agents, or watchlist. Generates ordered safe commands, goal-specific checklists, agent prompts, CSV tasks, JSON manifest, and an HTML review room so owners and builders know exactly what to run next before wallets, signing, Tool Pass bonds, funding, or posts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -283,6 +285,13 @@ node src/agent-tools/service-playbook.mjs --recent 3 --theme activation --json
 node src/agent-tools/service-playbook.mjs --watchlist --theme collab
 # Writes route specs, MCP-style manifests, eval checklists, risk ledgers, prompts,
 # safe commands, and an HTML review site under data/service-playbooks/.
+
+# Starter workflow — one command tells a fresh clone exactly what to run next
+node src/agent-tools/starter-workflow.mjs --token 7593 --goal owner
+node src/agent-tools/starter-workflow.mjs --recent 3 --goal builder --json
+node src/agent-tools/starter-workflow.mjs --watchlist --goal public
+# Writes starter-workflow.md/json, tasks.csv, safe-commands.sh, and index.html
+# under data/starter-workflows/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
