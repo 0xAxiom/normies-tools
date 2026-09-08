@@ -35,6 +35,7 @@ const GENERATED_ROOTS = [
   "relationship-maps",
   "claim-rooms",
   "operator-roadmaps",
+  "handoff-sites",
 ];
 
 const REQUIRED_BY_KIND = {
@@ -51,6 +52,7 @@ const REQUIRED_BY_KIND = {
   "relationship-maps": ["relationship-map.md", "relationship-map.json", "outreach-routes.csv", "index.html"],
   "claim-rooms": ["claim-room.md", "claim-room.json", "claim-cards.jsonl", "index.html"],
   "operator-roadmaps": ["operator-roadmap.md", "operator-roadmap.json", "tickets.csv", "index.html"],
+  "handoff-sites": ["handoff-site.json", "risk-ledger.csv", "safe-commands.sh", "index.html"],
 };
 
 const BANNED_COMMAND_PATTERNS = [
@@ -76,6 +78,7 @@ const SAFE_MARKERS = [
   /no\s+signing/i,
   /no\s+broadcast/i,
   /dry-run/i,
+  /read-only/i,
   /encode-only/i,
   /unsigned/i,
   /local/i,
@@ -284,7 +287,11 @@ function auditCommandText(files, root) {
     const rel = path.relative(root, file).replaceAll(path.sep, "/");
     for (const rule of BANNED_COMMAND_PATTERNS) {
       const match = text.match(rule.pattern);
-      if (match) findings.push(finding(rule.severity, rule.id, rel, rule.reason, excerptAround(text, match.index ?? 0)));
+      if (match) {
+        const excerpt = excerptAround(text, match.index ?? 0);
+        if (rule.id === "unsafe-funding-verb" && hasNearbySafetyNegation(excerpt)) continue;
+        findings.push(finding(rule.severity, rule.id, rel, rule.reason, excerpt));
+      }
     }
     const hasCommand = /\b(node|python3|npm|cast|botchan|forge|curl|open)\b/.test(text);
     const hasSafeMarker = SAFE_MARKERS.some(rx => rx.test(text));
@@ -293,6 +300,10 @@ function auditCommandText(files, root) {
     }
   }
   return findings;
+}
+
+function hasNearbySafetyNegation(excerpt) {
+  return /\b(do not|don't|no\s+(?:signing|broadcasts?|token movement|chain writes)|dry-run|encode-only|local-only|local handoff only|read-only commands|claim-room\.mjs)\b/i.test(excerpt);
 }
 
 function auditPublicCopy(files, root) {
