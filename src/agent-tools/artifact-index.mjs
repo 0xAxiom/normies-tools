@@ -41,7 +41,9 @@ const GENERATED_KINDS = [
   "service-playbooks",
   "handoff-sites",
   "starter-workflows",
+  "artifact-indexes",
   "activation-audits",
+  "daily-briefs",
 ];
 
 const KIND_LABELS = {
@@ -62,7 +64,9 @@ const KIND_LABELS = {
   "service-playbooks": "Service playbook",
   "handoff-sites": "Handoff site",
   "starter-workflows": "Starter workflow",
+  "artifact-indexes": "Artifact index",
   "activation-audits": "Activation audit",
+  "daily-briefs": "Daily brief",
 };
 
 const REQUIRED_HINTS = {
@@ -83,7 +87,9 @@ const REQUIRED_HINTS = {
   "service-playbooks": ["service-playbook.json", "index.html", "safe-commands.sh"],
   "handoff-sites": ["index.html", "safe-commands.sh"],
   "starter-workflows": ["starter-workflow.md", "starter-workflow.json", "safe-commands.sh"],
+  "artifact-indexes": ["artifact-index.md", "artifact-index.json", "index.html"],
   "activation-audits": ["activation-audit.md", "activation-audit.json", "findings.csv"],
+  "daily-briefs": ["daily-brief.md", "daily-brief.json", "tasks.csv", "index.html"],
 };
 
 const UNSAFE_PATTERNS = [

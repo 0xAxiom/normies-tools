@@ -59,6 +59,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-site.mjs** | Offline static handoff site generator for a token, operator, recent agents, or watchlist. Generates a local HTML site, per-agent context JSON, prompt cards, risk ledger CSV, and safe command packet so owners can hand a Normie to another agent without network calls, signing, broadcasts, or live posts. |
 | **starter-workflow.mjs** | Offline first-use workflow builder for a token, operator, recent agents, or watchlist. Generates ordered safe commands, goal-specific checklists, agent prompts, CSV tasks, JSON manifest, and an HTML review room so owners and builders know exactly what to run next before wallets, signing, Tool Pass bonds, funding, or posts. |
 | **artifact-index.mjs** | Offline catalog for generated Normies handoff artifacts. Scans local data packets, filters by token or packet kind, flags unsafe command/public-copy shapes, and writes Markdown/HTML/JSON/CSV so owners and builders can find the right packet before acting. |
+| **daily-brief.mjs** | Offline daily operations brief for a token, operator, recent agents, or watchlist. Combines local census changes, persona-card coverage, TBA snapshot gaps, watchlist state, artifact coverage, and safe next commands into Markdown/HTML/JSON/CSV so owners know what to do today before wallets, signing, funding, bonding, or posts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -300,6 +301,13 @@ node src/agent-tools/artifact-index.mjs --token 7593 --json
 node src/agent-tools/artifact-index.mjs --kind mission-packs
 # Writes artifact-index.md/json/csv, index.html, and receipt.json under
 # data/artifact-indexes/.
+
+# Daily brief — choose today's safe operator verbs from local evidence
+node src/agent-tools/daily-brief.mjs --token 8511
+node src/agent-tools/daily-brief.mjs --recent 5 --json
+node src/agent-tools/daily-brief.mjs --watchlist
+# Writes daily-brief.md/json, tasks.csv, safe-commands.sh, state.json, and
+# index.html under data/daily-briefs/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
