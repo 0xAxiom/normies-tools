@@ -481,3 +481,5 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-08-29 21:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-08-30 08:50 PT | actual-build-tweet | prepare public-safe Normie share cards with HTML, Markdown, JSON, alt text, and copy drafts | 6c72223 | https://x.com/AxiomBot/status/2094090032307114285
 2026-08-30 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
+2026-09-08 21:33 PT | watchlist | changes=2
+2026-09-08 21:33 PT | research | scanned=100 awakened=100 new=22 profiled=22
