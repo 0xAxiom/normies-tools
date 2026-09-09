@@ -60,6 +60,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **starter-workflow.mjs** | Offline first-use workflow builder for a token, operator, recent agents, or watchlist. Generates ordered safe commands, goal-specific checklists, agent prompts, CSV tasks, JSON manifest, and an HTML review room so owners and builders know exactly what to run next before wallets, signing, Tool Pass bonds, funding, or posts. |
 | **artifact-index.mjs** | Offline catalog for generated Normies handoff artifacts. Scans local data packets, filters by token or packet kind, flags unsafe command/public-copy shapes, and writes Markdown/HTML/JSON/CSV so owners and builders can find the right packet before acting. |
 | **daily-brief.mjs** | Offline daily operations brief for a token, operator, recent agents, or watchlist. Combines local census changes, persona-card coverage, TBA snapshot gaps, watchlist state, artifact coverage, and safe next commands into Markdown/HTML/JSON/CSV so owners know what to do today before wallets, signing, funding, bonding, or posts. |
+| **proof-pack.mjs** | Offline evidence pack builder for a token, operator, recent agents, or watchlist. Generates a claim ledger, evidence checklist, public-copy drafts, safe commands, Markdown/HTML/JSON/CSV, and artifact coverage so owners can verify what is safe to say before posting, funding, bonding, or handing a Normie to another agent. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -308,6 +309,13 @@ node src/agent-tools/daily-brief.mjs --recent 5 --json
 node src/agent-tools/daily-brief.mjs --watchlist
 # Writes daily-brief.md/json, tasks.csv, safe-commands.sh, state.json, and
 # index.html under data/daily-briefs/.
+
+# Proof pack — collect local evidence before making public claims
+node src/agent-tools/proof-pack.mjs --token 7593
+node src/agent-tools/proof-pack.mjs --recent 4 --json
+node src/agent-tools/proof-pack.mjs --watchlist
+# Writes proof-pack.md/json, claim-ledger.csv, public-copy-drafts.md,
+# safe-commands.sh, tasks.csv, and index.html under data/proof-packs/.
 
 # Generate persona reply (requires Ollama running locally)
 python3 src/persona-reply/reply.py --llm "what do you think about being on-chain?"
