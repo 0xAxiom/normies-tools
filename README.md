@@ -62,6 +62,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **daily-brief.mjs** | Offline daily operations brief for a token, operator, recent agents, or watchlist. Combines local census changes, persona-card coverage, TBA snapshot gaps, watchlist state, artifact coverage, and safe next commands into Markdown/HTML/JSON/CSV so owners know what to do today before wallets, signing, funding, bonding, or posts. |
 | **proof-pack.mjs** | Offline evidence pack builder for a token, operator, recent agents, or watchlist. Generates a claim ledger, evidence checklist, public-copy drafts, safe commands, Markdown/HTML/JSON/CSV, and artifact coverage so owners can verify what is safe to say before posting, funding, bonding, or handoff. |
 | **session-board.mjs** | Offline activation session board for a token, operator, recent agents, or watchlist. Generates role-based milestones, evidence gates, safe commands, agent prompts, Markdown/HTML/JSON/CSV, and a local review room so owners and builders can run a coordinated safe activation session before wallets, signing, funding, bonding, or posts. |
+| **launch-console.mjs** | Offline goal-specific launch console for a token, operator, recent agents, or watchlist. Generates launch lanes, evidence gates, safe command queues, public-copy review drafts, Markdown/HTML/JSON/CSV, and a local cockpit so owners can prepare public profiles, services, conversations, or handoffs without network calls or signing. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -188,6 +189,12 @@ node src/agent-tools/watchlist.mjs check                    # snapshot + diff al
 node src/agent-tools/watchlist.mjs check --json             # machine-readable output
 node src/agent-tools/watchlist.mjs check --since 5          # show last 5 snapshots history
 node src/agent-tools/watchlist.mjs remove 294               # remove from watchlist
+
+# Launch console — choose the next safe launch verb for a goal
+node src/agent-tools/launch-console.mjs --token 7593 --goal public-profile
+node src/agent-tools/launch-console.mjs --recent 5 --goal service --json
+node src/agent-tools/launch-console.mjs --watchlist --goal handoff
+# Writes launch-console.md, launch-console.json, index.html, tasks.csv, safe-commands.sh, and public-copy-drafts.txt under data/launch-consoles/.
 
 # Owner kit — build a local first-use bundle for a wallet or token from snapshots
 node src/agent-tools/owner-kit.mjs --token 7593
