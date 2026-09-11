@@ -64,6 +64,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **session-board.mjs** | Offline activation session board for a token, operator, recent agents, or watchlist. Generates role-based milestones, evidence gates, safe commands, agent prompts, Markdown/HTML/JSON/CSV, and a local review room so owners and builders can run a coordinated safe activation session before wallets, signing, funding, bonding, or posts. |
 | **launch-console.mjs** | Offline goal-specific launch console for a token, operator, recent agents, or watchlist. Generates launch lanes, evidence gates, safe command queues, public-copy review drafts, Markdown/HTML/JSON/CSV, and a local cockpit so owners can prepare public profiles, services, conversations, or handoffs without network calls or signing. |
 | **squad-planner.mjs** | Offline multi-Normie squad planner for explicit token sets, operators, recent agents, or watchlists. Generates role assignments, evidence gates, local prompt cards, safe command queues, Markdown/HTML/JSON/CSV, and a planning room so owners can coordinate several Normies before coding, posting, signing, funding, or bonding. |
+| **activation-review-room.mjs** | Offline activation review room for a token, explicit token set, operator, recent agents, or watchlist. Audits existing local artifacts, ranks missing evidence packets, and writes Markdown/HTML/JSON/CSV plus safe commands so owners know the next review verb before posting, signing, funding, bonding, or deployment. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -202,6 +203,12 @@ node src/agent-tools/squad-planner.mjs --tokens 7593,6440,8874 --purpose service
 node src/agent-tools/squad-planner.mjs --recent 5 --purpose conversation --json
 node src/agent-tools/squad-planner.mjs --watchlist --purpose research
 # Writes squad-plan.md, squad-plan.json, roster.csv, prompt-cards.md, safe-commands.sh, and index.html under data/squad-plans/.
+
+# Activation review room — audit which local packets exist and what to run next
+node src/agent-tools/activation-review-room.mjs --token 7593 --focus public-profile
+node src/agent-tools/activation-review-room.mjs --tokens 7593,6440,8874 --focus handoff --json
+node src/agent-tools/activation-review-room.mjs --recent 5 --focus service
+# Writes activation-review-room.md, activation-review-room.json, review-checklist.md, coverage.csv, safe-commands.sh, and index.html under data/activation-review-rooms/.
 
 # Owner kit — build a local first-use bundle for a wallet or token from snapshots
 node src/agent-tools/owner-kit.mjs --token 7593
