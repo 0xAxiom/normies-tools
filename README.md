@@ -66,6 +66,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **squad-planner.mjs** | Offline multi-Normie squad planner for explicit token sets, operators, recent agents, or watchlists. Generates role assignments, evidence gates, local prompt cards, safe command queues, Markdown/HTML/JSON/CSV, and a planning room so owners can coordinate several Normies before coding, posting, signing, funding, or bonding. |
 | **activation-review-room.mjs** | Offline activation review room for a token, explicit token set, operator, recent agents, or watchlist. Audits existing local artifacts, ranks missing evidence packets, and writes Markdown/HTML/JSON/CSV plus safe commands so owners know the next review verb before posting, signing, funding, bonding, or deployment. |
 | **eval-pack.mjs** | Offline evaluator pack for a token, explicit token set, operator, recent agents, or watchlist. Generates scenario prompts, pass/fail rubrics, evidence requirements, CSV test cases, JSON manifest, safe commands, and an HTML review page so owners and builders can test a Normie's service/profile/conversation/handoff behavior before posting, funding, bonding, signing, or deploying. |
+| **artifact-runway.mjs** | Offline artifact coverage and repair runway for a token, explicit token set, operator, recent agents, or watchlist. Audits which local packets already exist, ranks missing artifacts by goal, and writes Markdown/HTML/JSON/CSV plus a safe command queue so owners can fill activation, service, profile, conversation, or handoff gaps without network calls, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -216,6 +217,12 @@ node src/agent-tools/eval-pack.mjs --token 7593 --goal service
 node src/agent-tools/eval-pack.mjs --tokens 7593,6440,8874 --goal conversation --json
 node src/agent-tools/eval-pack.mjs --recent 5 --goal public-profile
 # Writes eval-pack.md, eval-pack.json, eval-cases.csv, safe-commands.sh, and index.html under data/eval-packs/.
+
+# Artifact runway — audit missing local packets and generate a safe repair queue
+node src/agent-tools/artifact-runway.mjs --token 7593 --goal activation
+node src/agent-tools/artifact-runway.mjs --tokens 7593,6440,8874 --goal handoff --json
+node src/agent-tools/artifact-runway.mjs --recent 5 --goal service
+# Writes artifact-runway.md, artifact-runway.json, coverage.csv, safe-commands.sh, and index.html under data/artifact-runways/.
 
 # Owner kit — build a local first-use bundle for a wallet or token from snapshots
 node src/agent-tools/owner-kit.mjs --token 7593
