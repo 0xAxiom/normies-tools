@@ -67,6 +67,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **activation-review-room.mjs** | Offline activation review room for a token, explicit token set, operator, recent agents, or watchlist. Audits existing local artifacts, ranks missing evidence packets, and writes Markdown/HTML/JSON/CSV plus safe commands so owners know the next review verb before posting, signing, funding, bonding, or deployment. |
 | **eval-pack.mjs** | Offline evaluator pack for a token, explicit token set, operator, recent agents, or watchlist. Generates scenario prompts, pass/fail rubrics, evidence requirements, CSV test cases, JSON manifest, safe commands, and an HTML review page so owners and builders can test a Normie's service/profile/conversation/handoff behavior before posting, funding, bonding, signing, or deploying. |
 | **artifact-runway.mjs** | Offline artifact coverage and repair runway for a token, explicit token set, operator, recent agents, or watchlist. Audits which local packets already exist, ranks missing artifacts by goal, and writes Markdown/HTML/JSON/CSV plus a safe command queue so owners can fill activation, service, profile, conversation, or handoff gaps without network calls, signing, or broadcasts. |
+| **public-surface-review.mjs** | Offline public-copy review room for a token, token set, operator, recent agents, or watchlist. Scans generated cards, claims, prompts, and launch copy for hard safety blocks, evidence gaps, hype, and X-safe length before owners or agents post anywhere. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -222,8 +223,15 @@ node src/agent-tools/eval-pack.mjs --recent 5 --goal public-profile
 node src/agent-tools/artifact-runway.mjs --token 7593 --goal activation
 node src/agent-tools/artifact-runway.mjs --tokens 7593,6440,8874 --goal handoff --json
 node src/agent-tools/artifact-runway.mjs --recent 5 --goal service
-# Writes artifact-runway.md, artifact-runway.json, coverage.csv, safe-commands.sh, and index.html under data/artifact-runways/.
+# Writes artifact-runway.md, artifact-runway.json, coverage.csv, safe-commands.sh, and index.html under
+# data/artifact-runways/.
 
+# Public surface review — check generated public copy before posting anywhere
+node src/agent-tools/public-surface-review.mjs --token 7593 --goal public-profile
+node src/agent-tools/public-surface-review.mjs --tokens 7593,6440 --goal service --json
+node src/agent-tools/public-surface-review.mjs --recent 5 --goal conversation
+# Writes public-surface-review.md/json, review-queue.csv, rewrite-checklist.md,
+# safe-commands.sh, and index.html under data/public-surface-reviews/.
 # Owner kit — build a local first-use bundle for a wallet or token from snapshots
 node src/agent-tools/owner-kit.mjs --token 7593
 node src/agent-tools/owner-kit.mjs --operator 0x523Eff3dB03938eaa31a5a6FBd41E3B9d23edde5
