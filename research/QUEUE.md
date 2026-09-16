@@ -70,6 +70,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/artifact-runway.mjs** — Build an offline artifact coverage and repair runway for a token, token set, operator, recent agents, or watchlist. Audits generated packet coverage, ranks missing artifacts by goal, and writes Markdown/HTML/JSON/CSV plus safe command queue so owners can fill local activation/service/profile/conversation/handoff gaps without RPC, signing, or broadcasts.
 - [x] **agent-tools/public-surface-review.mjs** — Build an offline public-copy review room for a token, token set, operator, recent agents, or watchlist. Scans generated cards, claims, prompts, and launch copy for hard safety blocks, evidence gaps, hype, and X-safe length before owners or agents post anywhere.
 - [x] **agent-tools/launch-gate.mjs** — Build an offline go/no-go launch gate for a token, token set, operator, recent agents, or watchlist. Combines artifact coverage, safety scans, missing evidence, public-copy risk, and rerunnable safe commands into a GO / REVIEW / BLOCK packet before launch, handoff, service, activation, conversation, or public-profile work.
+- [x] **agent-tools/owner-binder.mjs** — Build an offline owner binder for a token, token set, operator, recent agents, or watchlist. Compiles identity facts, local artifact coverage, safety findings, missing packet commands, owner questions, and agent handoff prompts into Markdown/HTML/JSON/CSV so owners can review the whole launch packet before wallets, signing, funding, Tool Pass bonds, deployment, or posts.
 
 ## Done
 

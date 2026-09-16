@@ -69,6 +69,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **artifact-runway.mjs** | Offline artifact coverage and repair runway for a token, explicit token set, operator, recent agents, or watchlist. Audits which local packets already exist, ranks missing artifacts by goal, and writes Markdown/HTML/JSON/CSV plus a safe command queue so owners can fill activation, service, profile, conversation, or handoff gaps without network calls, signing, or broadcasts. |
 | **public-surface-review.mjs** | Offline public-copy review room for a token, token set, operator, recent agents, or watchlist. Scans generated cards, claims, prompts, and launch copy for hard safety blocks, evidence gaps, hype, and X-safe length before owners or agents post anywhere. |
 | **launch-gate.mjs** | Offline go/no-go launch gate for a token, token set, operator, recent agents, or watchlist. Combines artifact coverage, safety scans, missing evidence, public-copy risk, and rerunnable safe commands into a GO / REVIEW / BLOCK packet before launch, handoff, service, activation, conversation, or public profile work. |
+| **owner-binder.mjs** | Offline owner binder generator for a token, token set, operator, recent agents, or watchlist. Compiles identity facts, artifact coverage, risk findings, safe commands, owner questions, and handoff prompts into Markdown/HTML/JSON/CSV so owners can review the whole launch packet before wallets, signing, funding, Tool Pass bonds, deployment, or posts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -198,6 +199,10 @@ node src/agent-tools/watchlist.mjs remove 294               # remove from watchl
 
 # Launch console — choose the next safe launch verb for a goal
 node src/agent-tools/launch-console.mjs --token 7593 --goal public-profile
+
+# Owner binder — collect local packets, gaps, risks, and safe next commands
+node src/agent-tools/owner-binder.mjs --token 7593 --goal activation
+node src/agent-tools/owner-binder.mjs --recent 3 --goal handoff --json
 node src/agent-tools/launch-console.mjs --recent 5 --goal service --json
 node src/agent-tools/launch-console.mjs --watchlist --goal handoff
 # Writes launch-console.md, launch-console.json, index.html, tasks.csv, safe-commands.sh, and public-copy-drafts.txt under data/launch-consoles/.
