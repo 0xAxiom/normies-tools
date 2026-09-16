@@ -68,6 +68,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **eval-pack.mjs** | Offline evaluator pack for a token, explicit token set, operator, recent agents, or watchlist. Generates scenario prompts, pass/fail rubrics, evidence requirements, CSV test cases, JSON manifest, safe commands, and an HTML review page so owners and builders can test a Normie's service/profile/conversation/handoff behavior before posting, funding, bonding, signing, or deploying. |
 | **artifact-runway.mjs** | Offline artifact coverage and repair runway for a token, explicit token set, operator, recent agents, or watchlist. Audits which local packets already exist, ranks missing artifacts by goal, and writes Markdown/HTML/JSON/CSV plus a safe command queue so owners can fill activation, service, profile, conversation, or handoff gaps without network calls, signing, or broadcasts. |
 | **public-surface-review.mjs** | Offline public-copy review room for a token, token set, operator, recent agents, or watchlist. Scans generated cards, claims, prompts, and launch copy for hard safety blocks, evidence gaps, hype, and X-safe length before owners or agents post anywhere. |
+| **launch-gate.mjs** | Offline go/no-go launch gate for a token, token set, operator, recent agents, or watchlist. Combines artifact coverage, safety scans, missing evidence, public-copy risk, and rerunnable safe commands into a GO / REVIEW / BLOCK packet before launch, handoff, service, activation, conversation, or public profile work. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -232,6 +233,12 @@ node src/agent-tools/public-surface-review.mjs --tokens 7593,6440 --goal service
 node src/agent-tools/public-surface-review.mjs --recent 5 --goal conversation
 # Writes public-surface-review.md/json, review-queue.csv, rewrite-checklist.md,
 # safe-commands.sh, and index.html under data/public-surface-reviews/.
+
+# Launch gate — produce a local GO / REVIEW / BLOCK packet before launch or handoff
+node src/agent-tools/launch-gate.mjs --token 7593 --goal public-profile
+node src/agent-tools/launch-gate.mjs --tokens 7593,6440 --goal service --json
+node src/agent-tools/launch-gate.mjs --recent 5 --goal conversation
+# Writes launch-gate.md/json, findings.csv, safe-commands.sh, and index.html under data/launch-gates/.
 # Owner kit — build a local first-use bundle for a wallet or token from snapshots
 node src/agent-tools/owner-kit.mjs --token 7593
 node src/agent-tools/owner-kit.mjs --operator 0x523Eff3dB03938eaa31a5a6FBd41E3B9d23edde5
