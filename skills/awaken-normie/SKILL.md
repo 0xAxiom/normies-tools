@@ -91,15 +91,34 @@ Treat `bankr_handoff_status` as `ready` only when the prompt names Ethereum main
 
 Do **not** treat a successful Bankr API response as a completed awakening unless the response includes a transaction hash. If Bankr returns prose, a queued status, or a tool-call receipt without `txHash` / `transactionHash` / `hash`, stop and report `bankr_status: submitted_unverified` with the copied `to`, `calldata`, and raw Bankr status; do not invent an `agentId` or claim the Normie is awakened.
 
+Triage every Bankr response into this branchable receipt before claiming success:
+
+```json
+{
+  "bankr_response_status": "tx_hash_found|submitted_unverified|blocked",
+  "tx_hash_field": "txHash|transactionHash|hash|null",
+  "tx_hash": "0x...|null",
+  "raw_bankr_status": "copied short status or null",
+  "agent_id_claim_allowed": false,
+  "success_claim_allowed": false,
+  "next_required_action": "wait_for_tx_hash|verify_onchain_binding|fix_handoff_prompt",
+  "blocker_reason": "missing transaction hash"
+}
+```
+
+Set `success_claim_allowed=true` only after a transaction hash is present and `node scripts/awaken.mjs --verify <agentId>` confirms the on-chain binding plus Normies indexer state. A `submitted`, `queued`, `ok`, or natural-language Bankr response without a transaction hash keeps `agent_id_claim_allowed=false`; the next action is waiting or checking Bankr history, not inventing a mined transaction.
+
 Minimum live-awakening receipt before reporting success:
 
 ```json
 {
   "bankr_status": "mined",
   "tx_hash": "0x...",
+  "bankr_response_status": "tx_hash_found",
   "agent_id": "12345",
   "verify_command": "node scripts/awaken.mjs --verify 12345",
-  "indexer_binding_confirmed": true
+  "indexer_binding_confirmed": true,
+  "success_claim_allowed": true
 }
 ```
 
