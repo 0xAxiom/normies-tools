@@ -73,6 +73,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **owner-intake.mjs** | Offline owner intake interview room for a token, token set, operator, recent agents, or watchlist. Turns local evidence into prioritized owner questions, answer templates, evidence requests, safe follow-up commands, Markdown/HTML/JSON/CSV so owners can gather missing context before posts, signing, funding, bonds, deployment, or handoff. |
 | **operator-briefing-room.mjs** | Offline stakeholder briefing room for a token, token set, operator, recent agents, or watchlist. Generates a five-minute agenda, decision memo, evidence table, owner questions, safe command queue, Markdown/HTML/JSON/CSV so owners can brief a human team before wallets, signing, funding, bonds, deployment, or public posts. |
 | **handoff-audit.mjs** | Offline recipient-readiness audit for generated Normies handoff packets. Scans local artifacts for missing context, unsafe commands, stale packets, evidence gaps, and repair commands so owners know whether a bundle is READY, REVIEW, or BLOCK before giving it to another agent or human. |
+| **health-monitor.mjs** | Offline activation health monitor for a token, token set, operator, recent agents, or watchlist. Combines local packet freshness, artifact coverage, safety findings, watchlist state, owner questions, and safe repair commands into a READY / REVIEW / BLOCK status board owners can rerun before acting. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -259,6 +260,12 @@ node src/agent-tools/owner-intake.mjs --tokens 7593,6440 --goal public-profile -
 node src/agent-tools/owner-intake.mjs --recent 5 --goal handoff
 # Writes owner-intake.md/json, questions.csv, answer-template.md, safe-commands.sh,
 # and index.html under data/owner-intakes/.
+
+# Health monitor — rerunnable local READY / REVIEW / BLOCK activation board
+node src/agent-tools/health-monitor.mjs --token 7593 --goal activation
+node src/agent-tools/health-monitor.mjs --tokens 7593,6440 --goal service --json
+node src/agent-tools/health-monitor.mjs --recent 5 --goal handoff
+# Writes health-monitor.md/json/csv, safe-commands.sh, and index.html under data/health-monitors/.
 
 # Operator briefing room — prep a five-minute stakeholder decision packet
 node src/agent-tools/operator-briefing-room.mjs --token 7593 --goal activation
