@@ -72,6 +72,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **owner-binder.mjs** | Offline owner binder generator for a token, token set, operator, recent agents, or watchlist. Compiles identity facts, artifact coverage, risk findings, safe commands, owner questions, and handoff prompts into Markdown/HTML/JSON/CSV so owners can review the whole launch packet before wallets, signing, funding, Tool Pass bonds, deployment, or posts. |
 | **owner-intake.mjs** | Offline owner intake interview room for a token, token set, operator, recent agents, or watchlist. Turns local evidence into prioritized owner questions, answer templates, evidence requests, safe follow-up commands, Markdown/HTML/JSON/CSV so owners can gather missing context before posts, signing, funding, bonds, deployment, or handoff. |
 | **operator-briefing-room.mjs** | Offline stakeholder briefing room for a token, token set, operator, recent agents, or watchlist. Generates a five-minute agenda, decision memo, evidence table, owner questions, safe command queue, Markdown/HTML/JSON/CSV so owners can brief a human team before wallets, signing, funding, bonds, deployment, or public posts. |
+| **handoff-audit.mjs** | Offline recipient-readiness audit for generated Normies handoff packets. Scans local artifacts for missing context, unsafe commands, stale packets, evidence gaps, and repair commands so owners know whether a bundle is READY, REVIEW, or BLOCK before giving it to another agent or human. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -208,6 +209,11 @@ node src/agent-tools/owner-binder.mjs --recent 3 --goal handoff --json
 node src/agent-tools/launch-console.mjs --recent 5 --goal service --json
 node src/agent-tools/launch-console.mjs --watchlist --goal handoff
 # Writes launch-console.md, launch-console.json, index.html, tasks.csv, safe-commands.sh, and public-copy-drafts.txt under data/launch-consoles/.
+
+# Handoff audit — check whether generated packets are safe and complete for another agent or human
+node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
+node src/agent-tools/handoff-audit.mjs --tokens 7593,6440 --goal service --json
+# Writes handoff-audit.md, handoff-audit.json, handoff-audit.csv, safe-repair-commands.sh, and index.html under data/handoff-audits/.
 
 # Squad planner — coordinate multiple Normies into a local work squad
 node src/agent-tools/squad-planner.mjs --tokens 7593,6440,8874 --purpose service
