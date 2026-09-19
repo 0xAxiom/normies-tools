@@ -75,6 +75,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/operator-briefing-room.mjs** — Build an offline stakeholder briefing room for a token, token set, operator, recent agents, or watchlist. Generates a five-minute agenda, decision memo, evidence table, owner questions, safe command queue, Markdown/HTML/JSON/CSV so owners can brief a human team before wallets, signing, funding, bonds, deployment, or public posts.
 - [x] **agent-tools/handoff-audit.mjs** — Build an offline recipient-readiness audit for generated Normies handoff packets. Scans local artifacts for missing context, unsafe executable language, stale packets, evidence gaps, and repair commands so owners know whether a bundle is READY, REVIEW, or BLOCK before giving it to another agent or human.
 - [x] **agent-tools/health-monitor.mjs** — Build an offline activation health monitor for token, token set, operator, recent agents, or watchlist. Combines local packet freshness, artifact coverage, safety findings, watchlist state, owner questions, and safe repair commands into a rerunnable READY / REVIEW / BLOCK status board.
+- [x] **agent-tools/handoff-simulator.mjs** — Build an offline recipient handoff simulation room for token, token set, operator, recent agents, or watchlist. Generates acceptance tests, recipient prompts, owner questions, safety findings, safe command queues, Markdown/HTML/JSON/CSV so owners can rehearse giving a Normie bundle to another agent before posts, signing, funding, bonds, deployment, or on-chain writes.
 
 ## Done
 

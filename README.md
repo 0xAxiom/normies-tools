@@ -74,6 +74,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **operator-briefing-room.mjs** | Offline stakeholder briefing room for a token, token set, operator, recent agents, or watchlist. Generates a five-minute agenda, decision memo, evidence table, owner questions, safe command queue, Markdown/HTML/JSON/CSV so owners can brief a human team before wallets, signing, funding, bonds, deployment, or public posts. |
 | **handoff-audit.mjs** | Offline recipient-readiness audit for generated Normies handoff packets. Scans local artifacts for missing context, unsafe commands, stale packets, evidence gaps, and repair commands so owners know whether a bundle is READY, REVIEW, or BLOCK before giving it to another agent or human. |
 | **health-monitor.mjs** | Offline activation health monitor for a token, token set, operator, recent agents, or watchlist. Combines local packet freshness, artifact coverage, safety findings, watchlist state, owner questions, and safe repair commands into a READY / REVIEW / BLOCK status board owners can rerun before acting. |
+| **handoff-simulator.mjs** | Offline recipient handoff simulation room for a token, token set, operator, recent agents, or watchlist. Generates acceptance tests, recipient prompts, owner questions, safety findings, safe command queues, Markdown/HTML/JSON/CSV so owners can rehearse giving a Normie bundle to another agent before posts, signing, funding, bonds, deployment, or on-chain writes. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -266,6 +267,12 @@ node src/agent-tools/health-monitor.mjs --token 7593 --goal activation
 node src/agent-tools/health-monitor.mjs --tokens 7593,6440 --goal service --json
 node src/agent-tools/health-monitor.mjs --recent 5 --goal handoff
 # Writes health-monitor.md/json/csv, safe-commands.sh, and index.html under data/health-monitors/.
+
+# Handoff simulator — rehearse giving a Normie bundle to another agent
+node src/agent-tools/handoff-simulator.mjs --token 7593 --goal handoff
+node src/agent-tools/handoff-simulator.mjs --tokens 7593,6440 --goal service --json
+node src/agent-tools/handoff-simulator.mjs --recent 5 --goal conversation
+# Writes handoff-simulation.md/json/csv, recipient-prompts.txt, safe-commands.sh, and index.html under data/handoff-simulations/.
 
 # Operator briefing room — prep a five-minute stakeholder decision packet
 node src/agent-tools/operator-briefing-room.mjs --token 7593 --goal activation
