@@ -4,7 +4,7 @@
   "description": "Tooling around ERC-8004 [Normies](https://normies.art): a one-command awaken skill, a persona-grounded reply pipeline, and an on-chain DM responder running live for Normie **#7593**.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test-*.mjs"
   },
   "repository": {
     "type": "git",
