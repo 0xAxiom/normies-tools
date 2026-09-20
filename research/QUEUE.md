@@ -77,6 +77,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/health-monitor.mjs** — Build an offline activation health monitor for token, token set, operator, recent agents, or watchlist. Combines local packet freshness, artifact coverage, safety findings, watchlist state, owner questions, and safe repair commands into a rerunnable READY / REVIEW / BLOCK status board.
 - [x] **agent-tools/handoff-simulator.mjs** — Build an offline recipient handoff simulation room for token, token set, operator, recent agents, or watchlist. Generates acceptance tests, recipient prompts, owner questions, safety findings, safe command queues, Markdown/HTML/JSON/CSV so owners can rehearse giving a Normie bundle to another agent before posts, signing, funding, bonds, deployment, or on-chain writes.
 - [x] **agent-tools/safe-command-center.mjs** — Build an offline safe command center for token, token set, operator, recent agents, or watchlist. Scans local packet coverage and safety findings, then writes Markdown/HTML/JSON/CSV plus a reviewable local-only shell script so owners can repair activation, service, public-profile, conversation, or handoff gaps before any live action.
+- [x] **agent-tools/evidence-locker.mjs** — Build an offline evidence locker for token, token set, operator, recent agents, or watchlist. Hashes generated local packets, maps goal coverage, flags unsafe text, writes verify-locker.sh, and packages Markdown/HTML/JSON/CSV so owners can freeze a handoff evidence bundle before giving it to another agent or human.
 
 ## Done
 

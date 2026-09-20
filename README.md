@@ -76,6 +76,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **health-monitor.mjs** | Offline activation health monitor for a token, token set, operator, recent agents, or watchlist. Combines local packet freshness, artifact coverage, safety findings, watchlist state, owner questions, and safe repair commands into a READY / REVIEW / BLOCK status board owners can rerun before acting. |
 | **handoff-simulator.mjs** | Offline recipient handoff simulation room for a token, token set, operator, recent agents, or watchlist. Generates acceptance tests, recipient prompts, owner questions, safety findings, safe command queues, Markdown/HTML/JSON/CSV so owners can rehearse giving a Normie bundle to another agent before posts, signing, funding, bonds, deployment, or on-chain writes. |
 | **safe-command-center.mjs** | Offline safe command center for a token, token set, operator, recent agents, or watchlist. Scans local packet coverage and safety findings, then generates Markdown/HTML/JSON/CSV plus a reviewable shell script of local-only next commands so owners can repair activation, service, profile, conversation, or handoff gaps before any live action. |
+| **evidence-locker.mjs** | Offline evidence locker for a token, token set, operator, recent agents, or watchlist. Hashes generated local packets, maps goal coverage, flags unsafe text, writes a verification script, and packages Markdown/HTML/JSON/CSV so owners can freeze the handoff evidence before giving it to another agent or human. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -274,6 +275,13 @@ node src/agent-tools/handoff-simulator.mjs --token 7593 --goal handoff
 node src/agent-tools/handoff-simulator.mjs --tokens 7593,6440 --goal service --json
 node src/agent-tools/handoff-simulator.mjs --recent 5 --goal conversation
 # Writes handoff-simulation.md/json/csv, recipient-prompts.txt, safe-commands.sh, and index.html under data/handoff-simulations/.
+
+# Evidence locker — freeze local packet hashes before handoff or launch review
+node src/agent-tools/evidence-locker.mjs --token 7593 --goal handoff
+node src/agent-tools/evidence-locker.mjs --tokens 7593,6440 --goal service --json
+node src/agent-tools/evidence-locker.mjs --recent 5 --goal public-profile
+# Writes evidence-locker.md/json, locker-summary.csv, hash-manifest.csv,
+# safe-commands.sh, verify-locker.sh, and index.html under data/evidence-lockers/.
 
 # Operator briefing room — prep a five-minute stakeholder decision packet
 node src/agent-tools/operator-briefing-room.mjs --token 7593 --goal activation
