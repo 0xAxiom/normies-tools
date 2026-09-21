@@ -79,6 +79,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **evidence-locker.mjs** | Offline evidence locker for a token, token set, operator, recent agents, or watchlist. Hashes generated local packets, maps goal coverage, flags unsafe text, writes a verification script, and packages Markdown/HTML/JSON/CSV so owners can freeze the handoff evidence before giving it to another agent or human. |
 | **handoff-red-team.mjs** | Offline recipient red-team for a token, token set, operator, or recent agents. Scans existing local packets, flags safety hazards and missing proof, generates skeptical recipient objections, repair commands, Markdown/HTML/JSON/CSV so owners can stress-test a Normie handoff before sharing it. |
 | **handoff-contract.mjs** | Offline recipient contract builder for a token, token set, operator, or recent agents. Turns local packets into a shareable scope contract with allowed verbs, forbidden live actions, evidence annex, acceptance tests, owner questions, safe commands, Markdown/HTML/JSON/CSV. |
+| **acceptance-lab.mjs** | Offline recipient acceptance lab for a token, token set, operator, or recent agents. Turns local packets into an ACCEPT / REVIEW / REFUSE decision room with evidence manifests, safety scans, recipient questions, repair commands, Markdown/HTML/JSON/CSV so owners know whether a handoff packet can be accepted before sharing or acting. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
