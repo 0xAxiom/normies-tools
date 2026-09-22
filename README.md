@@ -80,6 +80,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-red-team.mjs** | Offline recipient red-team for a token, token set, operator, or recent agents. Scans existing local packets, flags safety hazards and missing proof, generates skeptical recipient objections, repair commands, Markdown/HTML/JSON/CSV so owners can stress-test a Normie handoff before sharing it. |
 | **handoff-contract.mjs** | Offline recipient contract builder for a token, token set, operator, or recent agents. Turns local packets into a shareable scope contract with allowed verbs, forbidden live actions, evidence annex, acceptance tests, owner questions, safe commands, Markdown/HTML/JSON/CSV. |
 | **acceptance-lab.mjs** | Offline recipient acceptance lab for a token, token set, operator, or recent agents. Turns local packets into an ACCEPT / REVIEW / REFUSE decision room with evidence manifests, safety scans, recipient questions, repair commands, Markdown/HTML/JSON/CSV so owners know whether a handoff packet can be accepted before sharing or acting. |
+| **repair-plan.mjs** | Offline repair planner for a token, token set, operator, or recent agents. Scans local activation and handoff packets for missing artifacts, stale receipts, unsafe text, and owner-evidence gaps, then writes prioritized safe repair commands, Markdown/HTML/JSON/CSV, and a local-only repair script before anyone posts, signs, funds, bonds, deploys, or hands off. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -298,6 +299,11 @@ node src/agent-tools/handoff-contract.mjs --tokens 7593,6440 --goal service --js
 
 # Operator briefing room — prep a five-minute stakeholder decision packet
 node src/agent-tools/operator-briefing-room.mjs --token 7593 --goal activation
+
+# Repair plan — prioritize missing/stale/unsafe packet fixes before handoff or launch
+node src/agent-tools/repair-plan.mjs --token 7593 --goal handoff
+node src/agent-tools/repair-plan.mjs --tokens 7593,6440 --goal service --json
+# Writes repair-plan.md/json/html, repairs.csv, and safe-repair-commands.sh under data/repair-plans/.
 node src/agent-tools/operator-briefing-room.mjs --tokens 7593,6440 --goal service --json
 node src/agent-tools/operator-briefing-room.mjs --recent 5 --goal handoff
 # Writes operator-briefing-room.md/json, briefing-decisions.csv,
