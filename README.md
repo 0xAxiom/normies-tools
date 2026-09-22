@@ -81,6 +81,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-contract.mjs** | Offline recipient contract builder for a token, token set, operator, or recent agents. Turns local packets into a shareable scope contract with allowed verbs, forbidden live actions, evidence annex, acceptance tests, owner questions, safe commands, Markdown/HTML/JSON/CSV. |
 | **acceptance-lab.mjs** | Offline recipient acceptance lab for a token, token set, operator, or recent agents. Turns local packets into an ACCEPT / REVIEW / REFUSE decision room with evidence manifests, safety scans, recipient questions, repair commands, Markdown/HTML/JSON/CSV so owners know whether a handoff packet can be accepted before sharing or acting. |
 | **repair-plan.mjs** | Offline repair planner for a token, token set, operator, or recent agents. Scans local activation and handoff packets for missing artifacts, stale receipts, unsafe text, and owner-evidence gaps, then writes prioritized safe repair commands, Markdown/HTML/JSON/CSV, and a local-only repair script before anyone posts, signs, funds, bonds, deploys, or hands off. |
+| **portfolio-triage.mjs** | Offline portfolio-level action triage for a token, token set, operator, recent agents, or watchlist. Ranks activation, service, public-profile, conversation, and handoff goals by missing packets, unsafe findings, and next safe local commands so owners know which Normie work queue to run first. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -304,6 +305,11 @@ node src/agent-tools/operator-briefing-room.mjs --token 7593 --goal activation
 node src/agent-tools/repair-plan.mjs --token 7593 --goal handoff
 node src/agent-tools/repair-plan.mjs --tokens 7593,6440 --goal service --json
 # Writes repair-plan.md/json/html, repairs.csv, and safe-repair-commands.sh under data/repair-plans/.
+
+# Portfolio triage — rank the next local work queue across Normies and goals
+node src/agent-tools/portfolio-triage.mjs --token 7593 --goal all
+node src/agent-tools/portfolio-triage.mjs --recent 5 --max-actions 3 --json
+# Writes portfolio-triage.md/json, triage.csv, safe-next-commands.sh, and index.html under data/portfolio-triage/.
 node src/agent-tools/operator-briefing-room.mjs --tokens 7593,6440 --goal service --json
 node src/agent-tools/operator-briefing-room.mjs --recent 5 --goal handoff
 # Writes operator-briefing-room.md/json, briefing-decisions.csv,
