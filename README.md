@@ -83,6 +83,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **repair-plan.mjs** | Offline repair planner for a token, token set, operator, or recent agents. Scans generated activation and handoff packets for missing artifacts, stale receipts, unsafe text, and owner-evidence gaps, then writes prioritized safe repair commands, Markdown/HTML/JSON/CSV, and a local-only repair script before anyone posts, signs, funds, bonds, deploys, or hands off. |
 | **portfolio-triage.mjs** | Offline portfolio-level action triage for a token, token set, operator, recent agents, or watchlist. Ranks activation, service, public-profile, conversation, and handoff goals by missing packets, unsafe findings, and next safe local commands so owners know which Normie work queue to run first. |
 | **progress-ledger.mjs** | Offline progress ledger for a token, token set, operator, recent agents, or watchlist. Scans generated packets into a dated evidence timeline with hashes, stale-packet warnings, safety findings, and next safe local commands so owners can see what changed and what to run next before acting. |
+| **demo-script.mjs** | Offline demo walkthrough builder for a token, token set, operator, recent agents, or watchlist. Generates a timed presenter script, evidence table, Q&A, public-safe intro drafts, and safe local commands so owners and builders can rehearse a Normie walkthrough before posts, wallets, signing, funding, bonds, deployment, or handoff. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -224,6 +225,11 @@ node src/agent-tools/launch-console.mjs --watchlist --goal handoff
 node src/agent-tools/progress-ledger.mjs --token 7593
 node src/agent-tools/progress-ledger.mjs --recent 5 --max-items 8 --json
 # Writes progress-ledger.md, progress-ledger.json, timeline.csv, index.html, and safe-next-commands.sh under data/progress-ledgers/.
+
+# Demo script — rehearse an owner or builder walkthrough before sharing a Normie packet
+node src/agent-tools/demo-script.mjs --token 7593 --audience owner
+node src/agent-tools/demo-script.mjs --tokens 7593,6440 --audience builder --json
+# Writes demo-script.md, demo-script.json, evidence-table.csv, index.html, safe-demo-commands.sh, and public-intros.txt under data/demo-scripts/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
