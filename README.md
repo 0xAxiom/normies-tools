@@ -84,6 +84,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **portfolio-triage.mjs** | Offline portfolio-level action triage for a token, token set, operator, recent agents, or watchlist. Ranks activation, service, public-profile, conversation, and handoff goals by missing packets, unsafe findings, and next safe local commands so owners know which Normie work queue to run first. |
 | **progress-ledger.mjs** | Offline progress ledger for a token, token set, operator, recent agents, or watchlist. Scans generated packets into a dated evidence timeline with hashes, stale-packet warnings, safety findings, and next safe local commands so owners can see what changed and what to run next before acting. |
 | **demo-script.mjs** | Offline demo walkthrough builder for a token, token set, operator, recent agents, or watchlist. Generates a timed presenter script, evidence table, Q&A, public-safe intro drafts, and safe local commands so owners and builders can rehearse a Normie walkthrough before posts, wallets, signing, funding, bonds, deployment, or handoff. |
+| **handoff-scorecard.mjs** | Offline handoff readiness scorecard for a token, token set, operator, recent agents, or watchlist. Scores generated packets against recipient acceptance criteria, hashes evidence, flags missing proof and unsafe text, writes owner questions and a local-only repair script before sharing with another agent or human. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -230,6 +231,11 @@ node src/agent-tools/progress-ledger.mjs --recent 5 --max-items 8 --json
 node src/agent-tools/demo-script.mjs --token 7593 --audience owner
 node src/agent-tools/demo-script.mjs --tokens 7593,6440 --audience builder --json
 # Writes demo-script.md, demo-script.json, evidence-table.csv, index.html, safe-demo-commands.sh, and public-intros.txt under data/demo-scripts/.
+
+# Handoff scorecard — score whether a packet is ready for a recipient to accept
+node src/agent-tools/handoff-scorecard.mjs --token 7593 --recipient agent
+node src/agent-tools/handoff-scorecard.mjs --recent 5 --recipient builder --json
+# Writes handoff-scorecard.md, handoff-scorecard.json, scorecard.csv, index.html, and safe-repair-commands.sh under data/handoff-scorecards/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
