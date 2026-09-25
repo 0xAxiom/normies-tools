@@ -86,6 +86,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **demo-script.mjs** | Offline demo walkthrough builder for a token, token set, operator, recent agents, or watchlist. Generates a timed presenter script, evidence table, Q&A, public-safe intro drafts, and safe local commands so owners and builders can rehearse a Normie walkthrough before posts, wallets, signing, funding, bonds, deployment, or handoff. |
 | **handoff-scorecard.mjs** | Offline handoff readiness scorecard for a token, token set, operator, recent agents, or watchlist. Scores generated packets against recipient acceptance criteria, hashes evidence, flags missing proof and unsafe text, writes owner questions and a local-only repair script before sharing with another agent or human. |
 | **handoff-delivery-room.mjs** | Offline recipient delivery room for a token, token set, or recent agents. Packages local handoff artifacts into Markdown/HTML/JSON/CSV, acceptance protocol, evidence manifest, safe commands, and READY/REVIEW/BLOCK status before a Normie bundle is shared. |
+| **handoff-response-router.mjs** | Offline recipient-response router for a token, token set, or recent agents. Turns review notes into acceptance, evidence, owner-question, public-copy, refusal, and live-action-boundary queues with Markdown/HTML/JSON/CSV plus local-only safe repair commands. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -238,9 +239,14 @@ node src/agent-tools/handoff-scorecard.mjs --token 7593 --recipient agent
 node src/agent-tools/handoff-scorecard.mjs --recent 5 --recipient builder --json
 # Writes handoff-scorecard.md, handoff-scorecard.json, scorecard.csv, index.html, and safe-repair-commands.sh under data/handoff-scorecards/.
 
-# Handoff delivery room — package local artifacts for a recipient handoff
-node src/agent-tools/handoff-delivery-room.mjs --token 7593 --goal handoff
-node src/agent-tools/handoff-delivery-room.mjs --tokens 7593,294 --recipient builder --json
+# Handoff delivery room — package local handoff artifacts for a recipient
+node src/agent-tools/handoff-delivery-room.mjs --token 7593 --recipient agent
+
+# Handoff response router — turn recipient notes into a local repair queue
+node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
+
+# Writes handoff-response-router.md/json, response-queue.csv, index.html, and safe-response-commands.sh under data/handoff-response-routers/.
+
 # Writes handoff-delivery-room.md/json, manifest.csv, index.html, and safe-delivery-commands.sh under data/handoff-delivery-rooms/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human

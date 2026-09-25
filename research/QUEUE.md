@@ -86,6 +86,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/progress-ledger.mjs** — Build an offline progress ledger for token, token set, operator, recent agents, or watchlist. Scans generated packets into a dated evidence timeline with SHA-256 hashes, stale-packet warnings, safety findings, and next safe local commands so owners can see what changed before posting, signing, funding, bonding, deployment, or handoff.
 - [x] **agent-tools/handoff-scorecard.mjs** — Build an offline handoff readiness scorecard for token, token set, operator, recent agents, or watchlist. Scores generated packets against recipient acceptance criteria, hashes evidence, flags missing proof and unsafe text, writes owner questions and a local-only repair script before sharing with another agent or human.
 - [x] **agent-tools/handoff-delivery-room.mjs** — Build an offline recipient delivery room for token, token set, or recent agents. Packages local artifacts into a cover memo, acceptance protocol, evidence manifest, safe command queue, Markdown/HTML/JSON/CSV, and READY/REVIEW/BLOCK status before a Normie bundle is shared.
+- [x] **agent-tools/handoff-response-router.mjs** — Build an offline recipient-response router for token, token set, or recent agents. Turns review notes into acceptance, evidence, owner-question, public-copy, refusal, and live-action-boundary queues with Markdown/HTML/JSON/CSV plus local-only safe repair commands before anyone posts, signs, funds, bonds, deploys, or hands off again.
 
 ## Done
 
