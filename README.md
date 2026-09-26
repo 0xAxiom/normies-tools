@@ -88,6 +88,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-delivery-room.mjs** | Offline recipient delivery room for a token, token set, or recent agents. Packages local handoff artifacts into Markdown/HTML/JSON/CSV, acceptance protocol, evidence manifest, safe commands, and READY/REVIEW/BLOCK status before a Normie bundle is shared. |
 | **handoff-response-router.mjs** | Offline recipient-response router for a token, token set, or recent agents. Turns review notes into acceptance, evidence, owner-question, public-copy, refusal, and live-action-boundary queues with Markdown/HTML/JSON/CSV plus local-only safe repair commands. |
 | **owner-qa-room.mjs** | Offline owner Q&A room for a token, token set, or recent agents. Turns local handoff artifacts into answerable owner questions, evidence gaps, answer stubs, and safe repair commands before sharing a Normie bundle. |
+| **handoff-followup.mjs** | Offline handoff follow-up scheduler for a token, token set, or recent agents. Turns local handoff artifacts into dated recipient check-ins, evidence gates, owner questions, update drafts, CSV calendar, and safe local repair commands. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -245,6 +246,11 @@ node src/agent-tools/handoff-delivery-room.mjs --token 7593 --recipient agent
 
 # Owner Q&A room — answer recipient/operator questions before handoff
 node src/agent-tools/owner-qa-room.mjs --token 7593 --goal handoff --recipient builder
+
+# Handoff follow-up — schedule dated recipient check-ins after a handoff packet
+node src/agent-tools/handoff-followup.mjs --token 7593 --recipient builder --cadence weekly
+node src/agent-tools/handoff-followup.mjs --tokens 7593,294 --days 1,3,7 --json
+# Writes handoff-followup.md/json, followup-calendar.csv, index.html, and safe-followup-commands.sh under data/handoff-followups/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt

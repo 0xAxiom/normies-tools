@@ -88,6 +88,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/handoff-delivery-room.mjs** — Build an offline recipient delivery room for token, token set, or recent agents. Packages local artifacts into a cover memo, acceptance protocol, evidence manifest, safe command queue, Markdown/HTML/JSON/CSV, and READY/REVIEW/BLOCK status before a Normie bundle is shared.
 - [x] **agent-tools/handoff-response-router.mjs** — Build an offline recipient-response router for token, token set, or recent agents. Turns review notes into acceptance, evidence, owner-question, public-copy, refusal, and live-action-boundary queues with Markdown/HTML/JSON/CSV plus local-only safe repair commands before anyone posts, signs, funds, bonds, deploys, or hands off again.
 - [x] **agent-tools/owner-qa-room.mjs** — Build an offline owner Q&A room for token, token set, or recent agents. Scans local handoff artifacts, turns them into owner-answer prompts, evidence gaps, answer stubs, and safe repair commands before sharing a Normie bundle with another agent, builder, operator, collector, or human.
+- [x] **agent-tools/handoff-followup.mjs** — Build an offline handoff follow-up scheduler for token, token set, or recent agents. Turns local handoff packets into dated recipient check-ins, evidence gates, update drafts, owner questions, CSV calendar, and safe local repair commands before any live messages, posts, wallets, signing, funding, bonds, or deployment.
 
 ## Done
 
