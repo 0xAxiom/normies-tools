@@ -75,6 +75,8 @@ test('buildHandoffFollowup writes markdown, html, json, csv, and commands', () =
   assert.ok(statSync(packet.outputs.html).isFile());
   assert.ok(statSync(packet.outputs.csv).isFile());
   assert.ok(statSync(packet.outputs.commands).mode & 0o100);
-  assert.match(readFileSync(packet.outputs.markdown, 'utf8'), /Follow-up calendar/);
+  const markdown = readFileSync(packet.outputs.markdown, 'utf8');
+  assert.match(markdown, /Follow-up calendar/);
+  assert.doesNotMatch(markdown, /Receipt hash: pending/);
   assert.match(readFileSync(packet.outputs.csv, 'utf8'), /recipientUpdateDraft/);
 });

@@ -220,7 +220,6 @@ export function buildHandoffFollowup({ agents, selector, goal, recipient, cadenc
     },
     agents: agentPackets,
   };
-  const json = JSON.stringify(packet, null, 2);
   const outputs = {
     json: path.join(dir, 'handoff-followup.json'),
     markdown: path.join(dir, 'handoff-followup.md'),
@@ -228,14 +227,13 @@ export function buildHandoffFollowup({ agents, selector, goal, recipient, cadenc
     csv: path.join(dir, 'followup-calendar.csv'),
     commands: path.join(dir, 'safe-followup-commands.sh'),
   };
-  write(outputs.json, json);
+  packet.outputs = outputs;
+  packet.receiptHash = hashText(JSON.stringify({ ...packet, receiptHash: undefined }, null, 2));
+  write(outputs.json, JSON.stringify(packet, null, 2));
   write(outputs.markdown, renderMarkdown(packet));
   write(outputs.html, renderHtml(packet));
   write(outputs.csv, renderCsv(packet));
   write(outputs.commands, renderCommands(packet), 0o755);
-  packet.outputs = outputs;
-  packet.receiptHash = hashText(json);
-  write(outputs.json, JSON.stringify(packet, null, 2));
   return packet;
 }
 
