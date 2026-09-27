@@ -91,6 +91,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-followup.mjs** | Offline handoff follow-up scheduler for a token, token set, or recent agents. Turns local handoff artifacts into dated recipient check-ins, evidence gates, owner questions, update drafts, CSV calendar, and safe local repair commands. |
 | **recipient-update-room.mjs** | Offline recipient update room for a token, token set, or recent agents. Turns local follow-up, response, evidence, and progress artifacts into safe recipient-facing update drafts, owner questions, evidence gates, CSV queues, and local-only repair commands. |
 | **handoff-meeting-pack.mjs** | Offline handoff meeting packet for a token, token set, or recent agents. Generates agenda, speaker cues, evidence table, decision log, owner questions, CSV follow-ups, JSON receipt, and a local-only command script so owners can run a safe recipient meeting before handoff or activation. |
+| **handoff-decision-digest.mjs** | Offline recipient decision digest for a token, token set, or recent agents. Turns local handoff artifacts into READY / REVIEW / BLOCK status, evidence hashes, recipient update copy, owner questions, repair CSV, JSON receipt, HTML review room, and local-only safe commands before any handoff, post, wallet action, funding, bond, deployment, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -263,6 +264,11 @@ node src/agent-tools/recipient-update-room.mjs --tokens 7593,294 --goal service 
 node src/agent-tools/handoff-meeting-pack.mjs --token 7593 --recipient builder --minutes 15
 node src/agent-tools/handoff-meeting-pack.mjs --tokens 7593,294 --goal service --format async --json
 # Writes handoff-meeting-pack.md/json, meeting-followups.csv, meeting-decisions.md, index.html, and safe-meeting-commands.sh under data/handoff-meeting-packs/.
+
+# Handoff decision digest — summarize whether a recipient should ACCEPT, REVIEW, or BLOCK a handoff
+node src/agent-tools/handoff-decision-digest.mjs --token 7593 --recipient builder
+node src/agent-tools/handoff-decision-digest.mjs --tokens 7593,294 --goal service --json
+# Writes handoff-decision-digest.md/json, repair-queue.csv, recipient-update-draft.txt, index.html, and safe-digest-commands.sh under data/handoff-decision-digests/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
