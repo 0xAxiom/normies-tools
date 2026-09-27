@@ -90,6 +90,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **owner-qa-room.mjs** | Offline owner Q&A room for a token, token set, or recent agents. Turns local handoff artifacts into answerable owner questions, evidence gaps, answer stubs, and safe repair commands before sharing a Normie bundle. |
 | **handoff-followup.mjs** | Offline handoff follow-up scheduler for a token, token set, or recent agents. Turns local handoff artifacts into dated recipient check-ins, evidence gates, owner questions, update drafts, CSV calendar, and safe local repair commands. |
 | **recipient-update-room.mjs** | Offline recipient update room for a token, token set, or recent agents. Turns local follow-up, response, evidence, and progress artifacts into safe recipient-facing update drafts, owner questions, evidence gates, CSV queues, and local-only repair commands. |
+| **handoff-meeting-pack.mjs** | Offline handoff meeting packet for a token, token set, or recent agents. Generates agenda, speaker cues, evidence table, decision log, owner questions, CSV follow-ups, JSON receipt, and a local-only command script so owners can run a safe recipient meeting before handoff or activation. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -257,6 +258,11 @@ node src/agent-tools/handoff-followup.mjs --tokens 7593,294 --days 1,3,7 --json
 node src/agent-tools/recipient-update-room.mjs --token 7593 --recipient builder --tone concise
 node src/agent-tools/recipient-update-room.mjs --tokens 7593,294 --goal service --json
 # Writes recipient-update-room.md/json, recipient-update-queue.csv, index.html, and safe-update-commands.sh under data/recipient-update-rooms/.
+
+# Handoff meeting pack — run a safe recipient meeting before handoff or activation
+node src/agent-tools/handoff-meeting-pack.mjs --token 7593 --recipient builder --minutes 15
+node src/agent-tools/handoff-meeting-pack.mjs --tokens 7593,294 --goal service --format async --json
+# Writes handoff-meeting-pack.md/json, meeting-followups.csv, meeting-decisions.md, index.html, and safe-meeting-commands.sh under data/handoff-meeting-packs/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
