@@ -93,6 +93,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-meeting-pack.mjs** | Offline handoff meeting packet for a token, token set, or recent agents. Generates agenda, speaker cues, evidence table, decision log, owner questions, CSV follow-ups, JSON receipt, and a local-only command script so owners can run a safe recipient meeting before handoff or activation. |
 | **handoff-decision-digest.mjs** | Offline recipient decision digest for a token, token set, or recent agents. Turns local handoff artifacts into READY / REVIEW / BLOCK status, evidence hashes, recipient update copy, owner questions, repair CSV, JSON receipt, HTML review room, and local-only safe commands before any handoff, post, wallet action, funding, bond, deployment, or broadcast. |
 | **handoff-delta-brief.mjs** | Offline recipient change brief for a token, token set, or recent agents. Compares current local handoff artifacts against the previous delta brief and writes added, changed, removed, and stable evidence hashes plus recipient update copy, CSV, HTML, JSON, and safe repair commands before any live action. |
+| **recipient-briefing-matrix.mjs** | Offline recipient briefing matrix for a token, token set, or recent agents. Compares handoff, acceptance, meeting, update, and evidence packets into READY / REVIEW / BLOCK rows with agenda copy, evidence hashes, CSV, HTML, JSON, and safe local repair commands before a recipient briefing. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -275,6 +276,11 @@ node src/agent-tools/handoff-decision-digest.mjs --tokens 7593,294 --goal servic
 node src/agent-tools/handoff-delta-brief.mjs --token 7593 --recipient builder
 node src/agent-tools/handoff-delta-brief.mjs --tokens 7593,294 --goal service --json
 # Writes handoff-delta-brief.md/json, delta-artifacts.csv, recipient-delta-update.txt, index.html, and safe-delta-commands.sh under data/handoff-delta-briefs/.
+
+# Recipient briefing matrix — decide what is ready to brief and what needs repair
+node src/agent-tools/recipient-briefing-matrix.mjs --token 7593 --recipient builder
+node src/agent-tools/recipient-briefing-matrix.mjs --tokens 7593,294 --goal service --json
+# Writes recipient-briefing-matrix.md/json, briefing-matrix.csv, recipient-agenda.md, index.html, and safe-briefing-commands.sh under data/recipient-briefing-matrices/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
