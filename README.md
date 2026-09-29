@@ -94,6 +94,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-decision-digest.mjs** | Offline recipient decision digest for a token, token set, or recent agents. Turns local handoff artifacts into READY / REVIEW / BLOCK status, evidence hashes, recipient update copy, owner questions, repair CSV, JSON receipt, HTML review room, and local-only safe commands before any handoff, post, wallet action, funding, bond, deployment, or broadcast. |
 | **handoff-delta-brief.mjs** | Offline recipient change brief for a token, token set, or recent agents. Compares current local handoff artifacts against the previous delta brief and writes added, changed, removed, and stable evidence hashes plus recipient update copy, CSV, HTML, JSON, and safe repair commands before any live action. |
 | **recipient-briefing-matrix.mjs** | Offline recipient briefing matrix for a token, token set, or recent agents. Compares handoff, acceptance, meeting, update, and evidence packets into READY / REVIEW / BLOCK rows with agenda copy, evidence hashes, CSV, HTML, JSON, and safe local repair commands before a recipient briefing. |
+| **recipient-war-room.mjs** | Offline recipient war room for a token, token set, operator, or recent agents. Combines delivery, decision, briefing, delta, update, scorecard, acceptance, meeting, and evidence packets into one run-of-show, objection queue, evidence index, update draft, HTML room, and safe command packet before any recipient handoff or acceptance call. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -281,6 +282,11 @@ node src/agent-tools/handoff-delta-brief.mjs --tokens 7593,294 --goal service --
 node src/agent-tools/recipient-briefing-matrix.mjs --token 7593 --recipient builder
 node src/agent-tools/recipient-briefing-matrix.mjs --tokens 7593,294 --goal service --json
 # Writes recipient-briefing-matrix.md/json, briefing-matrix.csv, recipient-agenda.md, index.html, and safe-briefing-commands.sh under data/recipient-briefing-matrices/.
+
+# Recipient war room — one run-of-show from all recipient-facing packets
+node src/agent-tools/recipient-war-room.mjs --token 7593 --recipient builder
+node src/agent-tools/recipient-war-room.mjs --tokens 7593,294 --mode acceptance --json
+# Writes recipient-war-room.md/json, war-room-evidence.csv, recipient-update-draft.txt, index.html, and safe-war-room-commands.sh under data/recipient-war-rooms/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
