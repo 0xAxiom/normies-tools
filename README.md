@@ -95,6 +95,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-delta-brief.mjs** | Offline recipient change brief for a token, token set, or recent agents. Compares current local handoff artifacts against the previous delta brief and writes added, changed, removed, and stable evidence hashes plus recipient update copy, CSV, HTML, JSON, and safe repair commands before any live action. |
 | **recipient-briefing-matrix.mjs** | Offline recipient briefing matrix for a token, token set, or recent agents. Compares handoff, acceptance, meeting, update, and evidence packets into READY / REVIEW / BLOCK rows with agenda copy, evidence hashes, CSV, HTML, JSON, and safe local repair commands before a recipient briefing. |
 | **recipient-war-room.mjs** | Offline recipient war room for a token, token set, operator, or recent agents. Combines delivery, decision, briefing, delta, update, scorecard, acceptance, meeting, and evidence packets into one run-of-show, objection queue, evidence index, update draft, HTML room, and safe command packet before any recipient handoff or acceptance call. |
+| **handoff-closeout.mjs** | Offline recipient closeout packet for a token, token set, or recent agents. Hashes required evidence, flags hard-stop and review text, writes an acceptance checklist, owner questions, recipient update copy, CSV, HTML, JSON, and safe repair commands so owners can close, repair, or refuse a Normie handoff before any live action. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -287,6 +288,11 @@ node src/agent-tools/recipient-briefing-matrix.mjs --tokens 7593,294 --goal serv
 node src/agent-tools/recipient-war-room.mjs --token 7593 --recipient builder
 node src/agent-tools/recipient-war-room.mjs --tokens 7593,294 --mode acceptance --json
 # Writes recipient-war-room.md/json, war-room-evidence.csv, recipient-update-draft.txt, index.html, and safe-war-room-commands.sh under data/recipient-war-rooms/.
+
+# Handoff closeout — decide whether a recipient packet is ready to close, repair, or refuse
+node src/agent-tools/handoff-closeout.mjs --token 7593 --recipient builder
+node src/agent-tools/handoff-closeout.mjs --tokens 7593,294 --goal service --json
+# Writes handoff-closeout.md/json, closeout-evidence.csv, recipient-closeout-update.txt, index.html, and safe-closeout-commands.sh under data/handoff-closeouts/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
