@@ -97,6 +97,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **recipient-war-room.mjs** | Offline recipient war room for a token, token set, operator, or recent agents. Combines delivery, decision, briefing, delta, update, scorecard, acceptance, meeting, and evidence packets into one run-of-show, objection queue, evidence index, update draft, HTML room, and safe command packet before any recipient handoff or acceptance call. |
 | **handoff-closeout.mjs** | Offline recipient closeout packet for a token, token set, or recent agents. Hashes required evidence, flags hard-stop and review text, writes an acceptance checklist, owner questions, recipient update copy, CSV, HTML, JSON, and safe repair commands so owners can close, repair, or refuse a Normie handoff before any live action. |
 | **handoff-briefcase.mjs** | Portable local handoff briefcase for a token, token set, or recent agents. Copies the latest recipient evidence packets into one reviewable directory, hashes every file, writes OPEN_ME.md, manifest JSON, verification script, CSV, HTML, and safe repair commands so a recipient can verify and accept a Normie bundle from a fresh clone without network calls or signing. |
+| **recipient-response-pack.mjs** | Offline recipient response packet for a token, token set, or recent agents. Turns local handoff evidence into ACCEPT / REVIEW / REFUSE drafts, owner questions, artifact findings, Markdown/HTML/JSON/CSV, and safe local repair commands before anyone replies, signs, funds, bonds, posts, deploys, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -299,6 +300,11 @@ node src/agent-tools/handoff-closeout.mjs --tokens 7593,294 --goal service --jso
 node src/agent-tools/handoff-briefcase.mjs --token 7593 --recipient builder
 node src/agent-tools/handoff-briefcase.mjs --tokens 7593,294 --goal service --json
 # Writes OPEN_ME.md, briefcase-manifest.json, copied artifacts, recipient checklist, verify-briefcase.sh, CSV, HTML, and safe repair commands under data/handoff-briefcases/.
+
+# Recipient response pack — draft ACCEPT / REVIEW / REFUSE from local evidence
+node src/agent-tools/recipient-response-pack.mjs --token 7593 --recipient builder
+node src/agent-tools/recipient-response-pack.mjs --tokens 7593,294 --goal handoff --json
+# Writes response.md, response.json, response.html, owner-questions.csv, and safe-reply-drafts.txt under data/recipient-response-packs/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
