@@ -99,6 +99,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **handoff-briefcase.mjs** | Portable local handoff briefcase for a token, token set, or recent agents. Copies the latest recipient evidence packets into one reviewable directory, hashes every file, writes OPEN_ME.md, manifest JSON, verification script, CSV, HTML, and safe repair commands so a recipient can verify and accept a Normie bundle from a fresh clone without network calls or signing. |
 | **recipient-response-pack.mjs** | Offline recipient response packet for a token, token set, or recent agents. Turns local handoff evidence into ACCEPT / REVIEW / REFUSE drafts, owner questions, artifact findings, Markdown/HTML/JSON/CSV, and safe local repair commands before anyone replies, signs, funds, bonds, posts, deploys, or broadcasts. |
 | **recipient-action-queue.mjs** | Offline next-action queue for recipient handoffs. Scans response packs, filters by goal/recipient/status, and writes priority tasks plus a local-only command script so owners know what to repair, freeze, or rerun before sharing a Normie bundle. |
+| **recipient-proof-route.mjs** | Offline recipient proof route for handoffs. Maps recipient questions to existing local evidence files, hashes top proof files, flags missing or unsafe proof, and writes safe repair commands so owners can answer what proves this before sharing a bundle. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -311,6 +312,11 @@ node src/agent-tools/recipient-response-pack.mjs --tokens 7593,294 --goal handof
 node src/agent-tools/recipient-action-queue.mjs --token 7593 --recipient builder
 node src/agent-tools/recipient-action-queue.mjs --tokens 7593,294 --goal handoff --status review --json
 # Writes action-queue.md/json/csv, safe-action-commands.sh, and index.html under data/recipient-action-queues/.
+
+# Recipient proof route — answer what proves this before sharing a bundle
+node src/agent-tools/recipient-proof-route.mjs --token 7593 --recipient builder
+node src/agent-tools/recipient-proof-route.mjs --tokens 7593,294 --goal handoff --json
+# Writes proof-route.md/json/csv/html plus verify-proof-route.sh under data/recipient-proof-routes/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
