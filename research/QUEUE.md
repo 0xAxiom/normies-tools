@@ -100,6 +100,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/recipient-response-pack.mjs** — Build an offline recipient response packet for token, token set, or recent agents. Turns local handoff evidence into ACCEPT / REVIEW / REFUSE drafts, owner questions, artifact findings, Markdown/HTML/JSON/CSV, and safe local repair commands so a recipient can answer the owner before any reply, signing, funding, bonding, posting, deployment, or broadcast.
 - [x] **agent-tools/recipient-action-queue.mjs** — Build an offline recipient next-action queue for token, token set, or recent agents. Scans recipient response packs and writes priority repair/freeze/rerun tasks, CSV, HTML, JSON, and a local-only safe command script before any handoff, post, signing, funding, bonding, deployment, or broadcast.
 - [x] **agent-tools/recipient-proof-route.mjs** — Build an offline recipient proof route for token, token set, or recent agents. Maps recipient questions to existing local evidence files, hashes top proof files, flags missing/unsafe evidence, and writes safe repair commands before any handoff, post, signing, funding, bonding, deployment, or broadcast.
+- [x] **agent-tools/service-testbench.mjs** — Build an offline service testbench for token, token set, or recent agents. Converts local service playbooks/evals/proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast.
 
 ## Done
 

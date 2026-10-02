@@ -100,6 +100,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **recipient-response-pack.mjs** | Offline recipient response packet for a token, token set, or recent agents. Turns local handoff evidence into ACCEPT / REVIEW / REFUSE drafts, owner questions, artifact findings, Markdown/HTML/JSON/CSV, and safe local repair commands before anyone replies, signs, funds, bonds, posts, deploys, or broadcasts. |
 | **recipient-action-queue.mjs** | Offline next-action queue for recipient handoffs. Scans response packs, filters by goal/recipient/status, and writes priority tasks plus a local-only command script so owners know what to repair, freeze, or rerun before sharing a Normie bundle. |
 | **recipient-proof-route.mjs** | Offline recipient proof route for handoffs. Maps recipient questions to existing local evidence files, hashes top proof files, flags missing or unsafe proof, and writes safe repair commands so owners can answer what proves this before sharing a bundle. |
+| **service-testbench.mjs** | Offline service testbench for Normie agent services. Converts local service playbooks, evals, and proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -317,6 +318,11 @@ node src/agent-tools/recipient-action-queue.mjs --tokens 7593,294 --goal handoff
 node src/agent-tools/recipient-proof-route.mjs --token 7593 --recipient builder
 node src/agent-tools/recipient-proof-route.mjs --tokens 7593,294 --goal handoff --json
 # Writes proof-route.md/json/csv/html plus verify-proof-route.sh under data/recipient-proof-routes/.
+
+# Service testbench — turn local service evidence into mock endpoint tests
+node src/agent-tools/service-testbench.mjs --token 7593 --goal service
+node src/agent-tools/service-testbench.mjs --tokens 7593,294 --recipient builder --json
+# Writes testbench.md/json/csv/html plus run-local-tests.sh under data/service-testbenches/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
