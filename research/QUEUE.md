@@ -103,6 +103,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-testbench.mjs** — Build an offline service testbench for token, token set, or recent agents. Converts local service playbooks/evals/proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast.
 - [x] **agent-tools/service-receipt-studio.mjs** — Build an offline receipt schema studio for token, token set, or recent agents. Turns local service evidence into JSON schema, sample READY/REVIEW/BLOCK receipts, header hints, and a verifier script so builders can define the consumer-visible service receipt contract before deploying, posting, signing, or broadcasting.
 - [x] **agent-tools/service-client-kit.mjs** — Build an offline service client kit for token, token set, or recent agents. Turns receipt studios and service testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and safe commands so builders can wire consumers before deploying, posting, signing, or broadcasting.
+- [x] **agent-tools/service-deploy-plan.mjs** — Build an offline deployment readiness planner for token, token set, or recent agents. Turns service client kits, receipt studios, and testbenches into readiness lanes, environment contracts, canary probes, rollback checklists, and safe local commands before any deploy, post, signing, or broadcast.
 
 ## Done
 

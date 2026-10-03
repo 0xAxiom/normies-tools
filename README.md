@@ -103,6 +103,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-testbench.mjs** | Offline service testbench for Normie agent services. Converts local service playbooks, evals, and proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast. |
 | **service-receipt-studio.mjs** | Offline receipt schema studio for Normie services. Turns local service evidence into JSON schema, sample READY/REVIEW/BLOCK receipts, HTTP header hints, and a verifier script so builders can define the consumer-visible receipt contract before deploying, posting, signing, or broadcasting. |
 | **service-client-kit.mjs** | Offline service client kit generator. Turns receipt studios and testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and a safe command packet so builders can wire consumers before deploying, posting, signing, or broadcasting. |
+| **service-deploy-plan.mjs** | Offline deployment readiness planner for Normie services. Turns client kits, receipt studios, and testbenches into readiness lanes, env contracts, canary probes, rollback checklists, JSON/CSV/HTML, and safe local command packets before any deploy, post, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
