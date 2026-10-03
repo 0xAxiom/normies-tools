@@ -102,6 +102,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/recipient-proof-route.mjs** — Build an offline recipient proof route for token, token set, or recent agents. Maps recipient questions to existing local evidence files, hashes top proof files, flags missing/unsafe evidence, and writes safe repair commands before any handoff, post, signing, funding, bonding, deployment, or broadcast.
 - [x] **agent-tools/service-testbench.mjs** — Build an offline service testbench for token, token set, or recent agents. Converts local service playbooks/evals/proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast.
 - [x] **agent-tools/service-receipt-studio.mjs** — Build an offline receipt schema studio for token, token set, or recent agents. Turns local service evidence into JSON schema, sample READY/REVIEW/BLOCK receipts, header hints, and a verifier script so builders can define the consumer-visible service receipt contract before deploying, posting, signing, or broadcasting.
+- [x] **agent-tools/service-client-kit.mjs** — Build an offline service client kit for token, token set, or recent agents. Turns receipt studios and service testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and safe commands so builders can wire consumers before deploying, posting, signing, or broadcasting.
 
 ## Done
 

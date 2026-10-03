@@ -102,6 +102,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **recipient-proof-route.mjs** | Offline recipient proof route for handoffs. Maps recipient questions to existing local evidence files, hashes top proof files, flags missing or unsafe proof, and writes safe repair commands so owners can answer what proves this before sharing a bundle. |
 | **service-testbench.mjs** | Offline service testbench for Normie agent services. Converts local service playbooks, evals, and proofs into mock endpoint cases, expected receipt fields, safety blocks, and a rerunnable local test script before any wallet, post, deployment, or broadcast. |
 | **service-receipt-studio.mjs** | Offline receipt schema studio for Normie services. Turns local service evidence into JSON schema, sample READY/REVIEW/BLOCK receipts, HTTP header hints, and a verifier script so builders can define the consumer-visible receipt contract before deploying, posting, signing, or broadcasting. |
+| **service-client-kit.mjs** | Offline service client kit generator. Turns receipt studios and testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and a safe command packet so builders can wire consumers before deploying, posting, signing, or broadcasting. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -329,6 +330,11 @@ node src/agent-tools/service-testbench.mjs --tokens 7593,294 --recipient builder
 node src/agent-tools/service-receipt-studio.mjs --token 7593 --goal service
 node src/agent-tools/service-receipt-studio.mjs --tokens 7593,294 --recipient builder --json
 # Writes receipt-studio.md/json/csv/html, receipt-schema.json, sample-receipts.json, and verify-receipts.sh under data/service-receipt-studios/.
+
+# Service client kit — generate request/receipt fixtures and a local validator client
+node src/agent-tools/service-client-kit.mjs --token 7593 --goal service
+node src/agent-tools/service-client-kit.mjs --tokens 7593,294 --recipient builder --json
+# Writes README.md, client-kit.json, client.mjs, request-examples.json, receipt-fixtures.json, endpoint-map.csv, index.html, and safe-client-commands.sh under data/service-client-kits/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
