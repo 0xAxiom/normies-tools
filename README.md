@@ -105,6 +105,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-client-kit.mjs** | Offline service client kit generator. Turns receipt studios and testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and a safe command packet so builders can wire consumers before deploying, posting, signing, or broadcasting. |
 | **service-deploy-plan.mjs** | Offline deployment readiness planner for Normie services. Turns client kits, receipt studios, and testbenches into readiness lanes, env contracts, canary probes, rollback checklists, JSON/CSV/HTML, and safe local command packets before any deploy, post, signing, or broadcast. |
 | **service-incident-drill.mjs** | Offline incident rehearsal room for Normie services. Turns deploy plans, client kits, receipt studios, and testbenches into scenario cards, rollback criteria, status drafts, JSON/CSV/HTML, and safe local command packets before any outage, deploy, post, signing, or broadcast. |
+| **service-recovery-room.mjs** | Offline recovery cockpit for Normie services. Turns incident drills and deployment evidence into triage timelines, owner checkpoints, verification checklists, status drafts, JSON/CSV/HTML, and safe local command packets before any recovery post, deploy, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -347,6 +348,11 @@ node src/agent-tools/service-deploy-plan.mjs --tokens 7593,294 --recipient build
 node src/agent-tools/service-incident-drill.mjs --token 7593 --goal service
 node src/agent-tools/service-incident-drill.mjs --tokens 7593,294 --recipient operator --json
 # Writes README.md, drill.json, scenarios.csv, status-updates.md, index.html, and safe-drill-commands.sh under data/service-incident-drills/.
+
+# Service recovery room — coordinate a local recovery cockpit before any live response
+node src/agent-tools/service-recovery-room.mjs --token 7593 --severity degraded
+node src/agent-tools/service-recovery-room.mjs --tokens 7593,294 --recipient operator --json
+# Writes README.md, recovery-room.json, recovery-timeline.csv, verification-checklist.md, status-drafts.md, index.html, and safe-recovery-commands.sh under data/service-recovery-rooms/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
