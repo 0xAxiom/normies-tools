@@ -104,6 +104,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-receipt-studio.mjs** | Offline receipt schema studio for Normie services. Turns local service evidence into JSON schema, sample READY/REVIEW/BLOCK receipts, HTTP header hints, and a verifier script so builders can define the consumer-visible receipt contract before deploying, posting, signing, or broadcasting. |
 | **service-client-kit.mjs** | Offline service client kit generator. Turns receipt studios and testbenches into request envelopes, receipt fixtures, endpoint maps, a local validator client, and a safe command packet so builders can wire consumers before deploying, posting, signing, or broadcasting. |
 | **service-deploy-plan.mjs** | Offline deployment readiness planner for Normie services. Turns client kits, receipt studios, and testbenches into readiness lanes, env contracts, canary probes, rollback checklists, JSON/CSV/HTML, and safe local command packets before any deploy, post, signing, or broadcast. |
+| **service-incident-drill.mjs** | Offline incident rehearsal room for Normie services. Turns deploy plans, client kits, receipt studios, and testbenches into scenario cards, rollback criteria, status drafts, JSON/CSV/HTML, and safe local command packets before any outage, deploy, post, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -336,6 +337,16 @@ node src/agent-tools/service-receipt-studio.mjs --tokens 7593,294 --recipient bu
 node src/agent-tools/service-client-kit.mjs --token 7593 --goal service
 node src/agent-tools/service-client-kit.mjs --tokens 7593,294 --recipient builder --json
 # Writes README.md, client-kit.json, client.mjs, request-examples.json, receipt-fixtures.json, endpoint-map.csv, index.html, and safe-client-commands.sh under data/service-client-kits/.
+
+# Service deploy plan — prepare env contracts, canaries, and rollback before deployment
+node src/agent-tools/service-deploy-plan.mjs --token 7593 --goal service
+node src/agent-tools/service-deploy-plan.mjs --tokens 7593,294 --recipient builder --json
+# Writes README.md, deploy-plan.json, readiness.csv, env-contract.json, canary-probes.json, rollback.md, index.html, and safe-deploy-commands.sh under data/service-deploy-plans/.
+
+# Service incident drill — rehearse outage scenarios before a service is live
+node src/agent-tools/service-incident-drill.mjs --token 7593 --goal service
+node src/agent-tools/service-incident-drill.mjs --tokens 7593,294 --recipient operator --json
+# Writes README.md, drill.json, scenarios.csv, status-updates.md, index.html, and safe-drill-commands.sh under data/service-incident-drills/.
 
 # Handoff response router — turn recipient notes into a local repair queue
 node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.txt
