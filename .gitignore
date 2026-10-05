@@ -72,3 +72,4 @@ data/service-client-kits/
 data/service-deploy-plans/
 data/service-incident-drills/
 data/service-recovery-rooms/
+data/service-cutover-rooms/
