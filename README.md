@@ -107,6 +107,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-incident-drill.mjs** | Offline incident rehearsal room for Normie services. Turns deploy plans, client kits, receipt studios, and testbenches into scenario cards, rollback criteria, status drafts, JSON/CSV/HTML, and safe local command packets before any outage, deploy, post, signing, or broadcast. |
 | **service-recovery-room.mjs** | Offline recovery cockpit for Normie services. Turns incident drills and deployment evidence into triage timelines, owner checkpoints, verification checklists, status drafts, JSON/CSV/HTML, and safe local commands before any recovery post, deploy, signing, or broadcast. |
 | **service-cutover-room.mjs** | Offline service cutover rehearsal room for Normie services. Turns deploy plans, client kits, receipt schemas, and recovery packets into GO/HOLD gates, rollback plans, stakeholder drafts, JSON/CSV/HTML, and safe local commands before any live cutover, deploy, post, signing, or broadcast. |
+| **service-observability-room.mjs** | Offline service observability room for Normie services. Turns local service packets into signal matrices, SLO-style thresholds, alert routes, probe plans, JSON/CSV/HTML, and safe local commands before any monitoring, deploy, post, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -218,6 +219,10 @@ node src/agent-tools/normie-activate.mjs 7593 --skip-bond
 node src/agent-tools/normie-activate.mjs 7593 --step deploy-l1
 node src/agent-tools/normie-activate.mjs --batch 294,7593 --json
 # Do not use the legacy --live path in Axiom automation; submit any TX through the documented Bankr/encode-only flow instead.
+
+# Build an offline service observability room from local service packets
+node src/agent-tools/service-observability-room.mjs --token 7593 --cadence daily --goal service
+node src/agent-tools/service-observability-room.mjs --tokens 7593,294 --goal cutover --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
