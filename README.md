@@ -108,6 +108,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-recovery-room.mjs** | Offline recovery cockpit for Normie services. Turns incident drills and deployment evidence into triage timelines, owner checkpoints, verification checklists, status drafts, JSON/CSV/HTML, and safe local commands before any recovery post, deploy, signing, or broadcast. |
 | **service-cutover-room.mjs** | Offline service cutover rehearsal room for Normie services. Turns deploy plans, client kits, receipt schemas, and recovery packets into GO/HOLD gates, rollback plans, stakeholder drafts, JSON/CSV/HTML, and safe local commands before any live cutover, deploy, post, signing, or broadcast. |
 | **service-observability-room.mjs** | Offline service observability room for Normie services. Turns local service packets into signal matrices, SLO-style thresholds, alert routes, probe plans, JSON/CSV/HTML, and safe local commands before any monitoring, deploy, post, signing, or broadcast. |
+| **service-slo-board.mjs** | Offline SLO and alert ownership board for Normie services. Turns local service packets into measurable objectives, error-budget freeze rules, alert playbooks, JSON/CSV/HTML, and a verifier before any deployment, monitoring, post, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -223,6 +224,10 @@ node src/agent-tools/normie-activate.mjs --batch 294,7593 --json
 # Build an offline service observability room from local service packets
 node src/agent-tools/service-observability-room.mjs --token 7593 --cadence daily --goal service
 node src/agent-tools/service-observability-room.mjs --tokens 7593,294 --goal cutover --json
+
+# Build an offline SLO board for a Normie service before deploy/monitoring work
+node src/agent-tools/service-slo-board.mjs --token 7593 --tier beta --window 30d
+node src/agent-tools/service-slo-board.mjs --tokens 7593,294 --goal recovery --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
