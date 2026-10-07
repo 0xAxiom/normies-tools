@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-10-07T21:17:40.536Z",
+  "status": "READY",
+  "local_only": true,
+  "endpoint": "axiom.premium.mcp",
+  "source": {
+    "snapshotPath": "data/watchlist/snapshots/2026-10-07T16-33-53.json",
+    "timestamp": "2026-10-07T16:33:53.497Z",
+    "assumeBound": true
+  },
+  "normie": {
+    "tokenId": "7593",
+    "name": "Mine",
+    "type": "Human",
+    "agentId": "32811",
+    "awakened": true,
+    "tba": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D"
+  },
+  "resale": {
+    "seller": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+    "buyer": "0x2222222222222222222222222222222222222222",
+    "simulated": true
+  },
+  "toolPass": {
+    "beforeCount": 1,
+    "afterCount": 1,
+    "holder": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D"
+  },
+  "decisions": {
+    "sellerBefore": {
+      "allowed": true,
+      "owner": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+      "endpoint": "axiom.premium.mcp",
+      "reason": "Caller currently owns the Tool-Pass-bound Normie",
+      "headers": {
+        "X-Axiom-ToolPass-Access": "premium",
+        "X-Axiom-ToolPass-Endpoint": "axiom.premium.mcp",
+        "X-Axiom-ToolPass-Normie": "7593",
+        "X-Axiom-ToolPass-TBA": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D",
+        "X-Axiom-ToolPass-Receipt": "normie-resale-invariant"
+      }
+    },
+    "buyerBefore": {
+      "allowed": false,
+      "owner": "0x2222222222222222222222222222222222222222",
+      "endpoint": "axiom.premium.mcp",
+      "reason": "Caller does not currently own the Tool-Pass-bound Normie",
+      "headers": {
+        "X-Axiom-ToolPass-Access": "none",
+        "X-Axiom-ToolPass-Endpoint": "axiom.premium.mcp",
+        "X-Axiom-ToolPass-Normie": "7593"
+      }
+    },
+    "sellerAfter": {
+      "allowed": false,
+      "owner": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+      "endpoint": "axiom.premium.mcp",
+      "reason": "Caller does not currently own the Tool-Pass-bound Normie",
+      "headers": {
+        "X-Axiom-ToolPass-Access": "none",
+        "X-Axiom-ToolPass-Endpoint": "axiom.premium.mcp",
+        "X-Axiom-ToolPass-Normie": "7593"
+      }
+    },
+    "buyerAfter": {
+      "allowed": true,
+      "owner": "0x2222222222222222222222222222222222222222",
+      "endpoint": "axiom.premium.mcp",
+      "reason": "Caller currently owns the Tool-Pass-bound Normie",
+      "headers": {
+        "X-Axiom-ToolPass-Access": "premium",
+        "X-Axiom-ToolPass-Endpoint": "axiom.premium.mcp",
+        "X-Axiom-ToolPass-Normie": "7593",
+        "X-Axiom-ToolPass-TBA": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D",
+        "X-Axiom-ToolPass-Receipt": "normie-resale-invariant"
+      }
+    }
+  },
+  "invariants": [
+    {
+      "id": "toolpass-remains-in-tba",
+      "ok": true,
+      "detail": "Tool Pass balance is modeled as staying with the Normie TBA across resale."
+    },
+    {
+      "id": "seller-authorized-before-sale",
+      "ok": true,
+      "detail": "Current owner can use premium endpoint before resale."
+    },
+    {
+      "id": "buyer-not-authorized-before-sale",
+      "ok": true,
+      "detail": "Future buyer has no premium access before owning the Normie."
+    },
+    {
+      "id": "seller-revoked-after-sale",
+      "ok": true,
+      "detail": "Previous owner loses endpoint access after Normie ownership changes."
+    },
+    {
+      "id": "buyer-authorized-after-sale",
+      "ok": true,
+      "detail": "Buyer gains premium endpoint access from the same TBA-held Tool Pass."
+    }
+  ],
+  "summary": {
+    "status": "READY",
+    "passed": 5,
+    "failed": 0,
+    "sentence": "Premium axiom.premium.mcp access moves with Normie #7593 from 0x95D5...70e8 to 0x2222...2222 because the Tool Pass stays in 0x69Ed...7b4D."
+  },
+  "receipt_sha256": "2856d3b29cb9fc2f98d154d19857b63a28845838d04cee20507d4a774bee0a27"
+}
