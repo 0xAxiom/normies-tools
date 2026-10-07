@@ -111,6 +111,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-slo-board.mjs** | Offline SLO and alert ownership board for Normie services. Turns local service packets into measurable objectives, error-budget freeze rules, alert playbooks, JSON/CSV/HTML, and a verifier before any deployment, monitoring, post, signing, or broadcast. |
 | **service-operator-handoff.mjs** | Offline operator handoff packet for Normie services. Combines service SLOs, receipt schemas, testbenches, cutover/recovery evidence, acceptance gates, runbooks, escalation matrices, JSON/CSV/HTML, and a verifier so owners can hand a service to builders or operators before any live action. |
 | **service-pilot-room.mjs** | Offline pilot room for Normie services. Converts service evidence into pilot trial cases, acceptance metrics, feedback forms, CSV/HTML review surfaces, and a verifier so owners can test service usefulness before deploys, posts, signing, or broadcasts. |
+| **service-risk-register.mjs** | Offline risk register for Normie services. Converts service packets into prioritized risks, owners, mitigations, evidence hashes, safe local commands, CSV/HTML/JSON, and a verifier before deploys, posts, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -238,6 +239,10 @@ node src/agent-tools/service-operator-handoff.mjs --tokens 7593,294 --mode cutov
 # Build an offline pilot room so owners can test service usefulness before live work
 node src/agent-tools/service-pilot-room.mjs --token 7593 --goal service --audience builders
 node src/agent-tools/service-pilot-room.mjs --tokens 7593,294 --goal handoff --json
+
+# Build an offline service risk register before deploy/post/signing work
+node src/agent-tools/service-risk-register.mjs --token 7593 --stage pilot --owner builder
+node src/agent-tools/service-risk-register.mjs --tokens 7593,294 --stage operate --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
