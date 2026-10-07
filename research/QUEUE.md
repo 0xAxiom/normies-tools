@@ -110,6 +110,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-observability-room.mjs** — Build an offline service observability room for token, token set, or recent agents. Turns local service packets into signal matrices, threshold checks, alert routes, probe plans, JSON/CSV/HTML, and safe local commands before any monitoring, deploy, post, signing, or broadcast.
 - [x] **agent-tools/service-slo-board.mjs** — Build an offline SLO and alert ownership board for token, token set, or recent agents. Turns local service packets into measurable objectives, error-budget freeze rules, alert playbooks, JSON/CSV/HTML, and a verifier before any deployment, monitoring, post, signing, or broadcast.
 - [x] **agent-tools/service-operator-handoff.mjs** — Build an offline operator handoff packet for token, token set, or recent agents. Combines local service SLOs, receipt schemas, testbenches, cutover/recovery evidence, acceptance gates, runbooks, escalation matrices, JSON/CSV/HTML, and a verifier so a Normie service can be handed to builders or operators before live action.
+- [x] **agent-tools/service-pilot-room.mjs** — Build an offline pilot room for token, token set, or recent agents. Converts service evidence into trial cases, acceptance metrics, feedback prompts, issue-intake CSV, JSON/HTML review room, and a verifier so owners can test service usefulness with recipients before live deploys, posts, signing, funding, or broadcasts.
 
 ## Done
 

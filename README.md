@@ -110,6 +110,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-observability-room.mjs** | Offline service observability room for Normie services. Turns local service packets into signal matrices, SLO-style thresholds, alert routes, probe plans, JSON/CSV/HTML, and safe local commands before any monitoring, deploy, post, signing, or broadcast. |
 | **service-slo-board.mjs** | Offline SLO and alert ownership board for Normie services. Turns local service packets into measurable objectives, error-budget freeze rules, alert playbooks, JSON/CSV/HTML, and a verifier before any deployment, monitoring, post, signing, or broadcast. |
 | **service-operator-handoff.mjs** | Offline operator handoff packet for Normie services. Combines service SLOs, receipt schemas, testbenches, cutover/recovery evidence, acceptance gates, runbooks, escalation matrices, JSON/CSV/HTML, and a verifier so owners can hand a service to builders or operators before any live action. |
+| **service-pilot-room.mjs** | Offline pilot room for Normie services. Converts service evidence into pilot trial cases, acceptance metrics, feedback forms, CSV/HTML review surfaces, and a verifier so owners can test service usefulness before deploys, posts, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -233,6 +234,10 @@ node src/agent-tools/service-slo-board.mjs --tokens 7593,294 --goal recovery --j
 # Build an offline operator handoff packet for a Normie service
 node src/agent-tools/service-operator-handoff.mjs --token 7593 --recipient builder --mode handoff
 node src/agent-tools/service-operator-handoff.mjs --tokens 7593,294 --mode cutover --json
+
+# Build an offline pilot room so owners can test service usefulness before live work
+node src/agent-tools/service-pilot-room.mjs --token 7593 --goal service --audience builders
+node src/agent-tools/service-pilot-room.mjs --tokens 7593,294 --goal handoff --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
