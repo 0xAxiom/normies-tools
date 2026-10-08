@@ -112,8 +112,9 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-slo-board.mjs** | Offline SLO and alert ownership board for Normie services. Turns local service packets into measurable objectives, error-budget freeze rules, alert playbooks, JSON/CSV/HTML, and a verifier before any deployment, monitoring, post, signing, or broadcast. |
 | **service-operator-handoff.mjs** | Offline operator handoff packet for Normie services. Combines service SLOs, receipt schemas, testbenches, cutover/recovery evidence, acceptance gates, runbooks, escalation matrices, JSON/CSV/HTML, and a verifier so owners can hand a service to builders or operators before any live action. |
 | **service-pilot-room.mjs** | Offline pilot room for Normie services. Converts service evidence into trial cases, acceptance metrics, feedback forms, issue-intake CSV, JSON/HTML review room, and a verifier so owners can test service usefulness before deploys, posts, signing, funding, or broadcasts. |
-| **service-risk-register.mjs** | Offline risk register for Normie services. Converts service packets into prioritized risks, owners, mitigations, evidence hashes, safe local commands, CSV/HTML/JSON, and a verifier before deploys, posts, signing, or broadcasts. |
+| **service-risk-register.mjs** | Offline risk register for Normie services. Converts service packets into prioritized risks, owners, mitigations, evidence hashes, safe local commands, CSV/HTML/JSON, and a verifier before deploys, posts, signing, funding, or broadcasts. |
 | **service-acceptance-review.mjs** | Offline ACCEPT / REVIEW / REFUSE review for Normie services. Combines service receipts, testbenches, risk packets, and operator evidence into acceptance criteria, reviewer questions, safe next commands, Markdown/HTML/JSON/CSV, and a verifier before a recipient accepts a service handoff. |
+| **service-support-desk.mjs** | Offline support desk for Normie services. Combines observability, recovery, incident, risk, and acceptance packets into support tickets, escalation matrix, response templates, safe local commands, Markdown/HTML/JSON/CSV, and a verifier before any live recovery, deploy, post, signing, or broadcast. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -249,6 +250,10 @@ node src/agent-tools/service-risk-register.mjs --tokens 7593,294 --stage operate
 # Build an offline service acceptance review before a recipient accepts a service handoff
 node src/agent-tools/service-acceptance-review.mjs --token 7593 --recipient builder --mode pilot
 node src/agent-tools/service-acceptance-review.mjs --tokens 7593,294 --mode operate --json
+
+# Build an offline service support desk before operators answer incidents or recipients
+node src/agent-tools/service-support-desk.mjs --token 7593 --channel operator --severity degraded
+node src/agent-tools/service-support-desk.mjs --tokens 7593,294 --channel recipient --severity handoff --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
