@@ -112,6 +112,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-operator-handoff.mjs** — Build an offline operator handoff packet for token, token set, or recent agents. Combines local service SLOs, receipt schemas, testbenches, cutover/recovery evidence, acceptance gates, runbooks, escalation matrices, JSON/CSV/HTML, and a verifier so a Normie service can be handed to builders or operators before live action.
 - [x] **agent-tools/service-pilot-room.mjs** — Build an offline pilot room for token, token set, or recent agents. Converts service evidence into trial cases, acceptance metrics, feedback prompts, issue-intake CSV, JSON/HTML review room, and a verifier so owners can test service usefulness with recipients before live deploys, posts, signing, funding, or broadcasts.
 - [x] **agent-tools/service-risk-register.mjs** — Build an offline risk register for token, token set, or recent agents. Converts service packets into prioritized risks, owners, mitigations, evidence hashes, safe local commands, CSV/JSON/HTML, and a verifier before deploys, posts, signing, funding, or broadcasts.
+- [x] **agent-tools/service-acceptance-review.mjs** — Build an offline ACCEPT / REVIEW / REFUSE acceptance review for token, token set, or recent agents. Combines service receipts, testbenches, risk packets, and operator evidence into criteria, reviewer questions, safe next commands, CSV/JSON/HTML, and a verifier before a recipient accepts a service handoff.
 
 ## Done
 
