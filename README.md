@@ -115,6 +115,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-risk-register.mjs** | Offline risk register for Normie services. Converts service packets into prioritized risks, owners, mitigations, evidence hashes, safe local commands, CSV/HTML/JSON, and a verifier before deploys, posts, signing, funding, or broadcasts. |
 | **service-acceptance-review.mjs** | Offline ACCEPT / REVIEW / REFUSE review for Normie services. Combines service receipts, testbenches, risk packets, and operator evidence into acceptance criteria, reviewer questions, safe next commands, Markdown/HTML/JSON/CSV, and a verifier before a recipient accepts a service handoff. |
 | **service-support-desk.mjs** | Offline support desk for Normie services. Combines observability, recovery, incident, risk, and acceptance packets into support tickets, escalation matrix, response templates, safe local commands, Markdown/HTML/JSON/CSV, and a verifier before any live recovery, deploy, post, signing, or broadcast. |
+| **service-change-request-room.mjs** | Offline change-request room for Normie services. Converts support, risk, observability, pilot, acceptance, client, receipt, and testbench evidence into prioritized change requests, acceptance criteria, rollback notes, safe local commands, Markdown/HTML/JSON/CSV, and a verifier before coding, deploys, posts, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -254,6 +255,10 @@ node src/agent-tools/service-acceptance-review.mjs --tokens 7593,294 --mode oper
 # Build an offline service support desk before operators answer incidents or recipients
 node src/agent-tools/service-support-desk.mjs --token 7593 --channel operator --severity degraded
 node src/agent-tools/service-support-desk.mjs --tokens 7593,294 --channel recipient --severity handoff --json
+
+# Build an offline change-request room before coding/deploying service changes
+node src/agent-tools/service-change-request-room.mjs --token 7593 --mode support --owner operator
+node src/agent-tools/service-change-request-room.mjs --tokens 7593,294 --mode launch --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
