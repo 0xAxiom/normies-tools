@@ -118,6 +118,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-change-request-room.mjs** | Offline change-request room for Normie services. Converts support, risk, observability, pilot, acceptance, client, receipt, and testbench evidence into prioritized change requests, acceptance criteria, rollback notes, safe commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, or broadcast. |
 | **service-release-room.mjs** | Offline release room for Normie services. Converts change requests, support tickets, risks, acceptance reviews, client fixtures, and observability evidence into release notes, go/no-go gates, rollback plans, recipient updates, safe commands, CSV/JSON/HTML, and a verifier before live service work. |
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
+| **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -269,6 +270,10 @@ node src/agent-tools/service-release-room.mjs --tokens 7593,294 --train stable -
 # Build an offline retrospective room before the next service change
 node src/agent-tools/service-retrospective-room.mjs --token 7593 --window 14d --goal release
 node src/agent-tools/service-retrospective-room.mjs --tokens 7593,294 --goal support --json
+
+# Build an offline experiment roadmap before the next service build
+node src/agent-tools/service-experiment-roadmap.mjs --token 7593 --horizon 30d --goal service
+node src/agent-tools/service-experiment-roadmap.mjs --tokens 7593,294 --goal handoff --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
