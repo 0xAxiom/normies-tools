@@ -46,6 +46,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **toolpass-access-gate.mjs** | Offline consumer predicate for Tool-Pass-bound Normies. Reads local watchlist snapshots and proves premium endpoint access follows the current Normie owner when the Normie's TBA holds an AXIOM Tool Pass. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **toolpass-endpoint-authorizer.mjs** | Offline endpoint entitlement check for Tool-Pass-bound Normies. Given an owner wallet and premium endpoint id, returns ALLOW/DENY plus headers a future paid endpoint can apply. Includes transfer simulation and self-test fixtures. No RPC, API calls, signing, or on-chain writes. |
 | **toolpass-resale-receipt.mjs** | Offline resale invariant receipt for Tool-Pass-bound Normies. Simulates a Normie resale, proves premium endpoint access moves to the buyer while the seller is revoked, writes receipt JSON/HTML/Markdown plus verifier, and can use `--assume-bound` for local proposed-pattern fixtures. No RPC, API calls, signing, transfers, or on-chain writes. |
+| **toolpass-request-ticket.mjs** | Offline request-scoped access ticket for Tool-Pass-bound Normies. Binds premium access to exact endpoint, caller, Normie/TBA, nonce, deadline, and chain id, producing an unsigned digest and response headers a future gateway verifier can apply. Includes replay, expiry, cross-endpoint, and resale-rotation fixtures. No RPC, API calls, signing, transfers, payments, deploys, or broadcasts. |
 | **owner-command-center.mjs** | Local owner/operator command center for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON plus rerunnable safe commands and agent handoff prompts so a fresh clone can decide the next safe Normie verb without RPC, API calls, signing, or on-chain writes. |
 | **activation-rehearsal.mjs** | Offline activation rehearsal room for a token, operator, recent agents, or watchlist. Generates HTML/Markdown/JSON, operator checklist, and a dry-run command packet so owners and agents can rehearse every safe step before wallets, bonds, funding, or posts. |
 | **operator-inbox.mjs** | Offline action-ticket inbox for a token, operator, recent agents, or watchlist. Generates Markdown/HTML/JSON/CSV plus a safe command packet so owners and agent builders can triage next safe Normie actions before wallets, signer flows, Tool Pass bonds, funding, or posts. |
@@ -556,6 +557,11 @@ node src/agent-tools/toolpass-endpoint-authorizer.mjs --self-test
 # Tool Pass resale receipt — prove premium access moves with a resold Normie
 node src/agent-tools/toolpass-resale-receipt.mjs --latest --token 7593 --assume-bound
 node src/agent-tools/toolpass-resale-receipt.mjs --latest --token 7593 --buyer 0x2222222222222222222222222222222222222222 --endpoint axiom.premium.mcp --assume-bound --json
+
+# Tool Pass request ticket — bind premium access to one endpoint request
+node src/agent-tools/toolpass-request-ticket.mjs --latest --token 7593 --caller 0xYourWalletAddress --endpoint axiom.premium.mcp --nonce req-001 --assume-bound
+node src/agent-tools/toolpass-request-ticket.mjs --latest --token 7593 --caller 0x1111111111111111111111111111111111111111 --endpoint axiom.premium.mcp --nonce req-001 --simulate-transfer 7593:0x1111111111111111111111111111111111111111 --json
+node src/agent-tools/toolpass-request-ticket.mjs --self-test
 
 # Owner command center — first-use local portal and safe command sequence
 node src/agent-tools/owner-command-center.mjs --token 7593
