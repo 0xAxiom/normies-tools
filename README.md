@@ -121,6 +121,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, CSV/JSON/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, signing, funding, or broadcasts. |
+| **service-maintenance-calendar.mjs** | Offline service maintenance calendar for Normie services. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring service checks before deploys, posts, signing, funding, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -280,6 +281,10 @@ node src/agent-tools/service-experiment-roadmap.mjs --tokens 7593,294 --goal han
 # Build an offline continuity brief between service changes
 node src/agent-tools/service-continuity-brief.mjs --token 7593 --window 21d --cadence weekly
 node src/agent-tools/service-continuity-brief.mjs --tokens 7593,294 --owner operator --json
+
+# Schedule recurring local service maintenance checks
+node src/agent-tools/service-maintenance-calendar.mjs --token 7593 --days 30 --cadence weekly
+node src/agent-tools/service-maintenance-calendar.mjs --tokens 7593,294 --owner operator --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
