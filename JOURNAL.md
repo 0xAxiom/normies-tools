@@ -552,3 +552,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-10-10 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-10-10 14:19 PT | toolpass-bridge | toolpass-request-ticket.mjs shipped — offline request-scoped entitlement ticket binding premium endpoint access to caller/token/TBA/endpoint/nonce/deadline/chain; self-test PASS (7 checks), npm test PASS (155), live watchlist fixture still zero-bound so receipt uses explicit --assume-bound with no RPC/signing/transfer/payment/deploy/broadcast.
 2026-10-10 21:33 PT | research | scanned=100 awakened=100 new=1 profiled=1
+2026-10-11 09:33 PT | research | scanned=100 awakened=100 new=7 profiled=7
