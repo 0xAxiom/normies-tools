@@ -1,0 +1,44 @@
+{
+  "schema": "normies.toolpassNonceVerifier.v1",
+  "local_only": true,
+  "mutates_ledger": false,
+  "ticket": {
+    "path": "data/toolpass-nonce-verifiers/2026-10-13-request-ticket.json",
+    "digest": "938611222201a311a194bcac9476df87267330dc253c587ca2818d8259ca1148",
+    "endpoint": "axiom.premium.mcp",
+    "nonce": "cron-2026-10-13-1415",
+    "deadline": "2026-10-13T21:32:11.932Z",
+    "caller": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+    "normie": {
+      "tokenId": "7593",
+      "owner": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+      "tba": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D"
+    }
+  },
+  "ledger": {
+    "path": "data/toolpass-nonce-verifiers/2026-10-13-nonce-ledger.json",
+    "usedNonceCount": 0,
+    "containsNonceBeforeAccept": false
+  },
+  "decisions": {
+    "first": {
+      "allowed": true,
+      "reason": "fresh nonce accepted for this local verifier packet",
+      "nonceRecordedIfCommitted": "cron-2026-10-13-1415"
+    },
+    "replay": {
+      "allowed": false,
+      "reason": "nonce already used"
+    }
+  },
+  "boundary": [
+    "no RPC",
+    "no API calls",
+    "no signing",
+    "no payment",
+    "no deployment",
+    "no transfers",
+    "no broadcast",
+    "no ledger mutation"
+  ]
+}

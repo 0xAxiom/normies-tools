@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "local_only": true,
+  "unsigned": true,
+  "chainId": "eip155:8453",
+  "endpoint": "axiom.premium.mcp",
+  "request": {
+    "nonce": "cron-2026-10-13-1415",
+    "deadline": "2026-10-13T21:32:11.932Z"
+  },
+  "caller": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+  "normie": {
+    "tokenId": "7593",
+    "name": "Mine",
+    "type": "Human",
+    "owner": "0x95D543f031FE0955fE1dEB1a495Be03D80e070e8",
+    "tba": "0x69EddaB7CD9531EC47093A01c08CdcbEbFdD7b4D",
+    "toolPassCount": 1,
+    "agentId": "32811",
+    "awakened": true
+  },
+  "source": {
+    "snapshotPath": "data/watchlist/snapshots/2026-10-13T16-35-12.json",
+    "timestamp": "2026-10-13T16:35:12.374Z",
+    "assumeBound": true,
+    "simulatedTransfer": null
+  },
+  "access_digest": "938611222201a311a194bcac9476df87267330dc253c587ca2818d8259ca1148",
+  "decisions": {
+    "endpointAllowed": true,
+    "nonceFresh": true,
+    "deadlineFresh": true,
+    "toolPassBound": true,
+    "callerOwnsNormie": true
+  },
+  "allowed": true,
+  "reason": "ALLOW axiom.premium.mcp for 0x95D5...70e8 on Normie #7593; nonce and deadline are request-scoped.",
+  "responseHeaders": {
+    "X-Axiom-ToolPass-Access": "premium",
+    "X-Axiom-ToolPass-Endpoint": "axiom.premium.mcp",
+    "X-Axiom-ToolPass-Normie": "7593",
+    "X-Axiom-ToolPass-Nonce": "cron-2026-10-13-1415",
+    "X-Axiom-ToolPass-Digest": "938611222201a311a194bcac9476df87267330dc253c587ca2818d8259ca1148"
+  }
+}

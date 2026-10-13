@@ -1,0 +1,5 @@
+{
+  "schema": "normies.toolpassNonceLedger.v1",
+  "usedNonces": [],
+  "note": "Empty local fixture ledger for proving first accept followed by replay denial. The verifier does not mutate this file."
+}
