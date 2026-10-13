@@ -125,6 +125,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-renewal-room.mjs** | Offline KEEP / REVIEW / REPAIR renewal room for Normie services. Combines maintenance, continuity, retrospective, risk, support, acceptance, and roadmap evidence into a renewal memo, CSV decision table, safe commands, HTML room, JSON receipt, and verifier so owners can decide whether to keep, repair, or pause a service before the next cycle. |
 | **service-renewal-diff.mjs** | Offline renewal-cycle delta room for Normie services. Compares local renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting. |
 | **service-escalation-router.mjs** | Offline escalation routing room for Normie services. Combines support, risk, observability, recovery, release, renewal, and client evidence into a human routing memo, contact plan, safe command queue, CSV/HTML/JSON, and verifier so owners know who must act before live work. |
+| **service-command-palette.mjs** | Offline command palette for Normie services. Scans generated service packets, ranks the next safe local commands, and writes Markdown/HTML/JSON/CSV plus a local verifier so owners and builders can pick the next runnable verb before deploys, posts, signing, funding, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -300,6 +301,10 @@ node src/agent-tools/service-renewal-diff.mjs --tokens 7593,294 --goal service -
 # Route a service issue to the right human before any live work
 node src/agent-tools/service-escalation-router.mjs --token 7593 --severity degraded --audience operator
 node src/agent-tools/service-escalation-router.mjs --tokens 7593,294 --mode handoff --json
+
+# Open a ranked local command palette before service work
+node src/agent-tools/service-command-palette.mjs --token 7593 --goal service --focus next
+node src/agent-tools/service-command-palette.mjs --tokens 7593,294 --audience builder --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
