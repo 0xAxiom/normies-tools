@@ -124,6 +124,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-maintenance-calendar.mjs** | Offline service maintenance calendar for Normie services. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring service checks before deploys, posts, signing, funding, or broadcasts. |
 | **service-renewal-room.mjs** | Offline KEEP / REVIEW / REPAIR renewal room for Normie services. Combines maintenance, continuity, retrospective, risk, support, acceptance, and roadmap evidence into a renewal memo, CSV decision table, safe commands, HTML room, JSON receipt, and verifier so owners can decide whether to keep, repair, or pause a service before the next cycle. |
 | **service-renewal-diff.mjs** | Offline renewal-cycle delta room for Normie services. Compares local renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting. |
+| **service-escalation-router.mjs** | Offline escalation routing room for Normie services. Combines support, risk, observability, recovery, release, renewal, and client evidence into a human routing memo, contact plan, safe command queue, CSV/HTML/JSON, and verifier so owners know who must act before live work. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -295,6 +296,10 @@ node src/agent-tools/service-renewal-room.mjs --tokens 7593,294 --goal release -
 # Compare renewal cycles and route regressions before acting
 node src/agent-tools/service-renewal-diff.mjs --token 7593 --window 30 --owner operator
 node src/agent-tools/service-renewal-diff.mjs --tokens 7593,294 --goal service --json
+
+# Route a service issue to the right human before any live work
+node src/agent-tools/service-escalation-router.mjs --token 7593 --severity degraded --audience operator
+node src/agent-tools/service-escalation-router.mjs --tokens 7593,294 --mode handoff --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
