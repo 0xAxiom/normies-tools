@@ -558,3 +558,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-10-12 21:33 PT | research | scanned=100 awakened=100 new=5 profiled=5
 2026-10-13 09:33 PT | research | scanned=100 awakened=100 new=5 profiled=5
 2026-10-13 14:17 PT | toolpass-bridge | toolpass-nonce-verifier.mjs shipped — offline saved-nonce verifier reads a Tool Pass request ticket plus local nonce ledger and proves first fresh accept then same-nonce replay denial; self-test PASS (4), npm test PASS (183), saved fixture digest 938611222201a311a194bcac9476df87267330dc253c587ca2818d8259ca1148; no RPC/signing/payment/transfer/deploy/broadcast/ledger mutation.
+2026-10-13 21:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
