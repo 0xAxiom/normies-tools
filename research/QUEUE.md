@@ -126,6 +126,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-renewal-diff.mjs** — Build an offline renewal-cycle delta room for token, token set, or recent agents. Compares local service renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting.
 - [x] **agent-tools/service-escalation-router.mjs** — Build an offline escalation routing room for token, token set, or recent agents. Combines support, risk, observability, recovery, release, renewal, and client evidence into a human routing memo, contact plan, safe command queue, CSV/HTML/JSON, and verifier so owners know who must act before live service work.
 - [x] **agent-tools/service-command-palette.mjs** — Build an offline command palette for token, token set, or recent agents. Scans generated service packets, ranks safe local commands, and writes Markdown/HTML/JSON/CSV plus a verifier so owners and builders can choose the next runnable service verb before deploys, posts, signing, funding, or broadcasts.
+- [x] **agent-tools/service-audit-trail.mjs** — Build an offline service evidence audit trail for token, token set, or recent agents. Scans generated service packets, hashes each receipt, derives status transitions and missing core evidence, and writes Markdown/HTML/JSON/CSV plus verifier so owners can audit what changed before trusting a handoff, support response, or service update.
 
 ## Done
 
