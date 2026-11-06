@@ -128,6 +128,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-escalation-router.mjs** | Offline escalation routing room for Normie services. Combines support, risk, observability, recovery, release, renewal, and client evidence into a human routing memo, contact plan, safe command queue, CSV/HTML/JSON, and verifier so owners know who must act before live work. |
 | **service-command-palette.mjs** | Offline command palette for Normie services. Scans generated service packets, ranks the next safe local commands, and writes Markdown/HTML/JSON/CSV plus a local verifier so owners and builders can pick the next runnable verb before deploys, posts, signing, funding, or broadcasts. |
 | **service-audit-trail.mjs** | Offline service evidence audit trail. Scans generated service packets, hashes each receipt, derives status transitions and missing core evidence, then writes Markdown/HTML/JSON/CSV plus verifier so owners can audit what changed before trusting a handoff, support response, or service update. |
+| **service-compliance-room.mjs** | Offline service compliance room. Maps local service receipts to seven explicit controls for identity, consumer contract, failure paths, observability, ownership, continuity, and change control, then writes evidence-linked Markdown/HTML/JSON/CSV plus a verifier and safe commands. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -311,6 +312,10 @@ node src/agent-tools/service-command-palette.mjs --tokens 7593,294 --audience bu
 # Audit generated service evidence before trusting a handoff or update
 node src/agent-tools/service-audit-trail.mjs --token 7593 --scope service --since-days 90
 node src/agent-tools/service-audit-trail.mjs --tokens 7593,294 --audience builder --json
+
+# Prove local service controls before trusting a release or handoff
+node src/agent-tools/service-compliance-room.mjs --token 7593 --since-days 180
+node src/agent-tools/service-compliance-room.mjs --recent 3 --json
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
