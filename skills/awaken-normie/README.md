@@ -28,7 +28,8 @@ curl -s -X POST "https://api.bankr.bot/agent/prompt" \
   -H "X-API-Key: $BKEY" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
 
-# Verify an existing binding
+# Do not claim success from prose/queued/ok alone: require txHash, transactionHash, or hash.
+# Then verify the returned agentId and on-chain/indexer binding before reporting awakened.
 node scripts/awaken.mjs --verify <agentId>
 
 # Watch a wallet for incoming Normies (daemon)
