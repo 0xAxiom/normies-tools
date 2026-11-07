@@ -37,10 +37,10 @@ NOT for:
 
 ## Usage
 
-Install once (the scripts directory is self-contained):
+Install once from the repository root (the scripts directory is self-contained; `--prefix` keeps later `node scripts/...` commands rooted correctly):
 
 ```sh
-cd scripts && npm install
+npm --prefix skills/awaken-normie/scripts install
 ```
 
 ### Awaken a Normie (dry-run by default)
