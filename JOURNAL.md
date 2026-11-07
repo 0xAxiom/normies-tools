@@ -619,3 +619,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-05 21:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-11-06 09:33 PT | watchlist | changes=1
 2026-11-06 09:33 PT | research | scanned=100 awakened=100 new=15 profiled=15
+2026-11-06 21:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
