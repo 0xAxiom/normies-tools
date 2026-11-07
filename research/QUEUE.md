@@ -130,6 +130,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-audit-trail.mjs** — Build an offline service evidence audit trail for token, token set, operator, recent agents, or watchlist. Scans generated service packets, hashes each receipt, derives status transitions and missing core evidence, and writes Markdown/HTML/JSON/CSV plus verifier so owners can audit what changed before trusting a handoff, support response, or service update.
 - [x] **agent-tools/service-compliance-room.mjs** — Offline service compliance room mapping local receipts to explicit controls, evidence, and safe commands. Verified with #7593; local BLOCK findings remain explicit evidence rather than being hidden.
 - [x] **agent-tools/service-consumer-simulator.mjs** — Offline consumer-path simulator for generated service client kits. Runs happy, missing-evidence, stale-receipt, and hard-stop scenarios, records expected versus observed decisions, and writes a rerunnable verifier.
+- [x] **agent-tools/service-change-impact.mjs** — Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work.
 
 ## Done
 
