@@ -130,6 +130,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-audit-trail.mjs** | Offline service evidence audit trail. Scans generated service packets, hashes each receipt, derives status transitions and missing core evidence, then writes Markdown/HTML/JSON/CSV plus verifier so owners can audit what changed before trusting a handoff, support response, or service update. |
 | **service-compliance-room.mjs** | Offline service compliance room. Maps local service receipts to seven explicit controls for identity, consumer contract, failure paths, observability, ownership, continuity, and change control, then writes evidence-linked Markdown/HTML/JSON/CSV plus a verifier and safe commands. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
+| **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -321,6 +322,10 @@ node src/agent-tools/service-compliance-room.mjs --recent 3 --json
 # Simulate the service consumer path before handing a client kit to an agent
 node src/agent-tools/service-consumer-simulator.mjs --token 7593
 node src/agent-tools/service-consumer-simulator.mjs --recent 3 --scenario hard-stop --json
+
+# Reconcile local packets into one owner view before handoff
+node src/agent-tools/evidence-reconcile.mjs --token 7593 --json
+node src/agent-tools/evidence-reconcile.mjs --all --limit 20 --max-age-days 14
 
 # On-chain event scanner — awakenings, transfers, burns
 node src/agent-tools/normie-events.mjs                     # last 1000 blocks (~3.3h)
