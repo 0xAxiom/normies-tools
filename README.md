@@ -133,6 +133,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-compliance-room.mjs** | Offline service compliance room. Maps local service receipts to seven explicit controls for identity, consumer contract, failure paths, observability, ownership, continuity, and change control, then writes evidence-linked Markdown/HTML/JSON/CSV plus a verifier and safe commands. |
 | **service-compliance-diff.mjs** | Compare two local compliance-room cycles and route control regressions, improvements, additions, and removals into a reviewable Markdown/HTML/JSON/CSV packet with safe rerun commands. No RPC, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
+| **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
@@ -323,10 +324,14 @@ node src/agent-tools/service-compliance-room.mjs --token 7593 --since-days 180
 node src/agent-tools/service-compliance-room.mjs --recent 3 --json
 
 # Simulate the service consumer path before handing a client kit to an agent
-node src/agent-tools/service-consumer-simulator.mjs --token 7593
-node src/agent-tools/service-consumer-simulator.mjs --recent 3 --scenario hard-stop --json
+node src/agent-tools/service-consumer-simulator.mjs --token 7593 --scenario all
+node src/agent-tools/service-consumer-simulator.mjs --recent 3 --json
 
-# Reconcile local packets into one owner view before handoff
+# Decide service launch readiness from local evidence before operator approval
+node src/agent-tools/service-launch-readiness.mjs --token 7593
+node src/agent-tools/service-launch-readiness.mjs --recent 3 --max-age-days 30 --json
+
+
 node src/agent-tools/evidence-reconcile.mjs --token 7593 --json
 node src/agent-tools/evidence-reconcile.mjs --all --limit 20 --max-age-days 14
 
