@@ -28,9 +28,19 @@ curl -s -X POST "https://api.bankr.bot/agent/prompt" \
   -H "X-API-Key: $BKEY" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
 
-# Do not claim success from prose/queued/ok alone: require txHash, transactionHash, or hash.
-# Then verify the returned agentId and on-chain/indexer binding before reporting awakened.
+# Triage the response before claiming anything:
+# - no txHash/transactionHash/hash => submitted_unverified; do not invent agentId or say awakened
+# - tx hash present => still verify the returned agentId and on-chain/indexer binding
+# - only after verification may success_claim_allowed become true
 node scripts/awaken.mjs --verify <agentId>
+
+# Machine-readable minimum receipt:
+# {"bankr_response_status":"tx_hash_found|submitted_unverified|blocked",
+#  "tx_hash_field":"txHash|transactionHash|hash|null",
+#  "agent_id_claim_allowed":false,
+#  "success_claim_allowed":false,
+#  "next_required_action":"wait_for_tx_hash|verify_onchain_binding|fix_handoff_prompt",
+#  "blocker_reason":"missing transaction hash"}
 
 # Watch a wallet for incoming Normies (daemon)
 node scripts/watch.mjs mainnet [walletAddress]
