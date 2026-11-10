@@ -134,7 +134,8 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-compliance-diff.mjs** | Compare two local compliance-room cycles and route control regressions, improvements, additions, and removals into a reviewable Markdown/HTML/JSON/CSV packet with safe rerun commands. No RPC, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 - **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
-- **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
+|- **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
+|- **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
@@ -259,6 +260,10 @@ node src/agent-tools/service-slo-board.mjs --tokens 7593,294 --goal recovery --j
 # Build an offline operator handoff packet for a Normie service
 node src/agent-tools/service-operator-handoff.mjs --token 7593 --recipient builder --mode handoff
 node src/agent-tools/service-operator-handoff.mjs --tokens 7593,294 --mode cutover --json
+
+# Build an offline dependency and blast-radius map before changing a service
+node src/agent-tools/service-dependency-map.mjs --token 7593
+node src/agent-tools/service-dependency-map.mjs --tokens 7593,294 --json
 
 # Build an offline pilot room so owners can test service usefulness before live work
 node src/agent-tools/service-pilot-room.mjs --token 7593 --goal service --audience builders
