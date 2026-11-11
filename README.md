@@ -136,6 +136,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 || **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
 || **service-approval-room.mjs** | Offline service approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands and a verifier. |
 || **service-verification-pack.mjs** | Offline consumer-facing verification pack for service evidence. Checks packet presence, JSON validity, token identity, evidence hashes, explicit local-only boundaries, and forbidden live-action shapes, then emits Markdown/HTML/JSON/CSV plus a verifier. |
+|| **service-handoff-briefcase.mjs** | Portable offline handoff briefcase. Copies local service receipt references into an evidence-hashed recipient packet with acceptance steps, Markdown/HTML/JSON/CSV, and a local verifier. |
 || **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
 |- **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
@@ -348,6 +349,11 @@ node src/agent-tools/service-verification-pack.mjs --token 7593
 node src/agent-tools/service-verification-pack.mjs --tokens 7593,294 --json
 # Writes a local verification pack plus Markdown/HTML/JSON/CSV and verify-pack.sh.
 # BLOCK means repair the evidence first. READY is not permission for live action.
+
+# Package a portable service handoff briefcase with hashed receipts and a verifier
+node src/agent-tools/service-handoff-briefcase.mjs --token 7593
+node src/agent-tools/service-handoff-briefcase.mjs --tokens 7593,294 --json
+# Writes a recipient-facing briefcase under data/service-handoff-briefcases/.
 
 node src/agent-tools/evidence-reconcile.mjs --token 7593 --json
 node src/agent-tools/evidence-reconcile.mjs --all --limit 20 --max-age-days 14
