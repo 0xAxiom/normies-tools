@@ -134,7 +134,8 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-compliance-diff.mjs** | Compare two local compliance-room cycles and route control regressions, improvements, additions, and removals into a reviewable Markdown/HTML/JSON/CSV packet with safe rerun commands. No RPC, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 || **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
-|| **service-approval-room.mjs** | Offline service approval room. Composes launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands, HTML, CSV, and a verifier. |
+|| **service-approval-room.mjs** | Offline service approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands and a verifier. |
+|| **service-verification-pack.mjs** | Offline consumer-facing verification pack for service evidence. Checks packet presence, JSON validity, token identity, evidence hashes, explicit local-only boundaries, and forbidden live-action shapes, then emits Markdown/HTML/JSON/CSV plus a verifier. |
 || **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
 |- **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
@@ -342,6 +343,11 @@ node src/agent-tools/service-launch-readiness.mjs --recent 3 --max-age-days 30 -
 node src/agent-tools/service-approval-room.mjs --token 7593
 node src/agent-tools/service-approval-room.mjs --tokens 7593,294 --json
 
+# Verify a service evidence bundle before handing it to an operator or recipient
+node src/agent-tools/service-verification-pack.mjs --token 7593
+node src/agent-tools/service-verification-pack.mjs --tokens 7593,294 --json
+# Writes a local verification pack plus Markdown/HTML/JSON/CSV and verify-pack.sh.
+# BLOCK means repair the evidence first. READY is not permission for live action.
 
 node src/agent-tools/evidence-reconcile.mjs --token 7593 --json
 node src/agent-tools/evidence-reconcile.mjs --all --limit 20 --max-age-days 14
