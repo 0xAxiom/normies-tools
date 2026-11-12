@@ -6,11 +6,11 @@ After awakening, the Normie has a stable on-chain `agentId`, a verifiable contro
 
 ## Install
 
-From the repository root, install the skill into the live Hermes skill loader path and install its script dependencies:
+From the repository root, install the skill into the live Hermes skill loader path and install its script dependencies. The trailing `/.` keeps repeat installs from nesting the skill under `~/.hermes/skills/awaken-normie/awaken-normie`:
 
 ```bash
-mkdir -p ~/.hermes/skills
-cp -R skills/awaken-normie ~/.hermes/skills/awaken-normie
+mkdir -p ~/.hermes/skills/awaken-normie
+cp -R skills/awaken-normie/. ~/.hermes/skills/awaken-normie/
 cd ~/.hermes/skills/awaken-normie/scripts && npm install
 ```
 
