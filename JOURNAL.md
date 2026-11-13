@@ -635,3 +635,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-12 08:43 PT | actual-build | service consumer contract | acc76a2 | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=github_public_surface_404_preflight
 2026-11-12 09:33 PT | watchlist | changes=1
 2026-11-12 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
+2026-11-12 21:33 PT | research | scanned=100 awakened=100 new=11 profiled=11
