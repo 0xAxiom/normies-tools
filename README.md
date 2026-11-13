@@ -142,6 +142,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
 | **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
+| **service-change-window.mjs** | Rehearse a bounded service change window from local evidence. Produces GO/HOLD/BLOCK status, timed checkpoints, freeze conditions, evidence hashes, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, API calls, signing, payments, transfers, deployment, posting, or broadcasts. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -184,6 +185,10 @@ python3 src/agent-tools/profile.py 7593
 # Read ERC-7496 dynamic traits
 node src/agent-tools/trait-reader.mjs 7593
 node src/agent-tools/trait-reader.mjs 7593 --check-gate  # verify TraitGatedPredicate access
+
+# Rehearse a bounded service change window from local packets
+node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45
+node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 --json
 
 # Monitor binding changes (detects transfers, new awakenings, unbindings)
 node src/agent-tools/binding-watch.mjs --token-ids 7593,294
