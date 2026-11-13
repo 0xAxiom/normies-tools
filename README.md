@@ -143,6 +143,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
 | **service-change-window.mjs** | Rehearse a bounded service change window from local evidence. Produces GO/HOLD/BLOCK status, timed checkpoints, freeze conditions, evidence hashes, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, API calls, signing, payments, transfers, deployment, posting, or broadcasts. |
+| **service-resilience-lab.mjs** | Run a local incident rehearsal across consumer, dependency, incident, rollback, observability, and continuity evidence. Generates deterministic CONTINUE/REVIEW/HOLD/BLOCK scenarios, recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live service work. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 

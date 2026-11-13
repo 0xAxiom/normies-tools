@@ -139,7 +139,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-dependency-map.mjs** — Offline dependency and blast-radius map deriving directed evidence edges and impacted controls before a service change. Verified with #7593; no RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-consumer-simulator.mjs** — Offline consumer-path simulator for generated service client kits. Runs happy, missing-evidence, stale-receipt, and hard-stop scenarios and writes expected versus observed decisions.
 - [x] **agent-tools/service-change-impact.mjs** — Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work.
-- [x] **agent-tools/service-change-window.mjs** — Offline bounded change-window rehearsal for Normie services. Combines local change, dependency, launch, rollback, observability, and continuity evidence into GO/HOLD/BLOCK status with timed checkpoints, freeze conditions, evidence hashes, safe commands, and a verifier. No RPC, signing, payments, transfers, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-change-window.mjs** — Offline bounded change-window rehearsal for Normies services. Combines local change, dependency, launch, rollback, observability, and continuity evidence into GO/HOLD/BLOCK status with timed checkpoints, freeze conditions, evidence hashes, safe commands, and a verifier. No RPC, signing, payments, transfers, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-resilience-lab.mjs** — Offline incident rehearsal lab for Normie services. Runs deterministic consumer-missing, stale-receipt, dependency-drift, and unsafe-action scenarios over local service evidence, then emits recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live work.
 
 ## Done
 
