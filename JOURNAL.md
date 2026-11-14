@@ -638,3 +638,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-12 21:33 PT | research | scanned=100 awakened=100 new=11 profiled=11
 2026-11-13 09:33 PT | research | scanned=100 awakened=100 new=2 profiled=2
 2026-11-13 19:43 PT | actual-build | compare service receipt bundles | 26e62e7 | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=github_public_surface_404_preflight
+2026-11-13 21:33 PT | research | scanned=100 awakened=100 new=16 profiled=16
