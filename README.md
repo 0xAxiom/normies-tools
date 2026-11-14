@@ -144,6 +144,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **evidence-reconcile.mjs** | Reconcile generated local packets by tokenId. Detects missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, then writes a Markdown/HTML/JSON/CSV owner view with the next safe verb. No RPC, API calls, signing, or broadcasts. |
 | **service-change-window.mjs** | Rehearse a bounded service change window from local evidence. Produces GO/HOLD/BLOCK status, timed checkpoints, freeze conditions, evidence hashes, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, API calls, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-resilience-lab.mjs** | Run a local incident rehearsal across consumer, dependency, incident, rollback, observability, and continuity evidence. Generates deterministic CONTINUE/REVIEW/HOLD/BLOCK scenarios, recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live service work. |
+| **service-receipt-diff.mjs** | Compare two local service receipt bundles. Classifies added, removed, changed, and unchanged evidence, records SHA-256 hashes and status transitions, and writes a reviewable Markdown/HTML/JSON/CSV packet plus verifier before trusting a new baseline. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -190,6 +191,9 @@ node src/agent-tools/trait-reader.mjs 7593 --check-gate  # verify TraitGatedPred
 # Rehearse a bounded service change window from local packets
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 --json
+
+# Compare two local service receipt bundles before accepting a new baseline
+node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
 
 # Monitor binding changes (detects transfers, new awakenings, unbindings)
 node src/agent-tools/binding-watch.mjs --token-ids 7593,294
