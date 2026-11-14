@@ -25,7 +25,7 @@ node scripts/awaken.mjs <tokenId>
 # Submit the dry-run output via Bankr API (copy the exact printed `to:` + `calldata:`)
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 curl -s -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: BANKR_HEADER_VALUE" -H "Content-Type: application/json" \\
+  -H "X-API-Key: ${BANKR_HEADER_VALUE}" -H "Content-Type: application/json" \\
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
 
 # Triage the response before claiming anything:
@@ -52,7 +52,7 @@ node scripts/watch.mjs mainnet [walletAddress]
 
 | Var | Purpose |
 |---|---|
-| `BANKR_API_KEY` | Optional shell variable for the manual Bankr handoff; `awaken.mjs` does not read it. Fetch the keychain value into `BKEY` only for the API request, then submit the dry-run `to:` + `calldata:` fields |
+| `BANKR_API_KEY` | Optional shell variable for the manual Bankr handoff; `awaken.mjs` does not read it. Fetch the keychain value into `BANKR_HEADER_VALUE` only for the API request, then submit the dry-run `to:` + `calldata:` fields |
 | `AXIOM_WALLET_ADDRESS` | Optional — used as default for `watch.mjs` |
 | `INFURA_API_KEY` | Used to build the default RPCs (or override with `MAINNET_RPC_URL` / `BASE_RPC_URL` / `SEPOLIA_RPC_URL`) |
 
