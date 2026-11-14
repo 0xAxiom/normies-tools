@@ -142,6 +142,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-change-window.mjs** — Offline bounded change-window rehearsal for Normies services. Combines local change, dependency, launch, rollback, observability, and continuity evidence into GO/HOLD/BLOCK status with timed checkpoints, freeze conditions, evidence hashes, safe commands, and a verifier. No RPC, signing, payments, transfers, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-resilience-lab.mjs** — Offline incident rehearsal lab for Normie services. Runs deterministic consumer-missing, stale-receipt, dependency-drift, and unsafe-action scenarios over local service evidence, then emits recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live work.
 - [x] **agent-tools/service-receipt-diff.mjs** — Offline receipt-bundle diff for Normie services. Compares two local evidence directories, classifies added/removed/changed/unchanged receipts, records status transitions and hashes, and emits a portable Markdown/HTML/JSON/CSV review packet with verifier.
+- [x] **agent-tools/service-release-candidate.mjs** — Offline promotion-candidate packer for an existing service release room. Rechecks required release files, hashes the source bundle, blocks unsafe or incomplete evidence, and emits a rerunnable local review packet before any live service action.
 
 ## Done
 

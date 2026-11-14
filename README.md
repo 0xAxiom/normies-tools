@@ -121,6 +121,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-support-desk.mjs** | Offline support desk for Normie services. Combines observability, recovery, incident, risk, and acceptance packets into support tickets, escalation matrix, response templates, safe local commands, Markdown/HTML/JSON/CSV, and a verifier before any live recovery, deploy, post, signing, or broadcast. |
 | **service-change-request-room.mjs** | Offline change-request room for Normie services. Converts support, risk, observability, pilot, acceptance, client, receipt, and testbench evidence into prioritized change requests, acceptance criteria, rollback notes, safe commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, or broadcast. |
 | **service-release-room.mjs** | Offline release room for Normie services. Converts change requests, support tickets, risks, acceptance reviews, client fixtures, and observability evidence into release notes, go/no-go gates, rollback plans, recipient updates, safe commands, CSV/JSON/HTML, and a verifier before live service work. |
+| **service-release-candidate.mjs** | Freeze an existing local release room into a promotion candidate. Rechecks required release files, hashes the source bundle, blocks unsafe or incomplete evidence, and emits Markdown/HTML/JSON/CSV plus a rerunnable verifier and local-only review commands. |
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
@@ -299,6 +300,10 @@ node src/agent-tools/service-support-desk.mjs --tokens 7593,294 --channel recipi
 # Build an offline change-request room before coding/deploying service changes
 node src/agent-tools/service-change-request-room.mjs --token 7593 --mode support --owner operator
 node src/agent-tools/service-change-request-room.mjs --tokens 7593,294 --mode launch --json
+
+# Freeze a local release room into a promotion candidate for human review
+node src/agent-tools/service-release-candidate.mjs --token 7593
+node src/agent-tools/service-release-candidate.mjs --release ./data/service-release-rooms/2026-10-09-token-7593-beta-release-room --json
 
 # Build an offline release room before live service work
 node src/agent-tools/service-release-room.mjs --token 7593 --train beta --audience builders
