@@ -140,6 +140,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-approval-room.mjs** | Offline approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands and a verifier. |
 | **service-operator-console.mjs** | Offline operator console combining launch, approval, rollback, support, continuity, release, observability, and risk packets into a ranked action board with owner questions, evidence links, Markdown/HTML/JSON/CSV, and safe reruns. |
 | **service-verification-pack.mjs** | Offline consumer-facing verification pack that checks service packet presence, JSON validity, token identity, evidence hashes, explicit local-only boundaries, and forbidden live-action shapes. Emits Markdown/HTML/JSON/CSV plus a verifier. |
+| **service-verification-runner.mjs** | Discover and run local generated service verifier scripts after a command-shape safety scan. Records PASS/FAIL/BLOCKED/TIMEOUT outcomes with hashes in Markdown/HTML/JSON/CSV. No RPC, signing, payments, deployment, posting, or broadcasts. |
 | **service-handoff-briefcase.mjs** | Portable offline handoff briefcase. Copies local service receipt references into an evidence-hashed recipient packet with acceptance steps, Markdown/HTML/JSON/CSV, and a local verifier. |
 | **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
 | **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
@@ -369,9 +370,14 @@ node src/agent-tools/service-approval-room.mjs --tokens 7593,294 --json
 
 # Verify a service evidence bundle before handing it to an operator or recipient
 node src/agent-tools/service-verification-pack.mjs --token 7593
-node src/agent-tools/service-verification-pack.mjs --tokens 7593,294 --json
+node src/agent-tools/service-verification-pack.mjs --tokens *** --json
 # Writes a local verification pack plus Markdown/HTML/JSON/CSV and verify-pack.sh.
 # BLOCK means repair the evidence first. READY is not permission for live action.
+
+# Run generated local verifier scripts and preserve PASS/FAIL/BLOCKED receipts
+node src/agent-tools/service-verification-runner.mjs --root data/service-verification-packs/token-7593
+node src/agent-tools/service-verification-runner.mjs --root data/service-verification-packs/token-7593 --json
+# Runs only after a local command-shape scan; no live authority is implied.
 
 # Package a portable service handoff briefcase with hashed receipts and a verifier
 node src/agent-tools/service-handoff-briefcase.mjs --token 7593

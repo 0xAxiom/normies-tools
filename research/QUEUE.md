@@ -145,6 +145,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-release-candidate.mjs** — Offline promotion-candidate packer for an existing service release room. Rechecks required release files, hashes the source bundle, blocks unsafe or incomplete evidence, and emits a rerunnable local review packet before any live service action.
 - [x] **agent-tools/service-fleet-board.mjs** — Offline service fleet board. Compares multiple Normie service lanes, ranks READY/REVIEW/BLOCK states, exposes missing or stale receipts, and emits a repair queue plus Markdown/HTML/JSON/CSV and verifier.
 
+- [x] **agent-tools/service-verification-runner.mjs** — Discover and run generated local verifier scripts after a command-shape safety scan, record PASS/FAIL/BLOCKED/TIMEOUT outcomes with evidence hashes, and emit a portable Markdown/HTML/JSON/CSV packet. No RPC, signing, payments, deployment, posting, or broadcasts.
+
 ## Done
 
 - 2026-05-24 — repo public, awaken skill + persona-reply + dm-responder live, first reply tx `0x21c62cdf...db79`.
