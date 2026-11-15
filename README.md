@@ -122,6 +122,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-change-request-room.mjs** | Offline change-request room for Normie services. Converts support, risk, observability, pilot, acceptance, client, receipt, and testbench evidence into prioritized change requests, acceptance criteria, rollback notes, safe commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, or broadcast. |
 | **service-release-room.mjs** | Offline release room for Normie services. Converts change requests, support tickets, risks, acceptance reviews, client fixtures, and observability evidence into release notes, go/no-go gates, rollback plans, recipient updates, safe commands, CSV/JSON/HTML, and a verifier before live service work. |
 | **service-release-candidate.mjs** | Freeze an existing local release room into a promotion candidate. Rechecks required release files, hashes the source bundle, blocks unsafe or incomplete evidence, and emits Markdown/HTML/JSON/CSV plus a rerunnable verifier and local-only review commands. |
+| **service-fleet-board.mjs** | Compare multiple Normie service lanes from local evidence, rank READY/REVIEW/BLOCK states, expose missing or stale receipts, and emit a repair queue plus Markdown/HTML/JSON/CSV and verifier. Offline only. |
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
@@ -192,6 +193,11 @@ node src/agent-tools/trait-reader.mjs 7593 --check-gate  # verify TraitGatedPred
 # Rehearse a bounded service change window from local packets
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 --json
+
+# Compare a local service fleet before accepting a release or handoff
+node src/agent-tools/service-fleet-board.mjs --token 7593
+node src/agent-tools/service-fleet-board.mjs --recent 5 --since-days 90 --json
+node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fleet-boards
 
 # Compare two local service receipt bundles before accepting a new baseline
 node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
