@@ -146,6 +146,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-fleet-board.mjs** — Offline service fleet board. Compares multiple Normie service lanes, ranks READY/REVIEW/BLOCK states, exposes missing or stale receipts, and emits a repair queue plus Markdown/HTML/JSON/CSV and verifier.
 
 - [x] **agent-tools/service-verification-runner.mjs** — Discover and run generated local verifier scripts after a command-shape safety scan, record PASS/FAIL/BLOCKED/TIMEOUT outcomes with evidence hashes, and emit a portable Markdown/HTML/JSON/CSV packet. No RPC, signing, payments, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-baseline-lock.mjs** — Lock a local service packet into a SHA-256 manifest and rerun the lock later to report added, removed, or changed files before promotion or handoff. Local-only and drift is a review signal.
 
 ## Done
 

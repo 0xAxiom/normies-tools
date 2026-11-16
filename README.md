@@ -141,6 +141,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-operator-console.mjs** | Offline operator console combining launch, approval, rollback, support, continuity, release, observability, and risk packets into a ranked action board with owner questions, evidence links, Markdown/HTML/JSON/CSV, and safe reruns. |
 | **service-verification-pack.mjs** | Offline consumer-facing verification pack that checks service packet presence, JSON validity, token identity, evidence hashes, explicit local-only boundaries, and forbidden live-action shapes. Emits Markdown/HTML/JSON/CSV plus a verifier. |
 | **service-verification-runner.mjs** | Discover and run local generated service verifier scripts after a command-shape safety scan. Records PASS/FAIL/BLOCKED/TIMEOUT outcomes with hashes in Markdown/HTML/JSON/CSV. No RPC, signing, payments, deployment, posting, or broadcasts. |
+| **service-baseline-lock.mjs** | Lock a local service packet as a SHA-256 evidence baseline, then rerun it later to report added, removed, or changed files before promotion or handoff. Local-only and fail-closed on drift. |
 | **service-handoff-briefcase.mjs** | Portable offline handoff briefcase. Copies local service receipt references into an evidence-hashed recipient packet with acceptance steps, Markdown/HTML/JSON/CSV, and a local verifier. |
 | **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
 | **service-dependency-map.mjs** | Offline dependency and blast-radius map for service packets. Derives directed evidence dependencies, impacted controls, stale or blocked nodes, Markdown/HTML/JSON/CSV, and a verifier before a service change. |
@@ -202,6 +203,10 @@ node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fle
 
 # Compare two local service receipt bundles before accepting a new baseline
 node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
+
+# Lock a service packet, then verify it later for file-level drift
+node src/agent-tools/service-baseline-lock.mjs --root ./data/service-release-rooms/2026-10-09-token-7593-beta-release-room --selector token-7593-release
+node src/agent-tools/service-baseline-lock.mjs --root ./data/service-release-rooms/2026-10-09-token-7593-beta-release-room --verify ./data/service-baseline-locks/token-7593-release/baseline-lock.json --selector token-7593-release-check
 
 # Monitor binding changes (detects transfers, new awakenings, unbindings)
 node src/agent-tools/binding-watch.mjs --token-ids 7593,294
