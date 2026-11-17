@@ -147,7 +147,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 - [x] **agent-tools/service-verification-runner.mjs** — Discover and run generated local verifier scripts after a command-shape safety scan, record PASS/FAIL/BLOCKED/TIMEOUT outcomes with evidence hashes, and emit a portable Markdown/HTML/JSON/CSV packet. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-baseline-lock.mjs** — Lock a local service packet into a SHA-256 manifest and rerun the lock later to report added, removed, or changed files before promotion or handoff. Local-only and drift is a review signal.
-- [x] **agent-tools/service-history.mjs** — Build a local service evidence timeline, classify improving/stable/degrading lanes, surface transitions and recurring findings, and emit Markdown/HTML/JSON/CSV plus a verifier. No live action authority.
+- [x] **agent-tools/service-history.mjs** — Build a local service evidence timeline, classify improving/stable/degrading lanes, surface transitions and recurring findings, and emit Markdown/HTML/CSV plus a verifier. No live action authority.
+- [x] **agent-tools/service-regression-gate.mjs** — Gate a service-history packet against a status ceiling and recurring/degrading findings, then emit an offline APPROVE/REVIEW/BLOCK decision with Markdown/HTML/CSV and a verifier. No live action authority.
 
 ## Done
 
