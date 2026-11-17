@@ -693,6 +693,11 @@ node src/agent-tools/toolpass-request-ticket.mjs --self-test
 node src/agent-tools/toolpass-nonce-verifier.mjs --ticket data/toolpass-nonce-verifiers/2026-10-13-request-ticket.json --ledger data/toolpass-nonce-verifiers/2026-10-13-nonce-ledger.json
 node src/agent-tools/toolpass-nonce-verifier.mjs --self-test
 
+# Gateway receipt adapter — expose the verifier result to a consumer without granting live access
+node src/agent-tools/toolpass-gateway-receipt.mjs --packet data/toolpass-nonce-verifiers/2026-10-13-verifier-packet.json --json
+node src/agent-tools/toolpass-gateway-receipt.mjs --self-test
+# Emits explicit ACCEPT and REPLAY_DENIED envelopes; live_access_granted remains false and no ledger is mutated.
+
 # Owner command center — first-use local portal and safe command sequence
 node src/agent-tools/owner-command-center.mjs --token 7593
 node src/agent-tools/owner-command-center.mjs --operator 0xYourWalletAddress --limit 10
