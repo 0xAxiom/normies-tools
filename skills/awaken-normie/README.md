@@ -77,3 +77,5 @@ See [`SKILL.md`](./SKILL.md) for the full list — the short version: the **adap
 ---
 
 Part of [axiom-public](https://github.com/0xAxiom/axiom-public) · MIT License
+
+When running the Bankr example, replace the redacted `X-API-Key: ***` marker with the fetched `$BANKR_HEADER_VALUE` shell variable; the redacted marker is documentation-only and will not authenticate a request.
