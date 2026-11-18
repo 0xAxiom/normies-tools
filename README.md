@@ -124,6 +124,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-release-candidate.mjs** | Freeze an existing local release room into a promotion candidate. Rechecks required release files, hashes the source bundle, blocks unsafe or incomplete evidence, and emits Markdown/HTML/JSON/CSV plus a rerunnable verifier and local-only review commands. |
 | **service-fleet-board.mjs** | Compare multiple Normie service lanes from local evidence, rank READY/REVIEW/BLOCK states, expose missing or stale receipts, and emit a repair queue plus Markdown/HTML/JSON/CSV and verifier. Offline only. |
 | **service-control-tower.mjs** | Rank a whole Normie service fleet into one evidence-ranked operations queue. Combines compliance, launch, release, audit, resilience, continuity, approval, and rollback packets, then emits priority, next-action, Markdown/HTML/JSON/CSV, safe commands, and a verifier. Offline only. |
+| **service-watch.mjs** | Compare two saved service-control-tower packets and route regressions, improvements, evidence drift, added lanes, and removed lanes into a reviewable Markdown/HTML/JSON/CSV report with a verifier. Offline only. |
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
@@ -206,6 +207,9 @@ node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fle
 
 # Compare two local service receipt bundles before accepting a new baseline
 node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
+
+# Watch two service control tower snapshots for regressions before acting
+node src/agent-tools/service-watch.mjs --before ./data/service-control-towers/token-7593/control-tower.json --after ./data/service-control-towers/token-7593-next/control-tower.json
 
 # Lock a service packet, then verify it later for file-level drift
 node src/agent-tools/service-baseline-lock.mjs --root ./data/service-release-rooms/2026-10-09-token-7593-beta-release-room --selector token-7593-release

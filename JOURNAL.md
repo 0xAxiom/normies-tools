@@ -648,3 +648,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-16 19:46 PT | actual-build | gate service histories before local changes | 45be707 | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=github_public_surface_404_preflight
 2026-11-16 21:33 PT | research | scanned=100 awakened=100 new=31 profiled=31
 2026-11-17 09:33 PT | research | scanned=100 awakened=100 new=26 profiled=26
+2026-11-17 19:43 PT | actual-build | compare service control tower snapshots with service-watch | pending verification
