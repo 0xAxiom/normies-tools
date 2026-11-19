@@ -151,7 +151,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-history.mjs** — Build a local service evidence timeline, classify improving/stable/degrading lanes, surface transitions and recurring findings, and emit Markdown/HTML/CSV plus a verifier. No live action authority.
 - [x] **agent-tools/service-regression-gate.mjs** — Gate a service-history packet against a status ceiling and recurring/degrading findings, then emit an offline APPROVE/REVIEW/BLOCK decision with Markdown/HTML/CSV and a verifier. No live action authority.
 
-- [x] **agent-tools/service-control-tower.mjs** — Offline evidence-ranked control tower for a Normie service fleet. Combines compliance, launch, release, audit, resilience, continuity, approval, and rollback packets into a priority queue with next actions, Markdown/HTML/JSON/CSV output, safe commands, and a verifier.
+- [x] **agent-tools/service-control-tower.mjs** — Offline evidence-ranked control tower for a Normie service fleet. Combines compliance, launch, release, audit, resilience, continuity, approval, and rollback packets into a priority queue with next actions, Markdown/HTML/JSON/CSV output, safe commands, and a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-intake.mjs** — Offline reviewer intake room for a Normie service lane. Maps lifecycle phases, missing/stale/blocked packets, intake questions, safe reruns, and Markdown/HTML/JSON/CSV output with a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 
 ## Done
 
