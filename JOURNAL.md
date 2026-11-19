@@ -654,3 +654,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-18 09:33 PT | research | scanned=100 awakened=100 new=9 profiled=9
 2026-11-18 21:33 PT | research | scanned=100 awakened=100 new=11 profiled=11
 2026-11-19 08:47 PT | actual-build | search local service evidence by status, token, packet kind, and freshness | 779469b | tweet withheld: required GitHub URL returned 404
+2026-11-19 09:33 PT | research | scanned=100 awakened=100 new=1 profiled=1
