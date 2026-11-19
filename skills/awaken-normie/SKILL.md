@@ -59,10 +59,10 @@ Builds the calldata, predicts the `agentId` via `staticCall`, estimates gas, sur
 node scripts/awaken.mjs <tokenId>
 
 # 2. Submit those exact fields through Bankr; do not use --send or a raw key.
-BKEY=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
+BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 curl -s -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: $BKEY" -H "Content-Type: application/json" \
-  -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
+  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
+  -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0}'
 ```
 
 `awaken.mjs` currently has no `--encode-only` mode, and `--send` uses a local signer path. Treat dry-run output as the only approved source for Bankr calldata.
@@ -194,10 +194,10 @@ node scripts/awaken.mjs <tokenId>
 
 # 4. Confirm calldata + gas, then submit the dry-run `to:` + `calldata:` through Bankr
 # (do not use --send, --private-key, NET_PRIVATE_KEY, or the non-existent --encode-only mode)
-BKEY=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
+BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 curl -s -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: $BKEY" -H "Content-Type: application/json" \
-  -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
+  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
+  -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0}'
 
 # 5. Verify
 node scripts/awaken.mjs --verify <agentId>
