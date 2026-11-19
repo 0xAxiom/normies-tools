@@ -155,6 +155,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-change-window.mjs** | Rehearse a bounded service change window from local evidence. Produces GO/HOLD/BLOCK status, timed checkpoints, freeze conditions, evidence hashes, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, API calls, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-resilience-lab.mjs** | Run a local incident rehearsal across consumer, dependency, incident, rollback, observability, and continuity evidence. Generates deterministic CONTINUE/REVIEW/HOLD/BLOCK scenarios, recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live service work. |
 | **service-receipt-diff.mjs** | Compare two local service receipt bundles. Classifies added, removed, changed, and unchanged evidence, records SHA-256 hashes and status transitions, and writes a reviewable Markdown/HTML/JSON/CSV packet plus verifier before trusting a new baseline. |
+| **service-evidence-search.mjs** | Search generated service evidence by effective status, token, packet kind, and freshness. Ranks blocked, unsafe, stale, and review findings, preserves source hashes, and emits a portable Markdown/HTML/JSON/CSV search packet with verifier. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -233,6 +234,11 @@ node src/agent-tools/service-history.mjs --recent 5 --limit 20 --json
 
 # Gate a saved history packet before accepting a local service change
 node src/agent-tools/service-regression-gate.mjs --history ./data/service-histories/token-7593/history.json --max-status REVIEW
+
+# Search local service evidence before choosing the next repair verb
+node src/agent-tools/service-evidence-search.mjs --token 7593 --status REVIEW
+node src/agent-tools/service-evidence-search.mjs --kind risk --stale-days 7 --out ./data/service-evidence-searches
+# The search packet preserves source hashes and ranks BLOCK, unsafe, stale, and REVIEW evidence first.
 
 # Monitor binding changes (detects transfers, new awakenings, unbindings)
 node src/agent-tools/binding-watch.mjs --token-ids 7593,294
