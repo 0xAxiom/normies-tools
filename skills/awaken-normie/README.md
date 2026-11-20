@@ -52,7 +52,7 @@ node scripts/watch.mjs mainnet [walletAddress]
 
 | Var | Purpose |
 |---|---|
-| `BANKR_API_KEY` | Optional shell variable for the manual Bankr handoff; `awaken.mjs` does not read it. Fetch the keychain value into `BANKR_HEADER_VALUE` only for the API request, then submit the dry-run `to:` + `calldata:` fields |
+| `BANKR_API_KEY` | Not read by these scripts. For the manual Bankr handoff, fetch the keychain value into `BANKR_HEADER_VALUE` only for the API request; never pass a raw signing key to `awaken.mjs` |
 | `AXIOM_WALLET_ADDRESS` | Optional — used as default for `watch.mjs` |
 | `INFURA_API_KEY` | Used to build the default RPCs (or override with `MAINNET_RPC_URL` / `BASE_RPC_URL` / `SEPOLIA_RPC_URL`) |
 
