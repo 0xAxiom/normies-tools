@@ -154,6 +154,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-control-tower.mjs** — Offline evidence-ranked control tower for a Normie service fleet. Combines compliance, launch, release, audit, resilience, continuity, approval, and rollback packets into a priority queue with next actions, Markdown/HTML/JSON/CSV output, safe commands, and a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-intake.mjs** — Offline reviewer intake room for a Normie service lane. Maps lifecycle phases, missing/stale/blocked packets, intake questions, safe reruns, and Markdown/HTML/JSON/CSV output with a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-evidence-search.mjs** — Search generated service evidence by effective status, token, packet kind, and freshness. Ranks blocked, unsafe, stale, and review findings, preserves source hashes, and emits a portable Markdown/HTML/JSON/CSV search packet with verifier. Offline only.
+- [x] **agent-tools/service-release-summary.mjs** — Aggregate generated service release rooms into one ranked fleet queue. Filters BLOCK/REVIEW/READY lanes or release trains, preserves source hashes, derives safe next actions, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only.
 
 ## Done
 
