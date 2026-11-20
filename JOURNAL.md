@@ -657,3 +657,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-11-19 09:33 PT | research | scanned=100 awakened=100 new=1 profiled=1
 2026-11-19 19:43 PT | actual-build | aggregate service release rooms into ranked review queue | 459f00f | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=github_public_surface_404_preflight
 2026-11-19 21:33 PT | research | scanned=100 awakened=100 new=3 profiled=3
+2026-11-20 09:33 PT | research | scanned=100 awakened=100 new=2 profiled=2
