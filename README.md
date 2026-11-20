@@ -131,6 +131,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
 | **service-change-impact.mjs** | Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work. |
+| **service-action-plan.mjs** | Offline bounded work planner for Normie services. Converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks and safe rerun commands before live work. |
 | **service-maintenance-calendar.mjs** | Offline service maintenance calendar for Normie services. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring service checks before deploys, posts, funding, signing, or broadcasts. |
 | **service-renewal-room.mjs** | Offline KEEP / REVIEW / REPAIR renewal room for Normie services. Combines maintenance, continuity, retrospective, risk, support, acceptance, and roadmap evidence into a renewal memo, CSV decision table, safe commands, HTML room, JSON receipt, and verifier so owners can decide whether to keep, repair, or pause a service before the next cycle. |
 | **service-renewal-diff.mjs** | Offline renewal-cycle delta room for Normie services. Compares local renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting. |
@@ -208,6 +209,10 @@ node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 
 node src/agent-tools/service-fleet-board.mjs --token 7593
 node src/agent-tools/service-fleet-board.mjs --recent 5 --since-days 90 --json
 node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fleet-boards
+
+# Turn local service evidence into an owner-assigned bounded work queue
+node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
+node src/agent-tools/service-action-plan.mjs --recent 3 --owner builder --limit 8 --json
 
 # Compare two local service receipt bundles before accepting a new baseline
 node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
