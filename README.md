@@ -133,6 +133,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-change-impact.mjs** | Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work. |
 | **service-action-plan.mjs** | Offline bounded work planner for Normie services. Converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks and safe rerun commands before live work. |
 | **service-lifecycle-replay.mjs** | Replay a token's local service evidence timeline across discovery, consumer, safety, operations, change, and continuity stages. Emits status transitions, hashes, stage coverage, and safe next verbs without network calls or live authority. |
+| **service-portfolio-review.mjs** | Review saved service evidence across one token or a recent portfolio. Ranks blocked and stale lanes, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus a local verifier before owners choose the next service verb. |
 | **service-maintenance-calendar.mjs** | Offline service maintenance calendar for Normie services. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring service checks before deploys, posts, funding, signing, or broadcasts. |
 | **service-renewal-room.mjs** | Offline KEEP / REVIEW / REPAIR renewal room for Normie services. Combines maintenance, continuity, retrospective, risk, support, acceptance, and roadmap evidence into a renewal memo, CSV decision table, safe commands, HTML room, JSON receipt, and verifier so owners can decide whether to keep, repair, or pause a service before the next cycle. |
 | **service-renewal-diff.mjs** | Offline renewal-cycle delta room for Normie services. Compares local renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting. |
@@ -218,6 +219,10 @@ node src/agent-tools/service-action-plan.mjs --recent 3 --owner builder --limit 
 # Replay a service lane's local evidence timeline before trusting a handoff
 node src/agent-tools/service-lifecycle-replay.mjs --token 7593
 node src/agent-tools/service-lifecycle-replay.mjs --token 7593 --since-days 365 --json
+
+# Rank one service portfolio before acting on its evidence
+node src/agent-tools/service-portfolio-review.mjs --token 7593
+node src/agent-tools/service-portfolio-review.mjs --recent 5 --stale-days 30 --json
 
 # Compare two local service receipt bundles before accepting a new baseline
 node src/agent-tools/service-receipt-diff.mjs --before ./receipts/before --after ./receipts/after --out ./data/service-receipt-diffs
