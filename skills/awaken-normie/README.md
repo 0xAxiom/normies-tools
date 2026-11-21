@@ -24,7 +24,7 @@ node scripts/awaken.mjs <tokenId>
 
 # Submit the dry-run output via Bankr API (copy the exact printed `to:` + `calldata:`)
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
-curl -s -X POST "https://api.bankr.bot/agent/prompt" \
+curl --fail-with-body -sS -X POST "https://api.bankr.bot/agent/prompt" \
   -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
 
@@ -78,4 +78,4 @@ See [`SKILL.md`](./SKILL.md) for the full list — the short version: the **adap
 
 Part of [axiom-public](https://github.com/0xAxiom/axiom-public) · MIT License
 
-When running the Bankr example, replace the redacted `X-API-Key: ***` marker with the fetched `$BANKR_HEADER_VALUE` shell variable; the redacted marker is documentation-only and will not authenticate a request.
+When running the Bankr example, the `X-API-Key` header already uses the fetched `$BANKR_HEADER_VALUE` shell variable; never paste the secret into the README or into `awaken.mjs`.
