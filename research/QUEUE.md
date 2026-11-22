@@ -158,6 +158,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-action-plan.mjs** — Offline bounded work planner that converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks, source hashes, safe rerun commands, and portable Markdown/HTML/JSON/CSV output. No live authority.
 - [x] **agent-tools/service-lifecycle-replay.mjs** — Replay a token's local service evidence timeline across lifecycle stages, preserve receipt hashes, detect status transitions, and emit a portable Markdown/HTML/JSON/CSV review room with safe next verbs. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-portfolio-review.mjs** — Review one token or a recent portfolio of saved service evidence, rank blocked/stale lanes, preserve source hashes, and emit Markdown/HTML/JSON/CSV plus a local verifier before owners choose the next service verb. No RPC, signing, payments, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-portfolio-compare.mjs** — Compare two saved portfolio reviews, classify added/removed/regressed/improved/changed lanes, preserve before/after hashes, and emit a portable Markdown/HTML/JSON/CSV change queue plus verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 
 ## Done
 
