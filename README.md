@@ -152,6 +152,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-verification-runner.mjs** | Discover and run local generated service verifier scripts after a command-shape safety scan. Records PASS/FAIL/BLOCKED/TIMEOUT outcomes with hashes in Markdown/HTML/JSON/CSV. No RPC, signing, payments, deployment, posting, or broadcasts. |
 | **service-baseline-lock.mjs** | Lock a local service packet as a SHA-256 evidence baseline, then rerun it later to report added, removed, or changed files before promotion or handoff. Local-only and fail-closed on drift. |
 | **service-history.mjs** | Build a local timeline across service evidence packets, classify improving/stable/degrading lanes, surface state transitions and recurring findings, and emit Markdown/HTML/JSON/CSV plus a verifier. No live action authority. |
+| **service-shift-brief.mjs** | Combine a service control tower with optional service history into a ranked incoming-operator shift brief. Emits hash-bound Markdown/HTML/JSON/CSV plus a verifier and safe local commands. Offline only. |
 | **service-regression-gate.mjs** | Gate a service-history packet against a status ceiling and recurring/degrading findings, producing an offline APPROVE, REVIEW, or BLOCK decision with verifier outputs. |
 | **service-handoff-briefcase.mjs** | Portable offline handoff briefcase. Copies local service receipt references into an evidence-hashed recipient packet with acceptance steps, Markdown/HTML/JSON/CSV, and a local verifier. |
 | **service-rollback-room.mjs** | Offline rollback rehearsal room. Combines release, incident, recovery, observability, continuity, ownership, and risk packets into GO/HOLD/BLOCK checkpoints with evidence hashes, Markdown/HTML/JSON/CSV, safe reruns, and a verifier. |
@@ -257,6 +258,14 @@ node src/agent-tools/service-baseline-lock.mjs --root ./data/service-release-roo
 # See whether local service evidence is improving or degrading over time
 node src/agent-tools/service-history.mjs --token 7593
 node src/agent-tools/service-history.mjs --recent 5 --limit 20 --json
+
+# Hand off a ranked service queue to the incoming operator
+node src/agent-tools/service-shift-brief.mjs \
+  --tower ./data/service-control-towers/token-7593/control-tower.json \
+  --history ./data/service-histories/token-7593/history.json
+node src/agent-tools/service-shift-brief.mjs \
+  --tower ./data/service-control-towers/token-7593/control-tower.json \
+  --history ./data/service-histories/token-7593/history.json --json
 
 # Gate a saved history packet before accepting a local service change
 node src/agent-tools/service-regression-gate.mjs --history ./data/service-histories/token-7593/history.json --max-status REVIEW
