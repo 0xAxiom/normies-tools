@@ -220,6 +220,11 @@ node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fle
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
 node src/agent-tools/service-action-plan.mjs --recent 3 --owner builder --limit 8 --json
 
+# Open a local-only incident response room from saved service evidence
+node src/agent-tools/service-incident-bridge.mjs --token 7593
+node src/agent-tools/service-incident-bridge.mjs --token 7593 --json --out ./data/service-incident-bridges
+# The bridge stays REVIEW/BLOCK when checkpoints are missing or unsafe; it never authorizes live actions.
+
 # Replay a service lane's local evidence timeline before trusting a handoff
 node src/agent-tools/service-lifecycle-replay.mjs --token 7593
 node src/agent-tools/service-lifecycle-replay.mjs --token 7593 --since-days 365 --json
