@@ -128,6 +128,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-watch.mjs** | Compare two saved service-control-tower packets and route regressions, improvements, evidence drift, added lanes, and removed lanes into a reviewable Markdown/HTML/JSON/CSV report with a verifier. Offline only. |
 | **service-watch-runner.mjs** | Discover the two newest saved service-control-tower packets, compare them automatically, and preserve source-path provenance in a rerunnable review packet. Offline only. |
 | **service-incident-bridge.mjs** | Open a local incident response room from saved observability, incident, recovery, support, continuity, and rollback evidence. Orders checkpoints, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus safe reruns and a verifier. Offline only. |
+| **service-coverage-matrix.mjs** | Reconcile service lifecycle evidence across a token or recent portfolio into a READY/REVIEW/BLOCK coverage matrix. Flags missing and stale stages, ranks the next safe verb, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-retrospective-room.mjs** | Offline post-release learning room for Normie services. Converts release, support, risk, acceptance, and observability evidence into wins, blockers, follow-up experiments, owner questions, safe commands, CSV/JSON/HTML, and a verifier before the next change. |
 | **service-experiment-roadmap.mjs** | Offline service experiment roadmap for Normie services. Converts retrospectives, release rooms, support desks, risks, observability, and acceptance evidence into prioritized hypothesis cards, safe local commands, CSV/JSON/HTML, and a verifier before coding, deploys, posts, signing, funding, or broadcasts. |
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
@@ -215,6 +216,10 @@ node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 
 node src/agent-tools/service-fleet-board.mjs --token 7593
 node src/agent-tools/service-fleet-board.mjs --recent 5 --since-days 90 --json
 node src/agent-tools/service-fleet-board.mjs --recent 5 --out ./data/service-fleet-boards
+
+# Reconcile lifecycle coverage and find the next safe service verb
+node src/agent-tools/service-coverage-matrix.mjs --token 7593
+node src/agent-tools/service-coverage-matrix.mjs --recent 5 --stale-days 30 --json
 
 # Turn local service evidence into an owner-assigned bounded work queue
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
