@@ -151,6 +151,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-approval-room.mjs** | Offline approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands and a verifier. |
 | **service-approval-diff.mjs** | Compare two saved approval rooms and classify service lanes as added, removed, improved, regressed, or unchanged with evidence hashes and safe next verbs. |
 | **service-approval-queue.mjs** | Turn two approval-room snapshots into an owner-assigned change queue with status, evidence, acceptance checks, Markdown/HTML/JSON/CSV output, and a local verifier. |
+| **service-evidence-inventory.mjs** | Inventory the latest local service evidence for one token or a recent set, flag missing, stale, blocked, and unsafe packets, and emit Markdown/HTML/JSON/CSV plus a verifier so an operator can choose the next safe rerun. Offline only. |
 | **service-operator-console.mjs** | Offline operator console combining launch, approval, rollback, support, continuity, release, observability, and risk packets into a ranked action board with owner questions, evidence links, Markdown/HTML/JSON/CSV, and safe reruns. |
 | **service-verification-pack.mjs** | Offline consumer-facing verification pack that checks service packet presence, JSON validity, token identity, evidence hashes, explicit local-only boundaries, and forbidden live-action shapes. Emits Markdown/HTML/JSON/CSV plus a verifier. |
 | **service-verification-runner.mjs** | Discover and run local generated service verifier scripts after a command-shape safety scan. Records PASS/FAIL/BLOCKED/TIMEOUT outcomes with hashes in Markdown/HTML/JSON/CSV. No RPC, signing, payments, deployment, posting, or broadcasts. |
@@ -229,6 +230,10 @@ node src/agent-tools/service-approval-diff.mjs --before ./data/service-approval-
 # Route approval changes into an owner-assigned local queue
 node src/agent-tools/service-approval-queue.mjs --before ./data/service-approval-rooms/before/approval-room.json --after ./data/service-approval-rooms/after/approval-room.json --owner builder
 node src/agent-tools/service-approval-queue.mjs --before ./data/service-approval-rooms/before/approval-room.json --after ./data/service-approval-rooms/after/approval-room.json --owner builder --json
+
+# Inventory service evidence and choose the next safe rerun
+node src/agent-tools/service-evidence-inventory.mjs --token 7593
+node src/agent-tools/service-evidence-inventory.mjs --recent 5 --max-age-days 30 --json
 
 # Turn local service evidence into an owner-assigned bounded work queue
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
