@@ -166,7 +166,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-lifecycle-replay.mjs** — Replay a token's local service evidence timeline across lifecycle stages, preserve receipt hashes, detect status transitions, and emit a portable Markdown/HTML/JSON/CSV review room with safe next verbs. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-portfolio-review.mjs** — Review one token or a recent portfolio of saved service evidence, rank blocked/stale lanes, preserve source hashes, and emit Markdown/HTML/JSON/CSV plus a local verifier before owners choose the next service verb. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-portfolio-compare.mjs** — Compare two saved portfolio reviews, classify added/removed/regressed/improved/changed lanes, preserve before/after hashes, and emit a portable Markdown/HTML/JSON/CSV change queue plus verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
-- [x] **agent-tools/service-portfolio-timeline.mjs** — Replay many saved portfolio reviews chronologically, expose per-token state trajectories, count regressions and recoveries, and emit a portable Markdown/HTML/JSON/CSV timeline plus verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
+- [x] **agent-tools/service-portfolio-timeline.mjs** — Replay many saved portfolio reviews chronologically, expose per-token state trajectories, count regressions and recoveries, and emit a portable Markdown/HTML/JSON/CSV timeline plus verifier.
+- [x] **agent-tools/service-activation-runbook.mjs** — Turn a saved portfolio brief into an ordered local runbook with orient, inspect, verify, and handoff phases, acceptance checks, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 
 ## Done
 

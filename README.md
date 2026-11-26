@@ -137,6 +137,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-lifecycle-replay.mjs** | Replay a token's local service evidence timeline across discovery, consumer, safety, operations, change, and continuity stages. Emits status transitions, hashes, stage coverage, and safe next verbs without network calls or live authority. |
 | **service-portfolio-review.mjs** | Review saved service evidence across one token or a recent portfolio. Ranks blocked and stale lanes, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus a local verifier before owners choose the next service verb. |
 | **service-portfolio-brief.mjs** | Turn a saved portfolio review, plus an optional approval queue, into an owner-facing decision brief with ranked attention, questions, safe local reruns, Markdown/HTML/JSON/CSV, and a verifier. |
+| **service-activation-runbook.mjs** | Turn a saved portfolio brief into an ordered local runbook with orient, inspect, verify, and handoff phases, acceptance checks, safe commands, Markdown/HTML/JSON/CSV, and a verifier. |
 | **service-portfolio-compare.mjs** | Compare two saved portfolio reviews, classify added/removed/regressed/improved/changed lanes, preserve before/after hashes, and emit a portable Markdown/HTML/JSON/CSV change queue plus verifier. |
 | **service-portfolio-timeline.mjs** | Replay many saved portfolio reviews chronologically, expose per-token state trajectories, count regressions and recoveries, and emit a portable Markdown/HTML/JSON/CSV timeline plus verifier. |
 | **service-maintenance-calendar.mjs** | Offline service maintenance calendar for Normie services. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring service checks before deploys, posts, funding, signing, or broadcasts. |
@@ -215,6 +216,9 @@ node src/agent-tools/trait-reader.mjs 7593 --check-gate  # verify TraitGatedPred
 # Rehearse a bounded service change window from local packets
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45
 node src/agent-tools/service-change-window.mjs --token 7593 --window-minutes 45 --json
+
+# Turn a saved service portfolio brief into an ordered local runbook
+node src/agent-tools/service-activation-runbook.mjs --brief data/service-portfolio-briefs/portfolio-brief.json
 
 # Turn a saved portfolio review into an owner decision brief
 node src/agent-tools/service-portfolio-brief.mjs \
