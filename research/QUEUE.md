@@ -169,6 +169,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-timeline.mjs** — Replay many saved portfolio reviews chronologically, expose per-token state trajectories, count regressions and recoveries, and emit a portable Markdown/HTML/JSON/CSV timeline plus verifier.
 - [x] **agent-tools/service-activation-runbook.mjs** — Turn a saved portfolio brief into an ordered local runbook with orient, inspect, verify, and handoff phases, acceptance checks, safe commands, Markdown/HTML/JSON/CSV, and a verifier. No RPC, signing, payments, deployment, posting, or broadcasts.
 - [x] **agent-tools/service-portfolio-rehearsal.mjs** — Replay saved portfolio-review history into an ordered regression-aware rehearsal room with inspect, verify, stage, rollback, handoff, and recheck checkpoints. Offline only; no live authority.
+- [x] **agent-tools/service-portfolio-alerts.mjs** — Compare the two newest portfolio reviews and turn regressions, evidence drift, lane additions/removals, and persistent blocks into a portable alert board with Markdown/HTML/JSON/CSV plus a verifier. Offline only; no live authority.
 
 ## Done
 

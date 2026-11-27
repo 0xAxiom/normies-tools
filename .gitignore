@@ -101,4 +101,5 @@ data/service-regression-gates/
 data/service-coverage-matrices/
 data/service-approval-diffs/
 data/service-portfolio-reviews/
+data/service-portfolio-alerts/
 data/service-evidence-inventories/
