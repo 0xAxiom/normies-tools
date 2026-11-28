@@ -171,6 +171,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-rehearsal.mjs** — Replay saved portfolio-review history into an ordered regression-aware rehearsal room with inspect, verify, stage, rollback, handoff, and recheck checkpoints. Offline only; no live authority.
 - [x] **agent-tools/service-portfolio-alerts.mjs** — Compare the two newest portfolio reviews and turn regressions, evidence drift, lane additions/removals, and persistent blocks into a portable alert board with Markdown/HTML/JSON/CSV plus a verifier. Offline only; no live authority.
 - [x] **agent-tools/service-portfolio-digest.mjs** — Combine saved portfolio reviews with the newest alert board into one first-use operator digest with current lane status, transitions, evidence drift, top alerts, ranked next verbs, and portable Markdown/HTML/JSON/CSV output. Offline only; no live authority.
+- [x] **agent-tools/service-portfolio-handoff.mjs** — Freeze a saved portfolio digest into a recipient-ready handoff bundle with copied digest evidence, SHA-256 binding, ranked lane queue, safe reruns, Markdown/HTML/JSON/CSV views, and a verifier. Offline only; no live authority.
 
 ## Done
 
