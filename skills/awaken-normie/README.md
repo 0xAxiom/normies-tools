@@ -26,7 +26,7 @@ node scripts/awaken.mjs <tokenId>
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 test -n "$BANKR_HEADER_VALUE" || { echo "blocked: Bankr API key unavailable" >&2; exit 1; }
 curl --fail-with-body -sS -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: ${BANKR_HEADER_VALUE}" -H "Content-Type: application/json" \
+  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0"}'
 
 # Triage the response before claiming anything:
