@@ -414,6 +414,11 @@ node src/agent-tools/service-risk-register.mjs --tokens 7593,294 --stage operate
 node src/agent-tools/service-acceptance-review.mjs --token 7593 --recipient builder --mode pilot
 node src/agent-tools/service-acceptance-review.mjs --tokens 7593,294 --mode operate --json
 
+# Package acceptance, client, and optional verification evidence for a recipient
+node src/agent-tools/service-acceptance-pack.mjs --token 7593
+node src/agent-tools/service-acceptance-pack.mjs --token 7593 --json
+# Writes an offline recipient packet with source hashes, checks, CSV/HTML, and a verifier.
+
 # Build an offline service support desk before operators answer incidents or recipients
 node src/agent-tools/service-support-desk.mjs --token 7593 --channel operator --severity degraded
 node src/agent-tools/service-support-desk.mjs --tokens 7593,294 --channel recipient --severity handoff --json
