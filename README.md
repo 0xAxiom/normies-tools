@@ -134,6 +134,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-continuity-brief.mjs** | Offline continuity checkpoint brief for Normie services. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, recipient update copy, safe commands, JSON/CSV/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, funding, signing, or broadcasts. |
 | **service-change-impact.mjs** | Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work. |
 | **service-action-plan.mjs** | Offline bounded work planner for Normie services. Converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks and safe rerun commands before live work. |
+| **service-quality-score.mjs** | Offline weighted quality score for a Normie service lane. Scores the latest consumer, receipt, test, observability, risk, release, continuity, and approval evidence, preserving hashes, missing controls, and a local verifier before live work. |
 | **service-lifecycle-replay.mjs** | Replay a token's local service evidence timeline across discovery, consumer, safety, operations, change, and continuity stages. Emits status transitions, hashes, stage coverage, and safe next verbs without network calls or live authority. |
 | **service-portfolio-review.mjs** | Review saved service evidence across one token or a recent portfolio. Ranks blocked and stale lanes, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus a local verifier before owners choose the next service verb. |
 | **service-portfolio-brief.mjs** | Turn a saved portfolio review, plus an optional approval queue, into an owner-facing decision brief with ranked attention, questions, safe local reruns, Markdown/HTML/JSON/CSV, and a verifier. |
@@ -255,6 +256,11 @@ node src/agent-tools/service-evidence-inventory.mjs --recent 5 --max-age-days 30
 # Turn local service evidence into an owner-assigned bounded work queue
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
 node src/agent-tools/service-action-plan.mjs --recent 3 --owner builder --limit 8 --json
+
+# Score the latest service evidence before trusting a handoff or release
+node src/agent-tools/service-quality-score.mjs --token 7593
+node src/agent-tools/service-quality-score.mjs --recent 5 --json
+# Writes quality-score.md/json/csv, index.html, and verify-quality-score.sh under data/service-quality-scores/.
 
 # Open a local-only incident response room from saved service evidence
 node src/agent-tools/service-incident-bridge.mjs --token 7593
