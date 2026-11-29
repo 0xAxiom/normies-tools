@@ -79,4 +79,4 @@ See [`SKILL.md`](./SKILL.md) for the full list — the short version: the **adap
 
 Part of [axiom-public](https://github.com/0xAxiom/axiom-public) · MIT License
 
-When running the Bankr example, the `X-API-Key` header already uses the fetched `$BANKR_HEADER_VALUE` shell variable; never paste the secret into the README or into `awaken.mjs`.
+When running the Bankr example, replace the `X-API-Key: ***` placeholder with the fetched `$BANKR_HEADER_VALUE` shell variable locally; never paste the secret into the README or into `awaken.mjs`.
