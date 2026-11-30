@@ -175,7 +175,8 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-resilience-lab.mjs** | Run a local incident rehearsal across consumer, dependency, incident, rollback, observability, and continuity evidence. Generates deterministic CONTINUE/REVIEW/HOLD/BLOCK scenarios, recovery order, evidence hashes, Markdown/HTML/JSON/CSV, and a verifier before live service work. |
 | **service-receipt-diff.mjs** | Compare two local service receipt bundles. Classifies added, removed, changed, and unchanged evidence, records SHA-256 hashes and status transitions, and writes a reviewable Markdown/HTML/JSON/CSV packet plus verifier before trusting a new baseline. |
 | **service-evidence-search.mjs** | Search generated service evidence by effective status, token, packet kind, and freshness. Ranks blocked, unsafe, stale, and review findings, preserves source hashes, and emits a portable Markdown/HTML/JSON/CSV search packet with verifier. Offline only. |
-| **service-release-summary.mjs** | Aggregate generated service release rooms into one ranked fleet queue. Filters BLOCK/REVIEW/READY lanes or release trains, preserves source hashes, derives safe next actions, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
+| **service-release-summary.mjs** | Aggregate generated service release rooms into one ranked fleet queue. Filters BLOCK/REVIEW/READY lanes or release trains, preserves source hashes, derives safe next actions, and emits Markdown/HTML/JSON/CSV plus verifier. Offline only. |
+| **service-claim-audit.mjs** | Audit generated service claims and public-facing copy against local packet provenance. Flags stale evidence, missing timestamps, unsafe live-action language, missing copy, and invalid hashes, then emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 

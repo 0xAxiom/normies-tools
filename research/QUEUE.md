@@ -176,6 +176,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-quality-score.mjs** — Score the latest eight service evidence controls for one Normie or a recent portfolio, preserve source hashes and missing-control findings, and emit Markdown/HTML/JSON/CSV plus a local verifier. Offline only; no live authority.
 
 - [x] **agent-tools/service-consumer-path.mjs** — Compose a client kit, receipt contract, testbench, and scenario replay into one first-use request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. Offline only.
+- [x] **agent-tools/service-claim-audit.mjs** — Audit generated service claims and public-facing copy against local packet provenance, flagging stale evidence, unsafe wording, missing timestamps, missing copy, and invalid hashes before sharing. Offline only.
 
 ## Done
 
