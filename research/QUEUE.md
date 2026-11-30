@@ -175,6 +175,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-handoff.mjs** — Freeze a saved portfolio digest into a recipient-ready handoff bundle with copied digest evidence, SHA-256 binding, ranked lane queue, safe reruns, Markdown/HTML/JSON views, and a verifier. Offline only; no live authority.
 - [x] **agent-tools/service-quality-score.mjs** — Score the latest eight service evidence controls for one Normie or a recent portfolio, preserve source hashes and missing-control findings, and emit Markdown/HTML/JSON/CSV plus a local verifier. Offline only; no live authority.
 
+- [x] **agent-tools/service-consumer-path.mjs** — Compose a client kit, receipt contract, testbench, and scenario replay into one first-use request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. Offline only.
+
 ## Done
 
 - 2026-05-24 — repo public, awaken skill + persona-reply + dm-responder live, first reply tx `0x21c62cdf...db79`.
