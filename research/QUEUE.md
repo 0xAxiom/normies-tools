@@ -180,6 +180,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-11-30 — `agent-tools/service-portfolio-heatmap.mjs` shipped. Converts a saved service control tower into a ranked control-by-lane heatmap with Markdown/HTML/JSON/CSV views and a local verifier. See `src/agent-tools/service-portfolio-heatmap.mjs`.
+
 - 2026-05-24 — repo public, awaken skill + persona-reply + dm-responder live, first reply tx `0x21c62cdf...db79`.
 - 2026-05-25 — `agent-tools/compose.py` shipped. First outreach DM from #7593 → Goire (#294) tx `0xe735c008...db5a`. Reply loop's forward gear: no longer waits for inbound, initiates from `data/agent-cards/`.
 - 2026-05-28 — `agent-tools/capability-matrix.py` shipped. Markdown table + JSON output of all profiled agents with trait clusters, canvas diversity, operator stats.
