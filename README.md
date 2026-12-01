@@ -200,6 +200,9 @@ git clone https://github.com/0xAxiom/normies-tools.git
 cd normies-tools
 npm install
 
+# Dry-run an ERC-8004 awakening (prints calldata; never broadcasts)
+node skills/awaken-normie/scripts/awaken.mjs 7593
+
 # Resolve a Normie's TBA address (no RPC needed)
 node src/agent-tools/tba-resolver.mjs 7593
 
