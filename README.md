@@ -157,6 +157,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-compliance-room.mjs** | Offline service compliance room. Maps local service receipts to seven explicit controls for identity, consumer contract, failure paths, observability, ownership, continuity, and change control, then writes evidence-linked Markdown/HTML/JSON/CSV plus a verifier and safe commands. |
 | **service-compliance-diff.mjs** | Compare two local compliance-room cycles and route control regressions, improvements, additions, and removals into a reviewable Markdown/HTML/JSON/CSV packet with safe rerun commands. No RPC, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-fleet-baseline.mjs** | Freeze the latest local evidence for a service fleet into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier, so owners can compare before/after state without live authority. |
+| **service-baseline-diff.mjs** | Compare two saved service-fleet baselines, classify added/removed/improved/regressed/changed lanes, preserve before/after packet hashes, and emit Markdown/HTML/JSON/CSV plus a local verifier. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
 | **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
@@ -489,6 +490,11 @@ node src/agent-tools/service-audit-trail.mjs --tokens *** --audience builder --j
 # Freeze a dated fleet evidence baseline before a service change
 node src/agent-tools/service-fleet-baseline.mjs --token 7593
 node src/agent-tools/service-fleet-baseline.mjs --recent 10 --stale-days 30 --json
+
+# Compare two saved baselines before trusting a new service state
+node src/agent-tools/service-baseline-diff.mjs \
+  --before data/service-fleet-baselines/<before>/baseline.json \
+  --after data/service-fleet-baselines/<after>/baseline.json
 
 # Prove local service controls before trusting a release or handoff
 node src/agent-tools/service-compliance-room.mjs --token 7593 --since-days 180
