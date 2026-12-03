@@ -178,9 +178,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 - [x] **agent-tools/service-consumer-path.mjs** — Compose a client kit, receipt contract, testbench, and scenario replay into one first-use request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. Offline only.
 - [x] **agent-tools/service-claim-audit.mjs** — Audit generated service claims and public-facing copy against local packet provenance, flagging stale evidence, unsafe wording, missing timestamps, missing copy, and invalid hashes before sharing. Offline only.
+- [x] **agent-tools/service-fleet-baseline.mjs** — Freeze the latest local service-fleet evidence into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier so owners can compare before/after state without live authority.
 
 ## Done
 
+- 2026-12-02 — `agent-tools/service-fleet-baseline.mjs` shipped. Freezes local service-fleet evidence into a dated, hash-bound baseline with portable views and a verifier.
 - 2026-11-30 — `agent-tools/service-portfolio-heatmap.mjs` shipped. Converts a saved service control tower into a ranked control-by-lane heatmap with Markdown/HTML/JSON/CSV views and a local verifier. See `src/agent-tools/service-portfolio-heatmap.mjs`.
 
 - 2026-05-24 — repo public, awaken skill + persona-reply + dm-responder live, first reply tx `0x21c62cdf...db79`.
