@@ -79,4 +79,4 @@ See [`SKILL.md`](./SKILL.md) for the full list — the short version: the **adap
 
 Part of [axiom-public](https://github.com/0xAxiom/axiom-public) · MIT License
 
-When running the Bankr example, replace the `X-API-Key: ***` placeholder with the fetched `$BANKR_HEADER_VALUE` shell variable locally; never paste the secret into the README or into `awaken.mjs`.
+The Bankr handoff is only `submitted_unverified` until the response contains `txHash`, `transactionHash`, or `hash`; then run `node scripts/awaken.mjs --verify <agentId>` before claiming success.
