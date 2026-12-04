@@ -183,6 +183,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-03 — `agent-tools/service-fleet-scheduler.mjs` shipped. Merges saved maintenance calendars into one horizon-bounded, priority-ranked fleet queue with portable views, safe local commands, and a verifier.
 - 2026-12-02 — `agent-tools/service-fleet-baseline.mjs` shipped. Freezes local service-fleet evidence into a dated, hash-bound baseline with portable views and a verifier.
 - 2026-12-03 — `agent-tools/service-baseline-diff.mjs` shipped. Compares saved baselines and routes evidence drift into a portable review packet with safe local next actions.
 - 2026-11-30 — `agent-tools/service-portfolio-heatmap.mjs` shipped. Converts a saved service control tower into a ranked control-by-lane heatmap with Markdown/HTML/JSON/CSV views and a local verifier. See `src/agent-tools/service-portfolio-heatmap.mjs`.

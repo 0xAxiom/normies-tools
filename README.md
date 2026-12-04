@@ -158,6 +158,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-compliance-diff.mjs** | Compare two local compliance-room cycles and route control regressions, improvements, additions, and removals into a reviewable Markdown/HTML/JSON/CSV packet with safe rerun commands. No RPC, signing, payments, transfers, deployment, posting, or broadcasts. |
 | **service-fleet-baseline.mjs** | Freeze the latest local evidence for a service fleet into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier, so owners can compare before/after state without live authority. |
 | **service-baseline-diff.mjs** | Compare two saved service-fleet baselines, classify added/removed/improved/regressed/changed lanes, preserve before/after packet hashes, and emit Markdown/HTML/JSON/CSV plus a local verifier. |
+| **service-fleet-scheduler.mjs** | Merge saved maintenance calendars into one horizon-bounded fleet queue, prioritize review work by day, and emit Markdown/HTML/JSON/CSV plus a verifier for the next safe local maintenance verbs. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
 | **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
@@ -238,6 +239,10 @@ node src/agent-tools/service-activation-runbook.mjs --brief data/service-portfol
 # Rehearse a portfolio lane before changing local service evidence
 node src/agent-tools/service-portfolio-rehearsal.mjs --token 7593
 node src/agent-tools/service-portfolio-rehearsal.mjs --token 7593 --steps 6 --json
+
+# Merge saved service maintenance calendars into one fleet queue
+node src/agent-tools/service-fleet-scheduler.mjs --horizon-days 14
+node src/agent-tools/service-fleet-scheduler.mjs --horizon-days 14 --json
 
 # Turn a saved portfolio review into an owner decision brief
 node src/agent-tools/service-portfolio-brief.mjs \
