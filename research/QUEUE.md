@@ -179,9 +179,12 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-consumer-path.mjs** — Compose a client kit, receipt contract, testbench, and scenario replay into one first-use request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. Offline only.
 - [x] **agent-tools/service-claim-audit.mjs** — Audit generated service claims and public-facing copy against local packet provenance, flagging stale evidence, unsafe wording, missing timestamps, missing copy, and invalid hashes before sharing. Offline only.
 - [x] **agent-tools/service-fleet-baseline.mjs** — Freeze the latest local service-fleet evidence into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier so owners can compare before/after state without live authority.
-- [x] **agent-tools/service-baseline-diff.mjs** — Compare two saved service-fleet baselines, classify lane and packet changes, preserve evidence hashes, and emit portable Markdown/HTML/JSON/CSV plus a verifier.
+- [x] **agent-tools/service-baseline-diff.mjs** — Compare two saved service-fleet baselines, classify lane and packet changes, preserve before/after packet hashes, and emit portable Markdown/HTML/JSON plus a verifier.
+- [x] **agent-tools/service-oncall-board.mjs** — Compose saved service evidence into a ranked on-call shift queue with evidence hashes, safe local reruns, portable views, and a verifier. Offline only.
 
 ## Done
+
+- 2026-12-04 — `agent-tools/service-oncall-board.mjs` shipped. Composes maintenance, support, observability, risk, release, and continuity evidence into a ranked local on-call board with portable views and a verifier.
 
 - 2026-12-03 — `agent-tools/service-fleet-scheduler.mjs` shipped. Merges saved maintenance calendars into one horizon-bounded, priority-ranked fleet queue with portable views, safe local commands, and a verifier.
 - 2026-12-02 — `agent-tools/service-fleet-baseline.mjs` shipped. Freezes local service-fleet evidence into a dated, hash-bound baseline with portable views and a verifier.
