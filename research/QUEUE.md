@@ -183,6 +183,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-oncall-board.mjs** — Compose saved service evidence into a ranked on-call shift queue with evidence hashes, safe local reruns, portable views, and a verifier. Offline only.
 - [x] **agent-tools/service-safety-case.mjs** — Prove a Normie service handoff is evidence-bound by combining local service packets into BLOCK/REVIEW/READY cases with hashes, safe commands, and a verifier. Offline only.
 
+- [x] **agent-tools/service-commitment-diff.mjs** — Compare two saved service commitment ledgers, classify commitment additions/removals/improvements/regressions/changes, preserve before/after hashes, and emit a portable review packet plus verifier. Offline only.
+
 ## Done
 
 - 2026-12-04 — `agent-tools/service-safety-case.mjs` shipped. Proves a Normie service handoff is evidence-bound with hashed local packets, explicit BLOCK/REVIEW/READY decisions, safe commands, portable views, and a verifier.
