@@ -181,8 +181,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-fleet-baseline.mjs** — Freeze the latest local service-fleet evidence into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier so owners can compare before/after state without live authority.
 - [x] **agent-tools/service-baseline-diff.mjs** — Compare two saved service-fleet baselines, classify lane and packet changes, preserve before/after packet hashes, and emit portable Markdown/HTML/JSON plus a verifier.
 - [x] **agent-tools/service-oncall-board.mjs** — Compose saved service evidence into a ranked on-call shift queue with evidence hashes, safe local reruns, portable views, and a verifier. Offline only.
+- [x] **agent-tools/service-safety-case.mjs** — Prove a Normie service handoff is evidence-bound by combining local service packets into BLOCK/REVIEW/READY cases with hashes, safe commands, and a verifier. Offline only.
 
 ## Done
+
+- 2026-12-04 — `agent-tools/service-safety-case.mjs` shipped. Proves a Normie service handoff is evidence-bound with hashed local packets, explicit BLOCK/REVIEW/READY decisions, safe commands, portable views, and a verifier.
 
 - 2026-12-04 — `agent-tools/service-oncall-board.mjs` shipped. Composes maintenance, support, observability, risk, release, and continuity evidence into a ranked local on-call board with portable views and a verifier.
 
