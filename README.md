@@ -162,6 +162,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-fleet-scheduler.mjs** | Merge saved maintenance calendars into one horizon-bounded fleet queue, prioritize review work by day, and emit Markdown/HTML/JSON/CSV plus a verifier for the next safe local maintenance verbs. |
 | **service-oncall-board.mjs** | Compose saved maintenance, support, observability, risk, release, and continuity packets into a ranked shift queue with evidence hashes, safe local reruns, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
 | **service-safety-case.mjs** | Prove a Normie service handoff is evidence-bound by combining consumer, simulation, verification, launch, risk, continuity, and approval packets into BLOCK/REVIEW/READY cases with hashes, safe commands, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
+| **service-portfolio-audit.mjs** | Audit a whole Normie service portfolio across control-tower, approval, continuity, release, and risk evidence. Ranks BLOCK/REVIEW/READY lanes, checks evidence freshness, hashes sources, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
 | **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
@@ -425,6 +426,7 @@ node src/agent-tools/service-operator-handoff.mjs --tokens 7593,294 --mode cutov
 # Build an offline dependency and blast-radius map before changing a service
 node src/agent-tools/service-dependency-map.mjs --token 7593
 node src/agent-tools/service-safety-case.mjs --token 7593
+node src/agent-tools/service-portfolio-audit.mjs --token 7593 --max-age-hours 24
 node src/agent-tools/service-dependency-map.mjs --tokens 7593,294 --json
 
 # Build an offline pilot room so owners can test service usefulness before live work

@@ -187,6 +187,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-05 — `agent-tools/service-portfolio-audit.mjs` shipped. Audits a whole service portfolio across control-tower, approval, continuity, release, and risk evidence, ranks next safe verbs, checks freshness, and emits hash-bound portable views plus a verifier.
+
 - 2026-12-04 — `agent-tools/service-safety-case.mjs` shipped. Proves a Normie service handoff is evidence-bound with hashed local packets, explicit BLOCK/REVIEW/READY decisions, safe commands, portable views, and a verifier.
 
 - 2026-12-04 — `agent-tools/service-oncall-board.mjs` shipped. Composes maintenance, support, observability, risk, release, and continuity evidence into a ranked local on-call board with portable views and a verifier.
