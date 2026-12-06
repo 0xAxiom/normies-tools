@@ -184,8 +184,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-safety-case.mjs** — Prove a Normie service handoff is evidence-bound by combining local service packets into BLOCK/REVIEW/READY cases with hashes, safe commands, and a verifier. Offline only.
 
 - [x] **agent-tools/service-commitment-diff.mjs** — Compare two saved service commitment ledgers, classify commitment additions/removals/improvements/regressions/changes, preserve before/after hashes, and emit a portable review packet plus verifier. Offline only.
+- [x] **agent-tools/service-portfolio-metrics.mjs** — Compare the two newest saved portfolio audits, classify lane transitions, calculate evidence coverage, and emit portable trend views plus a verifier. Offline only.
 
 ## Done
+
+- 2026-12-06 — `agent-tools/service-portfolio-metrics.mjs` shipped. Compares the two newest portfolio audits, routes regressions and additions, calculates fresh evidence coverage, and emits Markdown/HTML/JSON/CSV plus a local verifier.
 
 - 2026-12-05 — `agent-tools/service-portfolio-audit.mjs` shipped. Audits a whole service portfolio across control-tower, approval, continuity, release, and risk evidence, ranks next safe verbs, checks freshness, and emits hash-bound portable views plus a verifier.
 
