@@ -35,6 +35,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/watchlist.mjs** — track a set of Normies and detect state changes over time. Manages a watchlist file + timestamped snapshots. Diffs on-chain state (ownership, TBA deployment, Tool Pass bonds, ETH balances, persona) between snapshots. Retry with exponential backoff for Infura rate limits. Tested on #7593, #294, #3837, #9524. See `src/agent-tools/watchlist.mjs`.
 - [ ] **execute: bond Tool Pass #21 to Normie #7593** — transfer ready, awaiting Melted approval. Treasury holds AXTP #21, target is TBA `0x69EddaB7...7b4D` on Base. Irreversible.
 - [x] **agent-tools/service-portfolio-reconciler.mjs** — Reconcile the latest saved portfolio review against source evidence, detect missing/hash-drift/stale/unsafe findings, and emit a portable repair queue with verifier. Offline only.
+- [x] **agent-tools/service-portfolio-dashboard.mjs** — Open one ranked operator dashboard from the latest portfolio review and alert packets, with Markdown/HTML/JSON/CSV views and a local verifier. Offline only.
 - [x] **agent-tools/evidence-reconcile.mjs** — Reconcile generated local packets by tokenId, detect missing packet classes, stale evidence, identity conflicts, and unsafe command shapes, and emit a portable owner view. No RPC, API calls, signing, or broadcasts.
 - [x] **agent-tools/service-approval-room.mjs** — Offline approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK packet with reviewer commands and verifier.
 - [x] **agent-tools/service-approval-diff.mjs** — Compare two saved approval rooms and classify added, removed, improved, regressed, and unchanged service lanes with evidence-bound safe next verbs.
@@ -188,6 +189,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-metrics.mjs** — Compare the two newest saved portfolio audits, classify lane transitions, calculate evidence coverage, and emit portable trend views plus a verifier. Offline only.
 
 ## Done
+
+- 2026-12-07 — `agent-tools/service-portfolio-dashboard.mjs` shipped. Opens a ranked portfolio view from saved review and alert packets, routes blocked/high-priority lanes first, and emits portable views plus a verifier.
 
 - 2026-12-06 — `agent-tools/service-portfolio-metrics.mjs` shipped. Compares the two newest portfolio audits, routes regressions and additions, calculates fresh evidence coverage, and emits Markdown/HTML/JSON/CSV plus a local verifier.
 
