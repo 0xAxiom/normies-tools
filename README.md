@@ -166,6 +166,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-metrics.mjs** | Compare the two newest saved portfolio audits, classify added/removed/regressed/improved lanes, calculate evidence coverage, and emit Markdown/HTML/JSON/CSV plus a verifier so owners can route the next review. Offline only. |
 | **service-portfolio-reconciler.mjs** | Reconcile the latest portfolio review against its source evidence. Detects missing files, hash drift, stale sources, unsafe evidence, and emits a repair queue plus Markdown/HTML/JSON/CSV and a verifier. Offline only. |
 | **service-portfolio-dashboard.mjs** | Open one ranked operator dashboard from the latest portfolio review and alerts. Emits Markdown/HTML/JSON/CSV plus a verifier so owners can choose the next safe service verb. Offline only. |
+| **service-portfolio-checkpoint.mjs** | Freeze the latest portfolio dashboard into a routed checkpoint. Classifies each lane as HOLD, OPEN, or CLOSED and emits Markdown/HTML/JSON/CSV plus a verifier so owners can route the next review or handoff. Offline only. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
 | **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
@@ -250,6 +251,10 @@ node src/agent-tools/service-portfolio-rehearsal.mjs --token 7593 --steps 6 --js
 # Merge saved service maintenance calendars into one fleet queue
 node src/agent-tools/service-fleet-scheduler.mjs --horizon-days 14
 node src/agent-tools/service-fleet-scheduler.mjs --horizon-days 14 --json
+
+# Freeze the latest portfolio dashboard into a routed checkpoint
+node src/agent-tools/service-portfolio-checkpoint.mjs
+node src/agent-tools/service-portfolio-checkpoint.mjs --json
 
 # Turn a saved portfolio review into an owner decision brief
 node src/agent-tools/service-portfolio-brief.mjs \

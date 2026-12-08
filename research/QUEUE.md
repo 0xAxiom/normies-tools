@@ -187,8 +187,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 - [x] **agent-tools/service-commitment-diff.mjs** — Compare two saved service commitment ledgers, classify commitment additions/removals/improvements/regressions/changes, preserve before/after hashes, and emit a portable review packet plus verifier. Offline only.
 - [x] **agent-tools/service-portfolio-metrics.mjs** — Compare the two newest saved portfolio audits, classify lane transitions, calculate evidence coverage, and emit portable trend views plus a verifier. Offline only.
+- [x] **agent-tools/service-portfolio-checkpoint.mjs** — Freeze the latest portfolio dashboard into a routed HOLD/OPEN/CLOSED checkpoint with owner-review and ready-handoff routes, portable views, and a local verifier. Offline only.
 
 ## Done
+
+- 2026-12-07 — `agent-tools/service-portfolio-checkpoint.mjs` shipped. Freezes the latest portfolio dashboard into routed HOLD/OPEN/CLOSED lanes with portable views and a verifier.
 
 - 2026-12-07 — `agent-tools/service-portfolio-dashboard.mjs` shipped. Opens a ranked portfolio view from saved review and alert packets, routes blocked/high-priority lanes first, and emits portable views plus a verifier.
 
