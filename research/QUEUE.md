@@ -192,6 +192,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-09 — `agent-tools/service-portfolio-radar.mjs` shipped. Opens one evidence-ranked local radar from saved triage and alert packets, routes the next service review, and emits portable views plus a verifier.
+
 - 2026-12-08 — `agent-tools/service-portfolio-triage.mjs` shipped. Turns a saved portfolio command center into owner-assigned P0/P1 tickets with acceptance checks, safe reruns, portable views, and a verifier.
 
 - 2026-12-08 — `agent-tools/service-portfolio-command-center.mjs` shipped. Opens a ranked local action room from the latest portfolio checkpoint with owner questions, safe rerun hints, portable views, and a verifier.
