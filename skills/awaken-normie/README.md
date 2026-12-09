@@ -12,9 +12,10 @@ From the repository root, install the skill into the live Hermes skill loader pa
 mkdir -p ~/.hermes/skills/awaken-normie
 cp -R skills/awaken-normie/. ~/.hermes/skills/awaken-normie/
 cd ~/.hermes/skills/awaken-normie/scripts && npm install
+cd ~/.hermes/skills/awaken-normie
 ```
 
-Do not install this into the retired `~/.openclaw/skills` path; Hermes does not load new skills from there.
+Run the commands below from `~/.hermes/skills/awaken-normie` (the live Hermes copy), not from the repository root. Do not install this into the retired `~/.openclaw/skills` path; Hermes does not load new skills from there.
 
 ## Quick start
 
