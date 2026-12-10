@@ -190,8 +190,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-checkpoint.mjs** — Freeze the latest portfolio dashboard into a routed HOLD/OPEN/CLOSED checkpoint with owner-review and ready-handoff routes, portable views, and a local verifier. Offline only.
 - [x] **agent-tools/service-portfolio-command-center.mjs** — Open a ranked local command center from the latest portfolio checkpoint, route HOLD/OPEN lanes into owner questions and safe rerun hints, and emit portable views plus a verifier. Offline only.
 - [x] **agent-tools/service-portfolio-closure.mjs** — Close one local service portfolio review cycle by comparing two radar packets, classifying new, changed, persistent, and resolved lanes, and emitting a portable closeout plus verifier.
+- [x] **agent-tools/service-portfolio-operator-pack.mjs** — Build a portable operator pack from saved service evidence, rank P0/P1/P2 attention, preserve hashes, and emit a self-verifying review bundle.
 
 ## Done
+
+- 2026-12-10 — `agent-tools/service-portfolio-operator-pack.mjs` shipped. Builds a hash-bound operator pack from saved service evidence, ranks P0/P1/P2 attention, and emits portable views plus a verifier.
 
 - 2026-12-09 — `agent-tools/service-portfolio-closure.mjs` shipped. Compares two saved portfolio radars, routes persistent or changed lanes, records resolved lanes, and emits a portable closeout with verifier.
 
