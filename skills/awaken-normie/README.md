@@ -15,7 +15,12 @@ cd ~/.hermes/skills/awaken-normie/scripts && npm install
 cd ~/.hermes/skills/awaken-normie
 ```
 
-Run the commands below from `~/.hermes/skills/awaken-normie` (the live Hermes copy), not from the repository root. Do not install this into the retired `~/.openclaw/skills` path; Hermes does not load new skills from there.
+Run the commands below from `~/.hermes/skills/awaken-normie` (the live Hermes copy), not from the repository root. Do not install this into the retired `~/.openclaw/skills` path; Hermes does not load new skills from there. Before the first run, verify the live copy is the working directory and the script is present; if either check fails, stop and fix the path/install instead of retrying from the repository root:
+
+```bash
+pwd
+test -f scripts/awaken.mjs || { echo "blocked: live Hermes skill copy missing scripts/awaken.mjs" >&2; exit 1; }
+```
 
 ## Quick start
 
