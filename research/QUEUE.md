@@ -191,6 +191,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-command-center.mjs** — Open a ranked local command center from the latest portfolio checkpoint, route HOLD/OPEN lanes into owner questions and safe rerun hints, and emit portable views plus a verifier. Offline only.
 - [x] **agent-tools/service-portfolio-closure.mjs** — Close one local service portfolio review cycle by comparing two radar packets, classifying new, changed, persistent, and resolved lanes, and emitting a portable closeout plus verifier.
 - [x] **agent-tools/service-portfolio-operator-pack.mjs** — Build a portable operator pack from saved service evidence, rank P0/P1/P2 attention, preserve hashes, and emit a self-verifying review bundle.
+- [x] **agent-tools/service-portfolio-freeze.mjs** — Freeze a generated service portfolio pack into a portable hash-bound snapshot, copy every source file, and emit portable views plus a drift verifier before handoff.
 
 ## Done
 
