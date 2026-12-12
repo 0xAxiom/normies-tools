@@ -195,6 +195,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-11 — `agent-tools/service-portfolio-briefing-room.mjs` shipped. Turns saved portfolio evidence into a five-minute operator briefing with ranked local decisions, owner questions, portable views, and a verifier.
+
 - 2026-12-11 — `agent-tools/service-portfolio-attention-diff.mjs` shipped. Compares saved operator packs, classifies attention movement, and emits a portable diff with verifier.
 
 - 2026-12-10 — `agent-tools/service-portfolio-operator-pack.mjs` shipped. Builds a hash-bound operator pack from saved service evidence, ranks P0/P1/P2 attention, and emits portable views plus a verifier.
