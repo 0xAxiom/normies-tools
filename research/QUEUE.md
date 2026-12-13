@@ -139,6 +139,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-continuity-brief.mjs** — Build an offline continuity checkpoint brief for token, token set, or recent agents. Combines observability, release, support, risk, roadmap, and acceptance evidence into checkpoints, operator brief, recipient update copy, safe commands, CSV/JSON/HTML, and a verifier so owners can keep a service alive between changes before deploys, posts, signing, funding, or broadcasts.
 - [x] **agent-tools/service-commitment-ledger.mjs** — Build an offline owned-commitment ledger for token, token set, operator, recent agents, or watchlist. Assigns cadence-bound commitments from local evidence, emits Markdown/HTML/JSON/CSV, safe local commands, recipient update copy, and a verifier before live work.
 - [x] **agent-tools/service-commitment-fleet.mjs** — Merge saved commitment ledgers into one priority-ordered fleet queue with P0/P1/P2 filtering, source hashes, portable views, and a local verifier. Offline only.
+- [x] **agent-tools/service-commitment-board.mjs** — Forecast saved commitment ledgers by due horizon and owner load, then emit a portable review board with source hashes, safe reruns, and a verifier. Offline only.
 - [x] **agent-tools/service-maintenance-calendar.mjs** — Build an offline service maintenance calendar for token, token set, or recent agents. Turns continuity, observability, support, risk, release, roadmap, and acceptance packets into dated upkeep tasks, CSV/ICS/HTML/JSON, safe commands, and a verifier so owners can schedule recurring local service checks before deploys, posts, signing, funding, or broadcasts.
 - [x] **agent-tools/service-renewal-room.mjs** — Build an offline service renewal room for token, token set, or recent agents. Combines maintenance, continuity, retrospective, risk, support, acceptance, and roadmap evidence into a KEEP / REVIEW / REPAIR decision packet with memo, CSV, HTML, JSON, safe commands, and verifier so owners can decide whether to keep, repair, or pause a service before the next cycle.
 - [x] **agent-tools/service-renewal-diff.mjs** — Build an offline renewal-cycle delta room for token, token set, or recent agents. Compares local service renewal rooms and evidence packets across cycles, then writes changed/resolved/persistent findings, safe commands, CSV/HTML/JSON, and a verifier so owners can route regressions before acting.
@@ -195,6 +196,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-freeze.mjs** — Freeze a generated service portfolio pack into a portable hash-bound snapshot, copy every source file, and emit portable views plus a drift verifier before handoff.
 
 ## Done
+
+- 2026-12-12 — `agent-tools/service-commitment-board.mjs` shipped. Forecasts saved service commitments by due horizon and owner load, with portable views and a verifier.
 
 - 2026-12-12 — `agent-tools/service-commitment-fleet.mjs` shipped. Merges saved service commitment ledgers into one priority-ordered fleet queue with source hashes, portable views, and a verifier.
 
