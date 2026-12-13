@@ -224,6 +224,9 @@ git clone https://github.com/0xAxiom/normies-tools.git
 cd normies-tools
 npm install
 
+# Run the local regression suite before using a live RPC or Bankr handoff
+npm test
+
 # Dry-run an ERC-8004 awakening (prints calldata; never broadcasts)
 node skills/awaken-normie/scripts/awaken.mjs 7593
 
