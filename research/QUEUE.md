@@ -197,6 +197,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-13 — `agent-tools/service-commitment-rehearsal.mjs` shipped. Rehearses saved service commitments through orientation, evidence inspection, local verification, and handoff with portable views and a verifier.
+
 - 2026-12-12 — `agent-tools/service-commitment-board.mjs` shipped. Forecasts saved service commitments by due horizon and owner load, with portable views and a verifier.
 
 - 2026-12-12 — `agent-tools/service-commitment-fleet.mjs` shipped. Merges saved service commitment ledgers into one priority-ordered fleet queue with source hashes, portable views, and a verifier.
