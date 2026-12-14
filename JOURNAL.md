@@ -714,3 +714,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-12-13 09:33 PT | research | scanned=100 awakened=100 new=0 profiled=0
 2026-12-13 21:33 PT | research | scanned=100 awakened=100 new=1 profiled=1
 2026-12-14 08:49 PT | actual-build-tweet-blocked | hand off service commitments | cf64e33 | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=browser_cloudflare_security_verification
+2026-12-14 09:33 PT | research | scanned=100 awakened=100 new=5 profiled=5
