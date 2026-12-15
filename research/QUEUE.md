@@ -197,6 +197,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-15 — `agent-tools/service-commitment-closeout.mjs` shipped. Closes accepted commitment rows while routing review and blocked evidence into explicit follow-up with portable views and a verifier.
+
 - 2026-12-15 — `agent-tools/service-commitment-acceptance.mjs` shipped. Converts a saved commitment handoff into ACCEPT/REVIEW/BLOCK decisions with evidence checks, recipient questions, portable views, and a verifier.
 
 - 2026-12-14 — `agent-tools/service-commitment-handoff.mjs` shipped. Packages saved service commitments into an evidence-bound recipient queue with owner questions, acceptance checks, portable views, and a verifier.

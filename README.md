@@ -141,6 +141,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-commitment-dashboard.mjs** | Open one ranked local dashboard from saved commitment ledgers, routing each commitment to BLOCK, REPAIR, VERIFY, PREPARE, or CLARIFY with Markdown/HTML/JSON/CSV views and a local verifier. Offline only. |
 | **service-commitment-handoff.mjs** | Package saved service commitments into an evidence-bound recipient queue with owner questions, acceptance checks, Markdown/HTML/JSON/CSV views, and a local verifier. Offline only. |
 | **service-commitment-acceptance.mjs** | Accept, review, or block a saved service-commitment handoff by checking evidence hashes, action boundaries, and recipient questions. Emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
+| **service-commitment-closeout.mjs** | Close accepted commitments while preserving review and blocked evidence as explicit follow-up. Emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
 | **service-commitment-diff.mjs** | Compare two saved commitment ledgers, classify added, removed, improved, regressed, changed, and unchanged commitments, preserve source hashes, and emit a review packet with safe next actions and a verifier. Offline only. |
 | **service-change-impact.mjs** | Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work. |
 | **service-action-plan.mjs** | Offline bounded work planner for Normie services. Converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks and safe rerun commands before live work. |
@@ -730,6 +731,11 @@ node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.t
 # Writes handoff-response-router.md/json, response-queue.csv, index.html, and safe-response-commands.sh under data/handoff-response-routers/.
 
 # Writes handoff-delivery-room.md/json, manifest.csv, index.html, and safe-delivery-commands.sh under data/handoff-delivery-rooms/.
+
+# Service commitment closeout — close accepted commitments without hiding unresolved evidence
+node src/agent-tools/service-commitment-closeout.mjs --root data/service-commitment-acceptances
+node src/agent-tools/service-commitment-closeout.mjs --acceptance data/service-commitment-acceptances/acceptance-*/commitment-acceptance.json --json
+# Writes commitment-closeout.json/md/csv, index.html, and verify-closeout.sh under data/service-commitment-closeouts/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
