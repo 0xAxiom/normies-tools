@@ -142,6 +142,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-commitment-handoff.mjs** | Package saved service commitments into an evidence-bound recipient queue with owner questions, acceptance checks, Markdown/HTML/JSON/CSV views, and a local verifier. Offline only. |
 | **service-commitment-acceptance.mjs** | Accept, review, or block a saved service-commitment handoff by checking evidence hashes, action boundaries, and recipient questions. Emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
 | **service-commitment-closeout.mjs** | Close accepted commitments while preserving review and blocked evidence as explicit follow-up. Emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
+| **service-commitment-audit.mjs** | Audit saved commitment closeouts for missing or malformed evidence, stale receipts, and unsafe action shapes. Emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
 | **service-commitment-diff.mjs** | Compare two saved commitment ledgers, classify added, removed, improved, regressed, changed, and unchanged commitments, preserve source hashes, and emit a review packet with safe next actions and a verifier. Offline only. |
 | **service-change-impact.mjs** | Offline change-impact planner for Normie services. Maps a proposed receipt, client, observability, release, or handoff change to affected controls, evidence, blockers, and a rerunnable local checklist before live work. |
 | **service-action-plan.mjs** | Offline bounded work planner for Normie services. Converts local service evidence into an owner-assigned, priority-ranked action queue with acceptance checks and safe rerun commands before live work. |
@@ -736,6 +737,10 @@ node src/agent-tools/handoff-response-router.mjs --token 7593 --response notes.t
 node src/agent-tools/service-commitment-closeout.mjs --root data/service-commitment-acceptances
 node src/agent-tools/service-commitment-closeout.mjs --acceptance data/service-commitment-acceptances/acceptance-*/commitment-acceptance.json --json
 # Writes commitment-closeout.json/md/csv, index.html, and verify-closeout.sh under data/service-commitment-closeouts/.
+
+# Audit a saved commitment closeout before trusting the next handoff
+node src/agent-tools/service-commitment-audit.mjs --root data/service-commitment-closeouts
+# Writes commitment-audit.json/md/csv, index.html, and verify-audit.sh under data/service-commitment-audits/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff

@@ -197,6 +197,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-16 — `agent-tools/service-commitment-audit.mjs` shipped. Audits saved commitment closeouts for evidence drift, stale receipts, and unsafe action shapes with portable views and a verifier.
+
 - 2026-12-15 — `agent-tools/service-commitment-closeout.mjs` shipped. Closes accepted commitment rows while routing review and blocked evidence into explicit follow-up with portable views and a verifier.
 
 - 2026-12-15 — `agent-tools/service-commitment-acceptance.mjs` shipped. Converts a saved commitment handoff into ACCEPT/REVIEW/BLOCK decisions with evidence checks, recipient questions, portable views, and a verifier.
