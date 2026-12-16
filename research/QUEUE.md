@@ -182,6 +182,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 - [x] **agent-tools/service-consumer-path.mjs** — Compose a client kit, receipt contract, testbench, and scenario replay into one first-use request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. Offline only.
 - [x] **agent-tools/service-claim-audit.mjs** — Audit generated service claims and public-facing copy against local packet provenance, flagging stale evidence, unsafe wording, missing timestamps, missing copy, and invalid hashes before sharing. Offline only.
+- [x] **agent-tools/service-commitment-sla.mjs** — Review saved service commitments by overdue work, due horizon, completion state, and owner load, with portable views and a verifier. Offline only.
 - [x] **agent-tools/service-fleet-baseline.mjs** — Freeze the latest local service-fleet evidence into a dated, hash-bound baseline with Markdown/HTML/JSON/CSV views and a verifier so owners can compare before/after state without live authority.
 - [x] **agent-tools/service-baseline-diff.mjs** — Compare two saved service-fleet baselines, classify lane and packet changes, preserve before/after packet hashes, and emit portable Markdown/HTML/JSON plus a verifier.
 - [x] **agent-tools/service-oncall-board.mjs** — Compose saved service evidence into a ranked on-call shift queue with evidence hashes, safe local reruns, portable views, and a verifier. Offline only.
@@ -196,6 +197,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-freeze.mjs** — Freeze a generated service portfolio pack into a portable hash-bound snapshot, copy every source file, and emit portable views plus a drift verifier before handoff.
 
 ## Done
+
+- 2026-12-16 — `agent-tools/service-commitment-sla.mjs` shipped. Reviews saved service commitments by overdue work, due horizon, completion state, and owner load with portable views and a verifier.
 
 - 2026-12-16 — `agent-tools/service-commitment-audit.mjs` shipped. Audits saved commitment closeouts for evidence drift, stale receipts, and unsafe action shapes with portable views and a verifier.
 
