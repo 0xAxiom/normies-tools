@@ -191,6 +191,7 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 - [x] **agent-tools/service-commitment-diff.mjs** — Compare two saved service commitment ledgers, classify commitment additions/removals/improvements/regressions/changes, preserve before/after hashes, and emit a portable review packet plus verifier. Offline only.
 - [x] **agent-tools/service-commitment-history.mjs** — Replay saved commitment ledgers as a trajectory, classify baseline/improving/degrading/volatile/stable commitments, and emit a portable history packet plus verifier. Offline only.
+- [x] **agent-tools/service-commitment-ops-room.mjs** — Turn a saved commitment review into owner-routed operations rooms with P0/P1 urgency, bounded next verbs, portable views, and a local verifier. Offline only.
 - [x] **agent-tools/service-portfolio-metrics.mjs** — Compare the two newest saved portfolio audits, classify lane transitions, calculate evidence coverage, and emit portable trend views plus a verifier. Offline only.
 - [x] **agent-tools/service-portfolio-checkpoint.mjs** — Freeze the latest portfolio dashboard into a routed HOLD/OPEN/CLOSED checkpoint with owner-review and ready-handoff routes, portable views, and a local verifier. Offline only.
 - [x] **agent-tools/service-portfolio-command-center.mjs** — Open a ranked local command center from the latest portfolio checkpoint, route HOLD/OPEN lanes into owner questions and safe rerun hints, and emit portable views plus a verifier. Offline only.
@@ -201,6 +202,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 ## Done
 
 - 2026-12-17 — `agent-tools/service-commitment-review.mjs` shipped. Reviews saved commitment trajectories as a ranked owner queue for blocked, overdue, degrading, and review-needed work with portable views and a verifier.
+
+- 2026-12-18 — `agent-tools/service-commitment-ops-room.mjs` shipped. Turns a saved commitment review into owner-routed operations rooms with urgency, bounded next verbs, portable views, and a local verifier.
 
 - 2026-12-16 — `agent-tools/service-commitment-calendar.mjs` shipped. Exports active dated service commitments as iCalendar plus Markdown/HTML/JSON/CSV views and a local verifier.
 
