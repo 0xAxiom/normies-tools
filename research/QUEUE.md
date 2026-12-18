@@ -200,6 +200,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-17 — `agent-tools/service-commitment-review.mjs` shipped. Reviews saved commitment trajectories as a ranked owner queue for blocked, overdue, degrading, and review-needed work with portable views and a verifier.
+
 - 2026-12-16 — `agent-tools/service-commitment-calendar.mjs` shipped. Exports active dated service commitments as iCalendar plus Markdown/HTML/JSON/CSV views and a local verifier.
 
 - 2026-12-16 — `agent-tools/service-commitment-sla.mjs` shipped. Reviews saved service commitments by overdue work, due horizon, completion state, and owner load with portable views and a verifier.
