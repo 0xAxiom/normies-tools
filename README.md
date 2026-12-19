@@ -325,6 +325,10 @@ node src/agent-tools/service-quality-score.mjs --token 7593
 node src/agent-tools/service-quality-score.mjs --recent 5 --json
 # Writes quality-score.md/json/csv, index.html, and verify-quality-score.sh under data/service-quality-scores/.
 
+# Turn a portfolio checkpoint and capacity forecast into one ordered local operating plan
+node src/agent-tools/service-portfolio-operating-plan.mjs --owner operator
+# Writes operating-plan.md/json/csv, index.html, and verify-operating-plan.sh under data/service-portfolio-operating-plans/.
+
 # Open a local-only incident response room from saved service evidence
 node src/agent-tools/service-incident-bridge.mjs --token 7593
 node src/agent-tools/service-incident-bridge.mjs --token 7593 --json --out ./data/service-incident-bridges

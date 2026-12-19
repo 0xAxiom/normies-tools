@@ -199,8 +199,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-closure.mjs** — Close one local service portfolio review cycle by comparing two radar packets, classifying new, changed, persistent, and resolved lanes, and emitting a portable closeout plus verifier.
 - [x] **agent-tools/service-portfolio-operator-pack.mjs** — Build a portable operator pack from saved service evidence, rank P0/P1/P2 attention, preserve hashes, and emit a self-verifying review bundle.
 - [x] **agent-tools/service-portfolio-freeze.mjs** — Freeze a generated service portfolio pack into a portable hash-bound snapshot, copy every source file, and emit portable views plus a drift verifier before handoff.
+- [x] **agent-tools/service-portfolio-operating-plan.mjs** — Turn a portfolio checkpoint and commitment capacity forecast into one ordered local operating plan with P0/P1 routes, phased checks, portable views, and a verifier. Offline only.
 
 ## Done
+
+- 2026-12-19 — `agent-tools/service-portfolio-operating-plan.mjs` shipped. Turns a portfolio checkpoint and capacity forecast into one ordered local operating plan with P0/P1 routes, phased checks, portable views, and a verifier.
 
 - 2026-12-18 — `agent-tools/service-commitment-capacity.mjs` shipped. Forecasts owner load, overdue and due-soon pressure, and overload status from saved commitment ledgers with portable views and a local verifier.
 
