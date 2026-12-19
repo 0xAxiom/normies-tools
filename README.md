@@ -747,6 +747,11 @@ node src/agent-tools/service-commitment-closeout.mjs --acceptance data/service-c
 node src/agent-tools/service-commitment-audit.mjs --root data/service-commitment-closeouts
 # Writes commitment-audit.json/md/csv, index.html, and verify-audit.sh under data/service-commitment-audits/.
 
+# Service commitment capacity — forecast owner load and due-horizon pressure offline
+node src/agent-tools/service-commitment-capacity.mjs --root data/service-commitment-ledgers --horizon-days 14 --max-owner-load 4
+node src/agent-tools/service-commitment-capacity.mjs --inputs data/service-commitment-ledgers/token-7593/commitment-ledger.json --max-owner-load 3 --json
+# Writes commitment-capacity.json/md/csv, index.html, and verify-commitment-capacity.sh under data/service-commitment-capacity/.
+
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
 node src/agent-tools/handoff-audit.mjs --tokens 7593,6440 --goal service --json
