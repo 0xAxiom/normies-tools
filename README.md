@@ -329,6 +329,11 @@ node src/agent-tools/service-quality-score.mjs --recent 5 --json
 node src/agent-tools/service-portfolio-operating-plan.mjs --owner operator
 # Writes operating-plan.md/json/csv, index.html, and verify-operating-plan.sh under data/service-portfolio-operating-plans/.
 
+# Verify the latest saved portfolio bundle before trusting a handoff
+node src/agent-tools/service-portfolio-verifier.mjs
+node src/agent-tools/service-portfolio-verifier.mjs --selector latest --json
+# Writes portfolio-verification.md/json/csv, index.html, and verify-portfolio-verification.sh under data/service-portfolio-verifications/.
+
 # Open a local-only incident response room from saved service evidence
 node src/agent-tools/service-incident-bridge.mjs --token 7593
 node src/agent-tools/service-incident-bridge.mjs --token 7593 --json --out ./data/service-incident-bridges
