@@ -201,8 +201,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-freeze.mjs** — Freeze a generated service portfolio pack into a portable hash-bound snapshot, copy every source file, and emit portable views plus a drift verifier before handoff.
 - [x] **agent-tools/service-portfolio-operating-plan.mjs** — Turn a portfolio checkpoint and commitment capacity forecast into one ordered local operating plan with P0/P1 routes, phased checks, portable views, and a verifier. Offline only.
 - [x] **agent-tools/service-portfolio-verifier.mjs** — Verify a saved portfolio bundle end to end by checking packet schemas, local-only boundaries, referenced-file hashes, and generated verifiers, then emit a READY/REVIEW/BLOCK handoff packet. Offline only.
+- [x] **agent-tools/service-portfolio-forecast.mjs** — Forecast review pressure from the newest saved portfolio review, rank blocked/stale lanes, and emit portable Markdown/HTML/JSON/CSV views plus a verifier before the next local action.
 
 ## Done
+
+- 2026-12-20 — `agent-tools/service-portfolio-forecast.mjs` shipped. Forecasts blocked/stale review pressure from the newest portfolio review and routes each lane to BLOCK, REPAIR, VERIFY, or PREPARE with portable views and a verifier.
 
 - 2026-12-19 — `agent-tools/service-portfolio-verifier.mjs` shipped. Verifies saved portfolio packets, referenced evidence hashes, and generated local verifiers before handoff, with portable READY/REVIEW/BLOCK outputs.
 
