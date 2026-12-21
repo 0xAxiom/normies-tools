@@ -2,6 +2,8 @@
 
 One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 
+2026-12-20 19:43 PT | build | activation-campaign.mjs shipped — offline multi-Normie campaign planner with inspect/prepare/review routes, portable JSON/CSV/HTML/Markdown packet, and local verifier; smoke-tested with #7593, #8474, and missing-card handling.
+
 2026-05-16 14:14 PT | scaffold | workspace created, cron pending, wallet 0x523Eff3d…dde5 ready for Normie transfer
 2026-05-16 19:44 PT | phase-1 | first cron fire, surveyed /normie/1/pixels — 200, plaintext 40x40 bitstring, 443/1600 on, rate 1/60
 2026-05-16 19:44 PT | phase-transition → phase-2 | wallet holds Normie #7593 (first wallet check; Melted transferred). Next fire: render+traits for 7593.
