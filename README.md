@@ -179,6 +179,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-audit.mjs** | Audit a whole Normie service portfolio across control-tower, approval, continuity, release, and risk evidence. Ranks BLOCK/REVIEW/READY lanes, checks evidence freshness, hashes sources, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-portfolio-metrics.mjs** | Compare the two newest saved portfolio audits, classify added/removed/regressed/improved lanes, calculate evidence coverage, and emit Markdown/HTML/JSON/CSV plus a verifier so owners can route the next review. Offline only. |
 | **service-portfolio-forecast.mjs** | Forecast review pressure from the newest saved portfolio review, rank lanes by blocked/stale evidence, and emit Markdown/HTML/JSON/CSV plus a verifier so owners can route the next bounded local action. Offline only. |
+| **service-portfolio-action-plan.mjs** | Turn the newest portfolio review into an owner-assigned P0/P1/P2 action queue with contain/resolve/repair/recheck verbs, Markdown/HTML/JSON/CSV output, and a local verifier. Offline only. |
 | **service-portfolio-reconciler.mjs** | Reconcile the latest portfolio review against its source evidence. Detects missing files, hash drift, stale sources, unsafe evidence, and emits a repair queue plus Markdown/HTML/JSON/CSV and a verifier. Offline only. |
 | **service-portfolio-dashboard.mjs** | Open one ranked operator dashboard from the latest portfolio review and alerts. Emits Markdown/HTML/JSON/CSV plus a verifier so owners can choose the next safe service verb. Offline only. |
 | **service-portfolio-checkpoint.mjs** | Freeze the latest portfolio dashboard into a routed checkpoint. Classifies each lane as HOLD, OPEN, or CLOSED and emits Markdown/HTML/JSON/CSV plus a verifier so owners can route the next review or handoff. Offline only. |
@@ -295,6 +296,10 @@ node src/agent-tools/service-portfolio-radar.mjs --owner melted
 node src/agent-tools/service-portfolio-radar.mjs --owner melted --json
 node src/agent-tools/service-portfolio-forecast.mjs --horizon-days 14
 node src/agent-tools/service-portfolio-forecast.mjs --horizon-days 14 --json
+
+# Turn the newest review into an ordered local action queue
+node src/agent-tools/service-portfolio-action-plan.mjs --owner operator --max-actions 12
+node src/agent-tools/service-portfolio-action-plan.mjs --owner operator --max-actions 12 --json
 
 # Turn a saved portfolio review into an owner decision brief
 node src/agent-tools/service-portfolio-brief.mjs \

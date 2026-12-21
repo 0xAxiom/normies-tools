@@ -203,8 +203,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-operating-plan.mjs** — Turn a portfolio checkpoint and commitment capacity forecast into one ordered local operating plan with P0/P1 routes, phased checks, portable views, and a verifier. Offline only.
 - [x] **agent-tools/service-portfolio-verifier.mjs** — Verify a saved portfolio bundle end to end by checking packet schemas, local-only boundaries, referenced-file hashes, and generated verifiers, then emit a READY/REVIEW/BLOCK handoff packet. Offline only.
 - [x] **agent-tools/service-portfolio-forecast.mjs** — Forecast review pressure from the newest saved portfolio review, rank blocked/stale lanes, and emit portable Markdown/HTML/JSON/CSV views plus a verifier before the next local action.
+- [x] **agent-tools/service-portfolio-action-plan.mjs** — Turn the newest portfolio review into an owner-assigned P0/P1/P2 action queue with contain/resolve/repair/recheck verbs, portable views, and a local verifier before live work.
 
 ## Done
+
+- 2026-12-21 — `agent-tools/service-portfolio-action-plan.mjs` shipped. Turns the newest saved portfolio review into an owner-assigned, priority-ranked local action queue with portable views and a verifier.
 
 - 2026-12-20 — `agent-tools/service-portfolio-forecast.mjs` shipped. Forecasts blocked/stale review pressure from the newest portfolio review and routes each lane to BLOCK, REPAIR, VERIFY, or PREPARE with portable views and a verifier.
 
