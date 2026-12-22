@@ -730,3 +730,4 @@ One line per fire. Format: `YYYY-MM-DD HH:MM PT | phase | outcome`
 2026-12-20 21:33 PT | research | scanned=100 awakened=100 new=3 profiled=3
 2026-12-21 09:33 PT | research | scanned=100 awakened=100 new=13 profiled=13
 2026-12-21 19:43 PT | actual-build-tweet-blocked | route portfolio evidence through phased local runbook | 72ecac2 | NO_TWEET_ACTUAL_BUILD_BLOCKED reason=L2_autonomy_approval_required; content_gate=PASS; publisher_dry_run=PASS
+2026-12-21 21:33 PT | research | scanned=100 awakened=100 new=30 profiled=30
