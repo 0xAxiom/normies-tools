@@ -25,7 +25,7 @@ NOT for:
 | Bankr API key | `security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w` |
 | RPC | `INFURA_API_KEY` or override `MAINNET_RPC_URL` / `BASE_RPC_URL` / `SEPOLIA_RPC_URL` |
 | Ownership | Signer wallet (`0xef2cc7d1…1c75` / axiombot0x.base.eth) must hold the Normie `tokenId` at registration time |
-| Gas | ~245k gas per register tx (~$0.05–$0.20 at current mainnet base fees) |
+| Gas | The dry-run prints the current gas estimate; do not rely on a fixed USD figure |
 
 ## Contracts
 
@@ -202,7 +202,7 @@ node scripts/awaken.mjs <tokenId>
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 test -n "$BANKR_HEADER_VALUE" || { echo "blocked: Bankr API key unavailable" >&2; exit 1; }
 curl --fail-with-body -sS -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
+  -H "X-API-Key: ${BANKR_HEADER_VALUE}" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0}' \
   -w '\nhttp_status=%{http_code}\n'
 unset BANKR_HEADER_VALUE
