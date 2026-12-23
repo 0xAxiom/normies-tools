@@ -218,6 +218,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-evidence-search.mjs** | Search generated service evidence by effective status, token, packet kind, and freshness. Ranks blocked, unsafe, stale, and review findings, preserves source hashes, and emits a portable Markdown/HTML/JSON/CSV search packet with verifier. Offline only. |
 | **service-release-summary.mjs** | Aggregate generated service release rooms into one ranked fleet queue. Filters BLOCK/REVIEW/READY lanes or release trains, preserves source hashes, derives safe next actions, and emits Markdown/HTML/JSON/CSV plus verifier. Offline only. |
 | **service-claim-audit.mjs** | Audit generated service claims and public-facing copy against local packet provenance. Flags stale evidence, missing timestamps, unsafe live-action language, missing copy, and invalid hashes, then emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
+| **service-status-page.mjs** | Turn a saved portfolio review into a portable, public-safe status page with evidence-ranked lane routes, owner reruns, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -772,6 +773,11 @@ node src/agent-tools/service-commitment-audit.mjs --root data/service-commitment
 node src/agent-tools/service-commitment-capacity.mjs --root data/service-commitment-ledgers --horizon-days 14 --max-owner-load 4
 node src/agent-tools/service-commitment-capacity.mjs --inputs data/service-commitment-ledgers/token-7593/commitment-ledger.json --max-owner-load 3 --json
 # Writes commitment-capacity.json/md/csv, index.html, and verify-commitment-capacity.sh under data/service-commitment-capacity/.
+
+# Service status page — publish a portable, public-safe view of a saved portfolio review
+node src/agent-tools/service-status-page.mjs --review data/service-portfolio-reviews/portfolio-*/portfolio-review.json --audience owner
+node src/agent-tools/service-status-page.mjs --review data/service-portfolio-reviews/portfolio-*/portfolio-review.json --audience builder --json
+# Writes status-page.json/md/csv, index.html, and verify-status-page.sh under data/service-status-pages/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
