@@ -209,6 +209,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-22 — `agent-tools/service-portfolio-sprint-board.mjs` shipped. Turns a saved portfolio review into a bounded multi-day, safety-first sprint board with owner-assigned tasks, portable views, safe reruns, and a local verifier.
+
 - 2026-12-21 — `agent-tools/service-portfolio-runbook.mjs` shipped. Turns the newest saved portfolio review into a phased, ranked local runbook with explicit contain/resolve/repair/verify routes and portable outputs.
 
 - 2026-12-21 — `agent-tools/service-portfolio-action-plan.mjs` shipped. Turns the newest saved portfolio review into an owner-assigned, priority-ranked local action queue with portable views and a verifier.
