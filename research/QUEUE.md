@@ -209,6 +209,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-24 — `agent-tools/service-portfolio-incident-board.mjs` shipped. Opens one incident command board from saved incident, support, and observability packets, routing lanes to contain, investigate, or handoff with portable views and a local verifier.
+
 - 2026-12-23 — `agent-tools/service-portfolio-scorecard.mjs` shipped. Ranks a saved service fleet by evidence health and routes each lane to repair, inspect, verify, or handoff with portable views and a local verifier.
 
 - 2026-12-23 — `agent-tools/service-status-page.mjs` shipped. Turns a saved portfolio review into a public-safe status page with evidence-ranked routes, portable views, safe reruns, and a local verifier.
