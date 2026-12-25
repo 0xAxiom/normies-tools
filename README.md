@@ -187,6 +187,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-dashboard.mjs** | Open one ranked operator dashboard from the latest portfolio review and alerts. Emits Markdown/HTML/JSON/CSV plus a verifier so owners can choose the next safe service verb. Offline only. |
 | **service-portfolio-scorecard.mjs** | Rank an entire saved service fleet by evidence health, quality score, stale/blocked pressure, and bounded next route. Emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-portfolio-incident-board.mjs** | Open one incident command board from saved incident drills, support desks, and observability rooms. Routes lanes to CONTAIN, INVESTIGATE, or HANDOFF with evidence paths, safe reruns, and a verifier. Offline only. |
+| **service-portfolio-gate.mjs** | Gate saved decision logs, incident boards, and owner briefs into explicit GO, HOLD, or BLOCK lanes with evidence hashes, safe reruns, and a verifier before a live workflow. Offline only. |
 | **service-portfolio-checkpoint.mjs** | Freeze the latest portfolio dashboard into a routed checkpoint. Classifies each lane as HOLD, OPEN, or CLOSED and emits Markdown/HTML/JSON/CSV plus a verifier so owners can route the next review or handoff. Offline only. |
 | **service-portfolio-command-center.mjs** | Open a ranked local command center from the latest portfolio checkpoint. Routes HOLD and OPEN lanes into owner questions, safe rerun hints, Markdown/HTML/JSON/CSV views, and a verifier so operators can choose the next safe verb without scanning every packet. Offline only. |
 | **service-portfolio-triage.mjs** | Turn a saved portfolio command center into owner-assigned P0/P1 triage tickets with acceptance checks, safe rerun commands, Markdown/HTML/JSON/CSV views, and a verifier before live work. Offline only. |
@@ -339,6 +340,9 @@ node src/agent-tools/service-portfolio-incident-board.mjs --token 7593 --json
 node src/agent-tools/service-portfolio-decision-log.mjs --token 7593
 node src/agent-tools/service-portfolio-decision-log.mjs --token 7593 --json
 # Writes decision-log.md/json/csv, index.html, and verify-decision-log.sh under data/service-portfolio-decision-logs/.
+
+node src/agent-tools/service-portfolio-gate.mjs --decision-log data/service-portfolio-decision-logs/<run>/decision-log.json --json
+# Add --incident-board or --brief to combine more evidence packets. Writes portfolio-gate.md/json/csv, index.html, and verify-portfolio-gate.sh under data/service-portfolio-gates/.
 
 # Turn local service evidence into an owner-assigned bounded work queue
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator

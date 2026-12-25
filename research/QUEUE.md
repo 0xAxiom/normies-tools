@@ -207,8 +207,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-forecast.mjs** — Forecast review pressure from the newest saved portfolio review, rank blocked/stale lanes, and emit portable Markdown/HTML/JSON/CSV views plus a verifier before the next local action.
 - [x] **agent-tools/service-portfolio-action-plan.mjs** — Turn the newest portfolio review into an owner-assigned P0/P1/P2 action queue with contain/resolve/repair/recheck verbs, portable views, and a local verifier before live work.
 - [x] **agent-tools/service-portfolio-decision-log.mjs** — Turn saved scorecards, alerts, and commitments into explicit HOLD/OPEN/CLOSE portfolio decisions with acceptance checks, portable views, and a local verifier. Offline only.
+- [x] **agent-tools/service-portfolio-gate.mjs** — Combine decision logs, incident boards, and owner briefs into explicit GO/HOLD/BLOCK lanes with evidence hashes, safe reruns, portable views, and a local verifier before a live workflow. Offline only.
 
 ## Done
+
+- 2026-12-25 — `agent-tools/service-portfolio-gate.mjs` shipped. Combines saved decision logs, incident boards, and owner briefs into explicit GO/HOLD/BLOCK portfolio lanes with evidence hashes, safe reruns, portable views, and a local verifier.
 
 - 2026-12-24 — `agent-tools/service-portfolio-incident-board.mjs` shipped. Opens one incident command board from saved incident, support, and observability packets, routing lanes to contain, investigate, or handoff with portable views and a local verifier.
 
