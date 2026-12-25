@@ -335,6 +335,11 @@ node src/agent-tools/service-evidence-inventory.mjs --recent 5 --max-age-days 30
 node src/agent-tools/service-portfolio-incident-board.mjs --token 7593
 node src/agent-tools/service-portfolio-incident-board.mjs --token 7593 --json
 
+# Turn saved scorecards, alerts, and commitments into explicit portfolio decisions
+node src/agent-tools/service-portfolio-decision-log.mjs --token 7593
+node src/agent-tools/service-portfolio-decision-log.mjs --token 7593 --json
+# Writes decision-log.md/json/csv, index.html, and verify-decision-log.sh under data/service-portfolio-decision-logs/.
+
 # Turn local service evidence into an owner-assigned bounded work queue
 node src/agent-tools/service-action-plan.mjs --token 7593 --owner operator
 node src/agent-tools/service-action-plan.mjs --recent 3 --owner builder --limit 8 --json
