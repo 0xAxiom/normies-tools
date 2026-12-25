@@ -249,6 +249,8 @@ npm test
 
 # Dry-run an ERC-8004 awakening (prints calldata; never broadcasts)
 node skills/awaken-normie/scripts/awaken.mjs 7593
+# Handoff receipt must include: to, calldata, value=0, and (when available) predicted agentId.
+# Copy only the exact to/calldata into the documented Bankr handoff; do not infer fields.
 
 # Resolve a Normie's TBA address (no RPC needed)
 node src/agent-tools/tba-resolver.mjs 7593
