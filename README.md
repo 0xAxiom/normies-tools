@@ -200,6 +200,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-briefing-room.mjs** | Turn the latest saved portfolio dashboard and optional attention diff into a five-minute operator briefing with an agenda, ranked repair/review/handoff decisions, owner questions, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
+| **service-portfolio-consumer-path.mjs** | Portfolio-level consumer reachability report. Discovers saved consumer-path packets, ranks READY/REVIEW/BLOCK lanes, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-launch-readiness.mjs** | Offline service launch gate. Combines receipt-contract, consumer-proof, failure-path, observability, ownership, continuity, and change-control evidence into a READY/REVIEW/BLOCK decision packet with hashes, safe reruns, HTML, CSV, and a verifier. |
 | **service-approval-room.mjs** | Offline approval room composing launch, rollback, dependency, and change-impact evidence into an evidence-hashed APPROVE/REVIEW/BLOCK decision room with reviewer commands and a verifier. |
 | **service-approval-diff.mjs** | Compare two saved approval rooms and classify service lanes as added, removed, improved, regressed, or unchanged with evidence hashes and safe next verbs. |
@@ -606,6 +607,11 @@ node src/agent-tools/service-consumer-simulator.mjs --recent 3 --json
 # Compose the first-use request-to-receipt path for a service lane
 node src/agent-tools/service-consumer-path.mjs --token 7593
 node src/agent-tools/service-consumer-path.mjs --token 7593 --json
+
+# Inspect consumer reachability across saved service paths in one report
+node src/agent-tools/service-portfolio-consumer-path.mjs --token 7593
+node src/agent-tools/service-portfolio-consumer-path.mjs --recent 3 --json
+# Writes a ranked portfolio-consumer-path.json/md/csv, index.html, and verifier.
 
 # Decide service launch readiness from local evidence before operator approval
 node src/agent-tools/service-launch-readiness.mjs --token 7593

@@ -209,8 +209,11 @@ When an item produces a shipped tool, move it to **Done** with a link.
 - [x] **agent-tools/service-portfolio-action-plan.mjs** — Turn the newest portfolio review into an owner-assigned P0/P1/P2 action queue with contain/resolve/repair/recheck verbs, portable views, and a local verifier before live work.
 - [x] **agent-tools/service-portfolio-decision-log.mjs** — Turn saved scorecards, alerts, and commitments into explicit HOLD/OPEN/CLOSE portfolio decisions with acceptance checks, portable views, and a local verifier. Offline only.
 - [x] **agent-tools/service-portfolio-gate.mjs** — Combine decision logs, incident boards, and owner briefs into explicit GO/HOLD/BLOCK lanes with evidence hashes, safe reruns, portable views, and a local verifier before a live workflow. Offline only.
+- [x] **agent-tools/service-portfolio-consumer-path.mjs** — Discover saved consumer-path packets across a portfolio, rank READY/REVIEW/BLOCK reachability, preserve source hashes, and emit portable views plus a verifier. Offline only.
 
 ## Done
+
+- 2026-12-26 — `agent-tools/service-portfolio-consumer-path.mjs` shipped. Discovers saved consumer-path packets across a portfolio, ranks READY/REVIEW/BLOCK reachability, preserves source hashes, and emits portable views plus a verifier.
 
 - 2026-12-25 — `agent-tools/service-portfolio-gate.mjs` shipped. Combines saved decision logs, incident boards, and owner briefs into explicit GO/HOLD/BLOCK portfolio lanes with evidence hashes, safe reruns, portable views, and a local verifier.
 
