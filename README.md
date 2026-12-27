@@ -225,6 +225,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-release-summary.mjs** | Aggregate generated service release rooms into one ranked fleet queue. Filters BLOCK/REVIEW/READY lanes or release trains, preserves source hashes, derives safe next actions, and emits Markdown/HTML/JSON/CSV plus verifier. Offline only. |
 | **service-claim-audit.mjs** | Audit generated service claims and public-facing copy against local packet provenance. Flags stale evidence, missing timestamps, unsafe live-action language, missing copy, and invalid hashes, then emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-status-page.mjs** | Turn a saved portfolio review into a portable, public-safe status page with evidence-ranked lane routes, owner reruns, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
+| **service-portfolio-release-notes.mjs** | Compare two saved portfolio reviews and turn lane movement into an evidence-hashed release-note packet with added, removed, improved, regressed, changed, and stable classifications. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -807,6 +808,11 @@ node src/agent-tools/service-commitment-capacity.mjs --inputs data/service-commi
 node src/agent-tools/service-status-page.mjs --review data/service-portfolio-reviews/portfolio-*/portfolio-review.json --audience owner
 node src/agent-tools/service-status-page.mjs --review data/service-portfolio-reviews/portfolio-*/portfolio-review.json --audience builder --json
 # Writes status-page.json/md/csv, index.html, and verify-status-page.sh under data/service-status-pages/.
+
+# Portfolio release notes — explain movement between two saved reviews
+node src/agent-tools/service-portfolio-release-notes.mjs --before data/service-portfolio-reviews/portfolio-OLD/portfolio-review.json --after data/service-portfolio-reviews/portfolio-NEW/portfolio-review.json
+node src/agent-tools/service-portfolio-release-notes.mjs --before data/service-portfolio-reviews/portfolio-OLD/portfolio-review.json --after data/service-portfolio-reviews/portfolio-NEW/portfolio-review.json --json
+# Writes release-notes.json/md/csv, index.html, and verify-release-notes.sh under data/service-portfolio-release-notes/.
 
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff

@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-26 — `agent-tools/service-portfolio-release-notes.mjs` shipped. Compares two saved portfolio reviews and emits evidence-hashed release notes with lane movement classifications, portable views, and a verifier.
+
 - 2026-12-26 — `agent-tools/service-portfolio-consumer-path.mjs` shipped. Discovers saved consumer-path packets across a portfolio, ranks READY/REVIEW/BLOCK reachability, preserves source hashes, and emits portable views plus a verifier.
 
 - 2026-12-25 — `agent-tools/service-portfolio-gate.mjs` shipped. Combines saved decision logs, incident boards, and owner briefs into explicit GO/HOLD/BLOCK portfolio lanes with evidence hashes, safe reruns, portable views, and a local verifier.
