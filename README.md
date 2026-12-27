@@ -814,6 +814,11 @@ node src/agent-tools/service-portfolio-release-notes.mjs --before data/service-p
 node src/agent-tools/service-portfolio-release-notes.mjs --before data/service-portfolio-reviews/portfolio-OLD/portfolio-review.json --after data/service-portfolio-reviews/portfolio-NEW/portfolio-review.json --json
 # Writes release-notes.json/md/csv, index.html, and verify-release-notes.sh under data/service-portfolio-release-notes/.
 
+# Merge the latest portfolio review, alerts, and commitments into one ranked owner triage room
+node src/agent-tools/service-portfolio-triage-room.mjs --owner operator
+node src/agent-tools/service-portfolio-triage-room.mjs --owner operator --limit 20 --json
+# Writes triage-room.json/md/csv, index.html, and verify-triage-room.sh under data/service-portfolio-triage-rooms/.
+
 # Handoff audit — check whether generated packets are safe and complete for another agent or human
 node src/agent-tools/handoff-audit.mjs --token 7593 --goal handoff
 node src/agent-tools/handoff-audit.mjs --tokens 7593,6440 --goal service --json
