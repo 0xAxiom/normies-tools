@@ -370,7 +370,10 @@ node src/agent-tools/service-portfolio-operating-plan.mjs --owner operator
 # Verify the latest saved portfolio bundle before trusting a handoff
 node src/agent-tools/service-portfolio-verifier.mjs
 node src/agent-tools/service-portfolio-verifier.mjs --selector latest --json
-# Writes portfolio-verification.md/json/csv, index.html, and verify-portfolio-verification.sh under data/service-portfolio-verifications/.
+# Read the emitted SERVICE_PORTFOLIO_VERIFICATION status: READY means checks passed,
+# REVIEW/BLOCK require repair or human review; none authorizes wallet, deployment,
+# posting, or broadcast authority.
+# Writes portfolio-verification.md/json/csv, index.html, and verify-portfolio-verification.sh under data/service-portfolio-verifications.
 
 # Open a local-only incident response room from saved service evidence
 node src/agent-tools/service-incident-bridge.mjs --token 7593
