@@ -115,3 +115,5 @@ data/service-portfolio-scorecards/
 data/service-portfolio-checkpoints/
 data/service-portfolio-attention-diffs/
 data/service-portfolio-decision-logs/
+data/service-portfolio-triage-rooms/
+data/service-portfolio-shift-handoffs/
