@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-27 — `agent-tools/service-portfolio-shift-handoff.mjs` shipped. Converts the latest triage room into an incoming-operator ACK/OPEN/ESCALATE handoff queue with portable views and a verifier.
+
 - 2026-12-26 — `agent-tools/service-portfolio-release-notes.mjs` shipped. Compares two saved portfolio reviews and emits evidence-hashed release notes with lane movement classifications, portable views, and a verifier.
 
 - 2026-12-27 — `agent-tools/service-portfolio-triage-room.mjs` shipped. Merges the latest portfolio review, alert packets, and commitment fleet into one ranked owner triage room with P0/P1/P2 routing, safe local commands, portable views, and a verifier.

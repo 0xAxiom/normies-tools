@@ -198,6 +198,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-freeze.mjs** | Freeze a generated service portfolio pack into a portable hash-bound snapshot. Copies the pack, records every file digest, and emits Markdown/HTML/JSON/CSV plus a drift verifier before handoff. Offline only. |
 | **service-portfolio-attention-diff.mjs** | Compare two saved operator packs and route added, removed, escalated, de-escalated, changed, and unchanged lanes into a portable attention-diff packet with Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-portfolio-briefing-room.mjs** | Turn the latest saved portfolio dashboard and optional attention diff into a five-minute operator briefing with an agenda, ranked repair/review/handoff decisions, owner questions, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
+| **service-portfolio-shift-handoff.mjs** | Convert the latest portfolio triage room into an incoming-operator shift queue with ACK/OPEN/ESCALATE routes, owner acknowledgement state, portable views, and a verifier. Offline only. |
 | **service-consumer-simulator.mjs** | Offline consumer-path simulator. Runs happy, missing-evidence, stale-receipt, and hard-stop cases against local service client kits, then writes expected versus observed decisions and a rerunnable verifier. |
 | **service-consumer-path.mjs** | Offline first-use consumer path. Composes a client kit, receipt contract, testbench, and scenario replay into one request-to-receipt packet with exact fields, source hashes, safe reruns, and a verifier. |
 | **service-portfolio-consumer-path.mjs** | Portfolio-level consumer reachability report. Discovers saved consumer-path packets, ranks READY/REVIEW/BLOCK lanes, preserves source hashes, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
@@ -299,6 +300,10 @@ node src/agent-tools/service-portfolio-checkpoint.mjs --json
 # Run a five-minute operator briefing from the latest saved portfolio evidence
 node src/agent-tools/service-portfolio-briefing-room.mjs
 node src/agent-tools/service-portfolio-briefing-room.mjs --json
+
+# Convert the latest portfolio triage room into an incoming shift handoff
+node src/agent-tools/service-portfolio-shift-handoff.mjs --owner melted
+node src/agent-tools/service-portfolio-shift-handoff.mjs --owner melted --json
 
 # Assign saved portfolio actions to a local P0/P1 triage board
 node src/agent-tools/service-portfolio-triage.mjs --owner melted
