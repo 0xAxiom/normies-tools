@@ -76,9 +76,9 @@ node scripts/watch.mjs mainnet [walletAddress]
 
 Adapter source: https://github.com/nxt3d/adapter · ERC-8004 draft: https://eips.ethereum.org/EIPS/eip-8004
 
-## Cost
+## Cost and receipt boundary
 
-~245k gas per register. ~$0.05–$0.20 at typical mainnet base fees.
+The dry-run is the only cost source of truth: it prints the current gas estimate and calldata for the specific token and chain. Do not plan from a fixed gas or USD figure. For a live awakening, submit the exact dry-run `to` + `calldata` through Bankr, require a transaction hash, and run `node scripts/awaken.mjs --verify <agentId>` before claiming success.
 
 ## Gotchas
 
