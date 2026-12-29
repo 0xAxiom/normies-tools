@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-29 — `agent-tools/service-portfolio-release-readiness.mjs` shipped. Gates the newest saved portfolio review into READY/HOLD/BLOCK release lanes, preserves source hashes, and emits a portable release-readiness packet with verifier.
+
 - 2026-12-28 — `agent-tools/service-portfolio-review-index.mjs` shipped. Searches saved portfolio reviews, resolves the newest evidence per Normie lane, supports status/token/query filters, and emits a portable review index with verifier.
 
 - 2026-12-28 — `agent-tools/service-portfolio-escalation-pack.mjs` shipped. Converts a saved shift handoff into an evidence-bound owner escalation queue with urgency, owner questions, safe reruns, portable views, and a verifier.
