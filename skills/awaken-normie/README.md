@@ -86,6 +86,6 @@ See [`SKILL.md`](./SKILL.md) for the full list — the short version: the **adap
 
 ---
 
-Part of [axiom-public](https://github.com/0xAxiom/axiom-public) · MIT License
+Part of [axiom-public](https://github.com/MeltedMindz/axiom-public) · MIT License
 
 The Bankr handoff is only `submitted_unverified` until the response contains `txHash`, `transactionHash`, or `hash`; then run `node scripts/awaken.mjs --verify <agentId>` before claiming success.
