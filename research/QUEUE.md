@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-30 — `agent-tools/service-portfolio-evidence-bundle.mjs` shipped. Packages a saved portfolio review and its referenced source packets into a portable, hash-verified evidence bundle with Markdown/HTML/JSON/CSV views and a rerunnable verifier.
+
 - 2026-12-29 — `agent-tools/service-portfolio-release-readiness.mjs` shipped. Gates the newest saved portfolio review into READY/HOLD/BLOCK release lanes, preserves source hashes, and emits a portable release-readiness packet with verifier.
 
 - 2026-12-28 — `agent-tools/service-portfolio-review-index.mjs` shipped. Searches saved portfolio reviews, resolves the newest evidence per Normie lane, supports status/token/query filters, and emits a portable review index with verifier.
