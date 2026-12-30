@@ -230,6 +230,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-claim-audit.mjs** | Audit generated service claims and public-facing copy against local packet provenance. Flags stale evidence, missing timestamps, unsafe live-action language, missing copy, and invalid hashes, then emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 | **service-status-page.mjs** | Turn a saved portfolio review into a portable, public-safe status page with evidence-ranked lane routes, owner reruns, Markdown/HTML/JSON/CSV, and a verifier. Offline only. |
 | **service-portfolio-release-notes.mjs** | Compare two saved portfolio reviews and turn lane movement into an evidence-hashed release-note packet with added, removed, improved, regressed, changed, and stable classifications. Offline only. |
+| **service-portfolio-morning-pack.mjs** | Build one start-of-day portfolio route from the newest review, alert, and commitment packets. Ranks blocked lanes, overdue commitments, bounded next verbs, and emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
@@ -438,6 +439,11 @@ node src/agent-tools/service-shift-brief.mjs \
 
 # Gate a saved history packet before accepting a local service change
 node src/agent-tools/service-regression-gate.mjs --history ./data/service-histories/token-7593/history.json --max-status REVIEW
+
+# Open one start-of-day route across portfolio reviews, alerts, and commitments
+node src/agent-tools/service-portfolio-morning-pack.mjs
+node src/agent-tools/service-portfolio-morning-pack.mjs --horizon 14 --json
+# Writes morning-pack.md/json/csv, index.html, and verify-morning-pack.sh under data/service-portfolio-morning-packs/.
 
 # Search local service evidence before choosing the next repair verb
 node src/agent-tools/service-evidence-search.mjs --token 7593 --status REVIEW
