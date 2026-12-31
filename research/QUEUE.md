@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2026-12-30 — `agent-tools/service-portfolio-coverage-map.mjs` shipped. Maps the newest portfolio review into stage coverage, shared source dependencies, and a safe gap queue with portable views and a verifier.
+
 - 2026-12-30 — `agent-tools/service-portfolio-evidence-bundle.mjs` shipped. Packages a saved portfolio review and its referenced source packets into a portable, hash-verified evidence bundle with Markdown/HTML/JSON/CSV views and a rerunnable verifier.
 
 - 2026-12-29 — `agent-tools/service-portfolio-release-readiness.mjs` shipped. Gates the newest saved portfolio review into READY/HOLD/BLOCK release lanes, preserves source hashes, and emits a portable release-readiness packet with verifier.

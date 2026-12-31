@@ -111,6 +111,7 @@ data/service-evidence-inventories/
 data/service-oncall-boards/
 data/service-safety-cases/
 data/service-portfolio-dashboards/
+data/service-portfolio-coverage-maps/
 data/service-portfolio-scorecards/
 data/service-portfolio-checkpoints/
 data/service-portfolio-attention-diffs/
