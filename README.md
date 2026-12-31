@@ -233,6 +233,7 @@ This repo provides everything you need to work with Normie agents: identity reso
 | **service-portfolio-morning-pack.mjs** | Build one start-of-day portfolio route from the newest review, alert, and commitment packets. Ranks blocked lanes, overdue commitments, bounded next verbs, and emits Markdown/HTML/JSON/CSV plus a local verifier. Offline only. |
 | **service-portfolio-evidence-bundle.mjs** | Package the newest portfolio review and every referenced source packet into a portable, hash-verified evidence bundle with Markdown/HTML/JSON/CSV views and a rerunnable verifier. Offline only. |
 | **service-portfolio-coverage-map.mjs** | Map the newest portfolio review into stage coverage, shared source dependencies, and a safe gap queue with Markdown/HTML/JSON/CSV views and a rerunnable verifier. Offline only. |
+| **service-portfolio-owner-summary.mjs** | Open one first-use owner summary from the newest portfolio review. Ranks each lane to CONTAIN, RESOLVE, REFRESH, or VERIFY, writes owner questions and safe local reruns, and emits Markdown/HTML/JSON/CSV plus a verifier. Offline only. |
 
 ### Awaken Skill (`skills/awaken-normie/`)
 
