@@ -213,6 +213,8 @@ When an item produces a shipped tool, move it to **Done** with a link.
 
 ## Done
 
+- 2027-01-01 — `agent-tools/service-portfolio-quickstart.mjs` shipped. Turns a saved morning pack into a first-use inspect/review/rehearse route with safe local commands, portable views, and a verifier.
+
 - 2026-12-31 — `agent-tools/safe-command-rehearsal.mjs` shipped. Audits generated safe command packets line by line, rejects shell/live/destructive shapes, and can execute only an offline allowlist without invoking a shell. Emits portable Markdown/HTML/JSON/CSV receipts plus a verifier.
 
 - 2026-12-31 — `agent-tools/service-portfolio-owner-summary.mjs` shipped. Opens a first-use owner summary from the newest portfolio review, ranks safe local next verbs, and emits portable Markdown/HTML/JSON/CSV views with a verifier.
