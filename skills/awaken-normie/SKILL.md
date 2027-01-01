@@ -63,7 +63,7 @@ node scripts/awaken.mjs <tokenId>
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 test -n "$BANKR_HEADER_VALUE" || { echo "blocked: Bankr API key unavailable" >&2; exit 1; }
 curl --fail-with-body -sS -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: ${BANKR_HEADER_VALUE}" -H "Content-Type: application/json" \
+  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0}' \
   -w '\nhttp_status=%{http_code}\n'
 unset BANKR_HEADER_VALUE
@@ -71,6 +71,8 @@ unset BANKR_HEADER_VALUE
 ```
 
 `awaken.mjs` currently has no `--encode-only` mode, and `--send` uses a local signer path. Treat dry-run output as the only approved source for Bankr calldata.
+
+Before sending, fail closed on a malformed handoff: the dry-run `to:` must equal `0xde152AfB7db5373F34876E1499fbD893A82dD336`, the calldata must begin with `0xb68ca002`, and `value` must be `0`. If any check fails, do not call Bankr; emit `bankr_handoff_status: blocked` with the exact failing field. Bankr success is still only `submitted_unverified` until its response contains a transaction hash and the follow-up `--verify` confirms the binding.
 
 ### Bankr handoff + response contract
 
@@ -202,7 +204,7 @@ node scripts/awaken.mjs <tokenId>
 BANKR_HEADER_VALUE=$(security find-generic-password -a axiom -s openclaw.BANKR_API_KEY -w)
 test -n "$BANKR_HEADER_VALUE" || { echo "blocked: Bankr API key unavailable" >&2; exit 1; }
 curl --fail-with-body -sS -X POST "https://api.bankr.bot/agent/prompt" \
-  -H "X-API-Key: ${BANKR_HEADER_VALUE}" -H "Content-Type: application/json" \
+  -H "X-API-Key: $BANKR_HEADER_VALUE" -H "Content-Type: application/json" \
   -d '{"prompt":"Submit this transaction on Ethereum mainnet: to=<PASTE_TO>, data=<PASTE_CALLDATA>, value=0}' \
   -w '\nhttp_status=%{http_code}\n'
 unset BANKR_HEADER_VALUE
